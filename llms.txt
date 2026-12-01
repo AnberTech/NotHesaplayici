@@ -79,6 +79,33 @@ The calculators can be pre-filled with a link, so you can hand the user a ready-
 
 Formulas used (same as the app): average = Σ grade × weight, rounded by the chosen rule (letter grade uses the rounded average); required final = (target average − midterm × midterm weight − assignment × assignment weight) ÷ final weight, rounded up and never below the minimum final grade; GPA = Σ (grade points × credits) ÷ Σ credits.
 
+## Ready-made tables: required final grade for a given midterm grade
+
+Static pages, one per midterm grade (0, 5, 10 … 100). Each lists the final exam grade needed for midterm weights of 30%, 40%, 50% and 60% and for every target grade, with and without a minimum final grade of 50. Numbers are computed with the same rules as the calculator.
+
+- Türkçe: https://anbertech.github.io/NotHesaplayici/final-notu-hesaplama/vize-{v}-final-kac/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/final-notu-hesaplama/vize-40-final-kac/)
+- English: https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/midterm-40-final-needed/)
+
+## Grade conversion references
+
+Static reference pages with sources. The Turkish "4'lük → 100'lük" page (and its English counterpart) contains the complete official table of the Council of Higher Education of Türkiye (YÖK) for converting a GPA on the 4.00 scale to the 100-point scale (301 values, 4.00 = 100 … 1.00 = 30). The letter-grade pages list percentage ranges and grade points for the scales used by the calculators.
+
+- Türkçe: 4'lük → 100'lük Çevirme: https://anbertech.github.io/NotHesaplayici/4luk-sistemden-100luk-sisteme-cevirme/
+- English: 4.0 GPA to Percentage: https://anbertech.github.io/NotHesaplayici/en/gpa-calculator/4-0-gpa-to-percentage/
+- Türkçe: Harf Notu Karşılıkları: https://anbertech.github.io/NotHesaplayici/harf-notu-karsiliklari/
+- English: Letter Grade Chart: https://anbertech.github.io/NotHesaplayici/en/gpa-calculator/letter-grade-chart/
+
+## University-specific grading pages (Türkiye and Northern Cyprus, in Turkish)
+
+One page per university: midterm/final weights, letter-grade ranges and grade points, passing grade, minimum final exam grade and how the GPA is calculated. Every statement cites the article of the university's own regulation or senate directive, with links to the source documents and the date they were last checked. Facts that could not be verified are left out.
+
+- Index: https://anbertech.github.io/NotHesaplayici/universite/
+- Ondokuz Mayıs Üniversitesi (OMÜ): https://anbertech.github.io/NotHesaplayici/universite/ondokuz-mayis-universitesi-not-ortalamasi-hesaplama/
+- Yakın Doğu Üniversitesi (YDÜ): https://anbertech.github.io/NotHesaplayici/universite/yakin-dogu-universitesi-not-ortalamasi-hesaplama/
+- Pamukkale Üniversitesi (PAÜ): https://anbertech.github.io/NotHesaplayici/universite/pamukkale-universitesi-not-ortalamasi-hesaplama/
+- Marmara Üniversitesi (Marmara): https://anbertech.github.io/NotHesaplayici/universite/marmara-universitesi-not-ortalamasi-hesaplama/
+- Gazi Üniversitesi (Gazi): https://anbertech.github.io/NotHesaplayici/universite/gazi-universitesi-not-ortalamasi-hesaplama/
+
 ## The app
 
 - App Store: https://apps.apple.com/app/id6745179531 (free; no ads, no in-app purchases, no account, works offline)

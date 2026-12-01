@@ -1,0 +1,225 @@
+{
+  "_note": "Not dönüşüm sayfalarının metinleri. Her sayfa sıralı bloklardan oluşur (type: conv, quick, yoktable, scale, prose, sources, links). Metne elle tablo değeri yazma, yer tutucu kullan: [yok:3.00] YÖK tablosundaki değer, [g:3.00] 4'lük notun yazılışı, [n_yok] tablodaki satır sayısı, [range:aa:CC] harfin 100'lük aralığı, [min:aa:CC] / [max:aa:CC] aralığın uçları, [coef:aa:CC] katsayı, [gpa:aa:BA=4,CC=3] kredilerle hesaplanmış ortalama, [checked] kaynakların son kontrol tarihi. Ölçek adları assets/app.js içindeki SCALES anahtarlarıdır (aa, a1, af, us, five). Bağlantı hedefleri: tool:fin / tool:avg / tool:gpa, page:<sayfa anahtarı>, uni:hub (o dilde yoksa bağlantı atlanır), src:<yok_4_100.json içindeki kaynak anahtarı>. Sayfa anahtarları (yok, letters) bütün dillerde aynı kalmalı; path yayına girdikten sonra değiştirilmez.",
+  "dec": ",",
+  "months": [
+    "Ocak",
+    "Şubat",
+    "Mart",
+    "Nisan",
+    "Mayıs",
+    "Haziran",
+    "Temmuz",
+    "Ağustos",
+    "Eylül",
+    "Ekim",
+    "Kasım",
+    "Aralık"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Not dönüşümü ve harf notları",
+  "pages": {
+    "yok": {
+      "path": "4luk-sistemden-100luk-sisteme-cevirme",
+      "name": "4'lük → 100'lük Çevirme",
+      "card": "4'lük not ortalamanı YÖK'ün resmî tablosuna göre 100'lük sisteme çevir.",
+      "title": "4'lük Sistemden 100'lük Sisteme Çevirme: YÖK Dönüşüm Tablosu",
+      "desc": "4'lük not ortalamanı YÖK'ün resmî tablosuna göre 100'lük sisteme çevir: 4,00 = [yok:4.00], 3,00 = [yok:3.00], 2,00 = [yok:2.00]. 1,00–4,00 arası [n_yok] değerin tamamı, kaynak bağlantılarıyla.",
+      "h1_html": "4'lük sistemden <em>100'lük sisteme çevirme</em>",
+      "lead": "Not ortalamanı Yükseköğretim Kurulu'nun (YÖK) “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” tablosuna göre çevir. Ortalamanı kutuya yaz ya da aşağıdaki tablonun tamamına bak.",
+      "blocks": [
+        {
+          "type": "conv",
+          "label_g": "4'lük not ortalaman",
+          "label_p": "100'lük nottan tersine bak",
+          "out": "{g} ortalamanın YÖK tablosundaki karşılığı",
+          "msg_range": "Tablo 1,00 ile 4,00 arasını kapsar.",
+          "msg_exact": "Tabloda {p}, 4'lük sistemde {g} ortalamaya karşılık gelir.",
+          "msg_between": "{p} tabloda yok: {g1} = {p1} ile {g2} = {p2} satırlarının arasında kalır.",
+          "note": "Sonuç aşağıdaki resmî tablodan okunur; ayrıca hesap ya da tahmin yapılmaz.",
+          "out_rev": "100'lük notun YÖK tablosundaki 4'lük karşılığı",
+          "msg_range_p": "Tablo 30 ile 100 arasını kapsar."
+        },
+        {
+          "type": "quick",
+          "h2": "Sık aranan karşılıklar",
+          "label": "4'lükte {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "YÖK 4'lük – 100'lük dönüşüm tablosu",
+          "th_g": "4'lük not",
+          "th_p": "100'lük karşılığı",
+          "p": "Her satırda soldaki sayı 4'lük sistemdeki not, sağdaki sayı 100'lük sistemdeki karşılığıdır. Tablo [g:4.00] = [yok:4.00] ile [g:1.00] = [yok:1.00] arasındaki [n_yok] değerin tamamını içerir."
+        },
+        {
+          "type": "prose",
+          "h2": "Tablo nasıl kurulmuş?",
+          "html": "Tablo iki ucu arasında doğrusaldır: <b>4,00 = 100</b> ve <b>1,00 = 30</b>. Aradaki her 0,01'lik artış yaklaşık 0,2333 puan eder. Tablodaki [n_yok] değerin hepsi şu hesapla birebir örtüşür: <b>100'lük not = 30 + (4'lük not − 1) × 70 ÷ 3</b>; virgülden sonraki iki basamaktan fazlası yuvarlanmaz, atılır. Örneğin 3,99 için hesap 99,7667 verir, tabloda [yok:3.99] yazar.<br><br>Bu, harf notu aralıklarından farklı bir ölçektir. Not Hesaplayıcı'daki yaygın AA–FF ölçeğinde bir dersten CC ([coef:aa:CC]) almak [range:aa:CC] puan demektir; ama 2,00 mezuniyet ortalaması YÖK tablosunda [yok:2.00] olarak çevrilir. Tablo tek bir dersin notunu değil, not ortalamasını çevirmek için kullanılır."
+        },
+        {
+          "type": "prose",
+          "h2": "Bu tablo nerede kullanılır?",
+          "html": "Araştırma görevlisi ve öğretim görevlisi alımlarında lisans mezuniyet notu 100'lük sisteme çevrilirken 4'lük ve 5'lik sistemlerin eşdeğerliğini Yükseköğretim Kurulu belirler; diğer not sistemleri için kararı üniversite senatosu verir (9 Kasım 2018 tarihli ve 30590 sayılı Resmî Gazete'de yayımlanan yönetmelik, madde 6/3). Başka başvurularda hangi tablonun kullanılacağı ilanda ya da kılavuzda yazar.<br><br>Üniversitelerin kendi dönüşüm tabloları olabilir ve sonuç farklı çıkabilir. Kamu Denetçiliği Kurumu'nun 20 Kasım 2019 tarihli kararına konu olan başvuruda 2,47 ortalama, üniversitenin kendi tablosunda 71,58, YÖK tablosunda [yok:2.47] ediyordu. Bu yüzden başvurmadan önce istenen tabloyu ilandan kontrol et."
+        },
+        {
+          "type": "sources",
+          "h2": "Kaynaklar",
+          "checked": "Son kontrol: [checked]",
+          "items": [
+            [
+              "Yükseköğretim Kurulu, “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (YÖK'ün kendi sitesindeki belge; belgenin üzerinde tarih yazmıyor)",
+              "src:yok"
+            ],
+            [
+              "Aynı tablonun Atatürk Üniversitesi Öğrenci İşleri Daire Başkanlığı'ndaki kopyası (bu sayfadaki değerler buradan satır satır alındı ve YÖK belgesiyle karşılaştırıldı)",
+              "src:atauni"
+            ],
+            [
+              "Eskişehir Osmangazi Üniversitesi Senatosu'nun 24.12.2008 tarihli ve 30/2 sayılı kararı; tablonun Yükseköğretim Kurulu Başkanlığı tarafından 09.10.2008'de kabul edildiğini belirtir",
+              "src:esogu"
+            ],
+            [
+              "Öğretim Üyesi Dışındaki Öğretim Elemanı Kadrolarına Yapılacak Atamalarda Uygulanacak Merkezi Sınav ile Giriş Sınavlarına İlişkin Usul ve Esaslar Hakkında Yönetmelik, madde 6/3 (Resmî Gazete, 9 Kasım 2018, sayı 30590)",
+              "src:rg"
+            ],
+            [
+              "Kamu Denetçiliği Kurumu, 20/11/2019 tarihli karar (başvuru no 2019/11459)",
+              "src:kdk"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "İlgili sayfalar",
+          "items": [
+            [
+              "GANO hesaplama",
+              "tool:gpa"
+            ],
+            [
+              "Harf notu karşılıkları ve katsayılar",
+              "page:letters"
+            ],
+            [
+              "Üniversitene göre not sistemi ve ortalama hesaplama",
+              "uni:hub"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "4'lük sistemde 3,00 ortalama 100'lük sistemde kaç eder?",
+          "YÖK tablosuna göre [yok:3.00]. Aynı tabloda 3,50 = [yok:3.50], 2,50 = [yok:2.50] ve 2,00 = [yok:2.00] eder."
+        ],
+        [
+          "YÖK not dönüşüm tablosu her yerde geçerli mi?",
+          "Hayır. Öğretim elemanı alımlarında 4'lük ve 5'lik sistemlerin 100'lük karşılığını Yükseköğretim Kurulu belirler (9 Kasım 2018 tarihli yönetmelik, madde 6/3). Diğer başvurularda ilanı yapan kurum hangi tabloyu istediğini belirtir; bazı üniversiteler kendi tablosunu kullanır ve sonuç farklı çıkabilir."
+        ],
+        [
+          "100'lük notumu 4'lük sisteme nasıl çeviririm?",
+          "YÖK tablosu 4'lükten 100'lüğe düzenlenmiştir. Tersine bakarken tabloda notuna en yakın satırları bulursun: örneğin 75 tabloda yoktur, 2,92 = [yok:2.92] ile 2,93 = [yok:2.93] satırlarının arasında kalır. Bu sayfadaki kutu aramayı senin yerine yapar."
+        ],
+        [
+          "2,00 ortalama 100'lük sistemde neden 53 ediyor?",
+          "YÖK tablosu 1,00 = 30 ile 4,00 = 100 arasını eşit adımlarla böler; bu, harf notu aralıklarından farklı bir ölçektir. Bu yüzden 2,00 ortalama tabloda [yok:2.00] olarak çevrilir, oysa tek bir dersten CC almak yaygın AA–FF ölçeğinde [range:aa:CC] puan demektir."
+        ],
+        [
+          "1,00'ın altındaki ortalamalar neden tabloda yok?",
+          "YÖK'ün yayımladığı tablo 1,00 = 30 satırında biter; daha düşük ortalamalar için tabloda karşılık verilmemiştir."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "harf-notu-karsiliklari",
+      "name": "Harf Notu Karşılıkları",
+      "card": "AA–FF ve A1–F1 harf notlarının 100'lük aralıkları ve 4'lük katsayıları.",
+      "title": "Harf Notu Karşılıkları: AA, BA, BB, CC Kaç Puan? Katsayı Tablosu",
+      "desc": "AA, BA, BB, CB, CC, DC, DD, FD, FF ve A1–F1 harf notlarının 100'lük not aralıkları ve 4'lük sistemdeki katsayıları. Üniversiteye göre değişen kurallar ve GANO hesabı.",
+      "h1_html": "Harf notu <em>karşılıkları</em>",
+      "lead": "AA–FF ve A1–F1 harf notlarının 100'lük not aralıkları ve 4'lük sistemdeki katsayıları. Aralıklar üniversiteden üniversiteye değişir; buradaki tablolar Not Hesaplayıcı'nın varsayılan ölçekleridir.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "AA–FF harf notları ve katsayıları",
+          "th_letter": "Harf notu",
+          "th_range": "Ders ortalaması (100'lük)",
+          "th_coef": "Katsayı (4'lük)",
+          "p": "Ders ortalaman hangi aralığa düşüyorsa o harf notunu alırsın; katsayı, genel not ortalaması (GANO) hesabında kullanılır."
+        },
+        {
+          "type": "scale",
+          "scale": "a1",
+          "h2": "A1–F1 harf notları ve katsayıları",
+          "th_letter": "Harf notu",
+          "th_range": "Ders ortalaması (100'lük)",
+          "th_coef": "Katsayı (4'lük)",
+          "p": "4'lük sistemin daha ince aralıklı hâli: her harf üç basamağa bölünür."
+        },
+        {
+          "type": "prose",
+          "h2": "Bu aralıklar her üniversitede aynı mı?",
+          "html": "Hayır. Harf notlarının puan aralıklarını, katsayılarını ve hangi notla geçildiğini her üniversite kendi eğitim-öğretim ve sınav yönetmeliğinde belirler. Bazı üniversiteler sabit aralık kullanır (mutlak değerlendirme), bazıları harf notunu sınıfın başarı dağılımına göre verir (bağıl değerlendirme). Bu sayfadaki tablolar uygulamanın varsayılan ölçekleridir; üniversitenin kuralı farklıysa uygulamada ölçeği birebir kendi yönetmeliğine göre düzenleyebilirsin."
+        },
+        {
+          "type": "prose",
+          "h2": "Katsayı ne işe yarar?",
+          "html": "Genel not ortalaması hesaplanırken her dersin katsayısı kredisiyle çarpılır, sonuçlar toplanır ve toplam krediye bölünür: <b>GANO = Σ (katsayı × kredi) ÷ Σ kredi</b>. Örneğin 4 kredilik bir dersten BA ([coef:aa:BA]), 3 kredilik bir dersten CC ([coef:aa:CC]) aldıysan ortalaman (4 × [coef:aa:BA] + 3 × [coef:aa:CC]) ÷ 7 = <b>[gpa:aa:BA=4,CC=3]</b> olur."
+        },
+        {
+          "type": "links",
+          "h2": "İlgili sayfalar",
+          "items": [
+            [
+              "GANO hesaplama",
+              "tool:gpa"
+            ],
+            [
+              "Vize final ortalama ve harf notu hesaplama",
+              "tool:avg"
+            ],
+            [
+              "4'lük sistemden 100'lük sisteme çevirme (YÖK tablosu)",
+              "page:yok"
+            ],
+            [
+              "Üniversitene göre not sistemi ve ortalama hesaplama",
+              "uni:hub"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "AA kaç puan?",
+          "Not Hesaplayıcı'daki AA–FF ölçeğinde AA, [range:aa:AA] arasındaki ders ortalamasına karşılık gelir ve katsayısı [coef:aa:AA] olur. Aralık üniversiteye göre değişebilir."
+        ],
+        [
+          "CC kaç puan, katsayısı kaç?",
+          "Aynı ölçekte CC [range:aa:CC] aralığıdır ve katsayısı [coef:aa:CC] olur. BB [range:aa:BB] ([coef:aa:BB]), DD ise [range:aa:DD] ([coef:aa:DD]) aralığındadır."
+        ],
+        [
+          "Harf notumu nasıl bulurum?",
+          "Önce ders ortalamanı hesapla, sonra tabloda hangi aralığa düştüğüne bak. Ortalama hesaplayıcı vize, final ve ödev notlarından ortalamanı ve harf notunu birlikte verir."
+        ],
+        [
+          "DC ve DD ile dersten geçilir mi?",
+          "Üniversiteye göre değişir. Bazı üniversitelerde bu notlar doğrudan geçer sayılır, bazılarında ise yalnızca not ortalaman belirli bir sınırın üzerindeyse (koşullu geçer). Kesin kural üniversitenin yönetmeliğinde yazar."
+        ],
+        [
+          "Bağıl değerlendirme (çan eğrisi) nedir?",
+          "Harf notlarının sabit puan aralıklarına göre değil, sınıftaki notların dağılımına göre verilmesidir. Bu sistemde aynı puan farklı sınıflarda farklı harfe denk gelebilir; bu yüzden sabit bir aralık tablosu verilemez."
+        ]
+      ]
+    }
+  }
+}

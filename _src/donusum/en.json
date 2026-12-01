@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ".",
+  "months": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Grade conversion and letter grades",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/4-0-gpa-to-percentage",
+      "name": "4.0 GPA to Percentage",
+      "card": "The common US letter-grade chart and Turkey's official 4.00-to-100 conversion table.",
+      "title": "4.0 GPA to Percentage: Conversion Chart and Table | Grade Calculator",
+      "desc": "Convert a 4.0-scale GPA to a percentage: the common US letter-grade chart (A = [range:us:A], B = [range:us:B] …) and Turkey's official YÖK table (4.00 = [yok:4.00], 3.00 = [yok:3.00]), with sources.",
+      "h1_html": "4.0 GPA <em>to percentage</em>",
+      "lead": "There is no single official formula: every country, and often every school, converts differently. This page gives two references people ask for most: the common US letter-grade chart and Turkey's official conversion table.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "US 4.0 scale: grade points and percentage ranges",
+          "th_letter": "Letter grade",
+          "th_range": "Course grade (%)",
+          "th_coef": "Grade points",
+          "p": "A common US plus/minus scale, and the default “A+/A− … F (US, 4.0)” scale in the Grade Calculator app. It shows which percentage range each grade-point value stands for. Schools set their own cut-offs, so check your syllabus or the key on your transcript."
+        },
+        {
+          "type": "prose",
+          "h2": "Why a GPA has no exact percentage",
+          "html": "A GPA is an average of grade points, and each grade-point value covers a range of percentages: on the scale above, every course grade from [min:us:B] to [max:us:B] counts as the same [coef:us:B]. Going back from a GPA to one percentage therefore always relies on a convention. If an application asks for a percentage, use the conversion printed on your own transcript, or the table named by the institution you are applying to."
+        },
+        {
+          "type": "conv",
+          "h2": "Turkey: the official YÖK conversion table",
+          "label_g": "GPA on the Turkish 4.00 scale",
+          "label_p": "Look up from a 100-point grade",
+          "out": "100-point equivalent of {g} in the YÖK table",
+          "p": "In Turkey the Council of Higher Education (YÖK) publishes an official table, “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (100-point equivalents of grades on the 4-point scale). It is used, for example, when universities hire research assistants and lecturers. Type a GPA from a Turkish university to read its equivalent from that table.",
+          "msg_range": "The table covers 1.00 to 4.00.",
+          "msg_exact": "In the table, {p} corresponds to a GPA of {g}.",
+          "msg_between": "{p} is not in the table: it lies between the rows {g1} = {p1} and {g2} = {p2}.",
+          "note": "The result is read from the official table below; nothing is estimated.",
+          "out_rev": "4-point equivalent of your 100-point grade in the YÖK table",
+          "msg_range_p": "The table covers 30 to 100."
+        },
+        {
+          "type": "quick",
+          "h2": "Common values in the YÖK table",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Full YÖK table (4.00 to 1.00)",
+          "th_g": "4-point grade",
+          "th_p": "100-point equivalent",
+          "p": "In each row the number on the left is the grade on the 4-point scale and the number on the right is its 100-point equivalent. The table has all [n_yok] values from [g:4.00] = [yok:4.00] down to [g:1.00] = [yok:1.00]."
+        },
+        {
+          "type": "prose",
+          "h2": "How the YÖK table is built",
+          "html": "The table is linear between its two ends, <b>4.00 = 100</b> and <b>1.00 = 30</b>. All [n_yok] values match <b>100-point grade = 30 + (GPA − 1) × 70 ÷ 3</b>, with the result cut, not rounded, after two decimals: 3.99 gives 99.7667 and the table says [yok:3.99].<br><br>This is a different scale from letter-grade ranges. On the common Turkish AA–FF scale a single course graded CC ([coef:aa:CC]) means a mark of [range:aa:CC], yet a 2.00 GPA converts to [yok:2.00] in this table. Turkish universities may also have their own conversion tables, which can give different results; check which one the institution you are applying to asks for."
+        },
+        {
+          "type": "sources",
+          "h2": "Sources",
+          "checked": "Last checked: [checked]",
+          "items": [
+            [
+              "Council of Higher Education (YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (document on YÖK's own site, in Turkish; it carries no date)",
+              "src:yok"
+            ],
+            [
+              "The same table as published by Atatürk University's Registrar's Office (the values on this page were copied from it row by row and compared with the YÖK document)",
+              "src:atauni"
+            ],
+            [
+              "Eskişehir Osmangazi University Senate decision 30/2 of 24 December 2008, which states that the table was adopted by YÖK on 9 October 2008",
+              "src:esogu"
+            ],
+            [
+              "Regulation on the central and entrance examinations for appointments to academic staff positions other than faculty members, article 6(3) (Official Gazette of Türkiye, 9 November 2018, no. 30590)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Related pages",
+          "items": [
+            [
+              "GPA calculator",
+              "tool:gpa"
+            ],
+            [
+              "Letter grade chart",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "What is a 3.0 GPA as a percentage?",
+          "On the common US scale a 3.0 is a B, which covers [range:us:B]%. In Turkey's official YÖK table a 3.00 GPA converts to [yok:3.00]."
+        ],
+        [
+          "What is a 3.5 GPA as a percentage?",
+          "On the common US scale 3.5 lies between a B+ ([coef:us:B+], [range:us:B+]%) and an A− ([coef:us:A−], [range:us:A−]%). In Turkey's YÖK table a 3.50 GPA converts to [yok:3.50]."
+        ],
+        [
+          "What is a 4.0 GPA as a percentage?",
+          "On the common US scale 4.0 is an A or A+, that is [min:us:A]% and above. In Turkey's YÖK table 4.00 converts to [yok:4.00]."
+        ],
+        [
+          "Is there an official formula for converting a GPA to a percentage?",
+          "Not a universal one. In the US each school defines its own scale. In Turkey the Council of Higher Education (YÖK) publishes an official table, shown in full on this page, and universities may also have their own."
+        ],
+        [
+          "How do I convert percentages to a 4.0 GPA?",
+          "Turn each course grade into grade points with your school's scale, multiply by the course credits, add the results and divide by the total credits. The GPA calculator does this for you."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/letter-grade-chart",
+      "name": "Letter Grade Chart",
+      "card": "Percentage ranges and grade points for every letter grade, US and Turkish scales.",
+      "title": "Letter Grade Chart: Percentage Ranges and GPA Points | Grade Calculator",
+      "desc": "Letter grades with their percentage ranges and 4.0 grade points: the US A+/A− … F scale and the Turkish AA–FF scale used in the Grade Calculator app. Cut-offs vary between schools.",
+      "h1_html": "Letter grade <em>chart</em>",
+      "lead": "Percentage ranges and grade points for each letter grade on the scales used in the Grade Calculator app. Schools set their own cut-offs; use these as a reference and check your own grading policy.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "US scale: A+ to F",
+          "th_letter": "Letter grade",
+          "th_range": "Course grade (%)",
+          "th_coef": "Grade points",
+          "p": "A common US plus/minus scale on 4.0. An A and an A+ are both worth 4.0 grade points."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Turkish scale: AA to FF",
+          "th_letter": "Letter grade",
+          "th_range": "Course grade (out of 100)",
+          "th_coef": "Grade points",
+          "p": "A common scale at Turkish universities. Grade points run from 4.00 (AA) down to 0.00 (FF) in half-point steps."
+        },
+        {
+          "type": "prose",
+          "h2": "Do all schools use the same cut-offs?",
+          "html": "No. Every school, and sometimes every instructor, sets its own percentage ranges, grade points and passing grade. Some use fixed ranges like the ones above; others grade on a curve, so the same percentage can earn a different letter in a different class. If your school's scale is different, you can edit the ranges and grade points in the app to match it exactly."
+        },
+        {
+          "type": "prose",
+          "h2": "What are grade points used for?",
+          "html": "Your GPA is the credit-weighted average of your grade points: <b>GPA = Σ (grade points × credits) ÷ Σ credits</b>. For example, an A− ([coef:us:A−]) in a 4-credit course and a B ([coef:us:B]) in a 3-credit course give (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Related pages",
+          "items": [
+            [
+              "GPA calculator",
+              "tool:gpa"
+            ],
+            [
+              "Course average and letter grade calculator",
+              "tool:avg"
+            ],
+            [
+              "4.0 GPA to percentage",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "What percentage is an A?",
+          "On the common US scale an A is [range:us:A]% and an A+ is [range:us:A+]%; both are worth [coef:us:A] grade points. An A− is [range:us:A−]% ([coef:us:A−])."
+        ],
+        [
+          "What percentage is a C?",
+          "On the same scale a C is [range:us:C]% and worth [coef:us:C] grade points. A C+ is [range:us:C+]% ([coef:us:C+]) and a C− is [range:us:C−]% ([coef:us:C−])."
+        ],
+        [
+          "Is a D a passing grade?",
+          "It depends on the school and the course. A D often passes a single course, but many programs require a C or better in major or prerequisite courses. Check your school's policy."
+        ],
+        [
+          "How do letter grades turn into a GPA?",
+          "Each letter has a grade-point value. Multiply it by the course credits, add the results for all courses and divide by the total credits."
+        ],
+        [
+          "What is the Turkish AA–FF scale?",
+          "A 4.00 scale with two-letter grades: AA ([range:aa:AA]) is worth [coef:aa:AA], BA ([range:aa:BA]) [coef:aa:BA], BB ([range:aa:BB]) [coef:aa:BB], down to FF ([range:aa:FF]) at [coef:aa:FF]. Ranges vary between universities."
+        ]
+      ]
+    }
+  }
+}

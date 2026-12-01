@@ -1,0 +1,638 @@
+{
+  "_note": "Üniversite sayfalarının metinleri (texts) ve verileri (universities). KURAL: her bilgi üniversitenin yürürlükteki yönetmeliğinden ya da senato yönergesinden alınır, madde numarası cümlenin sonunda parantez içinde yazılır ve belge sources listesine bağlantısıyla eklenir. Emin olunamayan alan boş bırakılır (null): o satır ve ona bağlı soru sayfada hiç görünmez. Bir üniversite için system/weights/floor/pass alanlarından en az üçü ve harf tablosu doğrulanamıyorsa o üniversite listeye eklenmez. checked: kaynakların son okunduğu tarih (YYYY-AA-GG); kaynakları yeniden kontrol edince güncelle. scale.rows: [harf, en düşük puan, katsayı, durum] (durum: gecer / kosullu / basarisiz); en yüksek puan bir üst satırdan hesaplanır. scale.builtin: tablo assets/app.js içindeki hazır ölçekle birebir aynıysa onun adı (aa, a1 …); build bunu denetler ve hesaplayıcı o ölçekle açılır. builtin yoksa tablo hesaplayıcıya sayfaya özel ölçek olarak verilir (hesap kuralları aynı kalır). scale.round: hesaplayıcının bu sayfadaki varsayılan yuvarlaması (yönetmelikte hüküm yoksa none). calc: hesaplayıcının önceden dolu değerleri (midw vize ağırlığı, minf final barajı). need.targets: \"vize notuna göre gereken final\" tablosunun sütunları (harfler). slug yayına girdikten sonra değiştirilmez.",
+  "texts": {
+    "dec": ",",
+    "months": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "hub_path": "universite",
+    "slug_suffix": "-not-ortalamasi-hesaplama",
+    "hub_name": "Üniversiteler",
+    "hub_card": "Üniversitenin kendi harf notları, geçme notu ve final barajıyla ortalama hesapla.",
+    "hub_title": "Üniversitene Göre Not Ortalaması Hesaplama | Not Hesaplayıcı",
+    "hub_desc": "Üniversitenin kendi kurallarıyla ortalama hesapla: vize–final ağırlığı, harf notu aralıkları, geçme notu ve final barajı. Her bilgi üniversitenin yönetmeliğinden, kaynak bağlantısıyla.",
+    "hub_h1_html": "Üniversitene göre <em>not ortalaması hesaplama</em>",
+    "hub_lead": "Harf notu aralıkları, geçme notu ve final barajı üniversiteden üniversiteye değişir. Aşağıdaki sayfalarda her üniversitenin kuralı kendi yönetmeliğinden alındı ve kaynağıyla birlikte verildi.",
+    "hub_list_h2": "Üniversiteni seç",
+    "hub_how_h2": "Bilgiler nereden geliyor?",
+    "hub_how_html": "Her sayfadaki bilgi, üniversitenin yürürlükteki eğitim-öğretim ve sınav yönetmeliğinden ya da senato yönergesinden alınır; ilgili madde numarası cümlenin sonunda, belgenin bağlantısı sayfanın altındaki kaynaklar bölümünde yer alır. Kaynağından doğrulanamayan bilgi yazılmaz; bu yüzden bazı üniversitelerde bazı satırlar boş kalabilir. Her sayfada kaynakların en son hangi tarihte kontrol edildiği de yazar.",
+    "hub_missing_h2": "Üniversiten listede yok mu?",
+    "hub_missing_html": "Genel hesaplayıcıları kullanabilirsin: vize ağırlığını, final barajını ve not sistemini kendin seçersin. Not Hesaplayıcı uygulamasında harf notu aralıklarını ve katsayıları üniversitenin yönetmeliğine göre birebir düzenleyip kaydedebilirsin.",
+    "hub_faq": [
+      [
+        "Harf notu aralıkları her üniversitede aynı mı?",
+        "Hayır. Aralıkları, katsayıları, geçme notunu ve final barajını her üniversite kendi yönetmeliğinde belirler. Bu sayfalarda her üniversitenin kuralı kendi belgesinden alınmıştır."
+      ],
+      [
+        "Bağıl değerlendirme uygulanan üniversitede hesaplayıcı işe yarar mı?",
+        "Ham başarı notunu (vize ve finalin ağırlıklı ortalaması) ve finalden kaç alman gerektiğini doğru hesaplar. Harf notu ise sınıfın dağılımına göre değişebilir; sayfada hangi durumda sabit aralıkların geçerli olduğu yazılıdır."
+      ],
+      [
+        "Bilgiler ne kadar güncel?",
+        "Her sayfanın altında kaynak belgeler ve son kontrol tarihi yazar. Yönetmelikler değişebildiği için kesin bilgi için bağlantıdaki belgeye ve üniversitenin öğrenci işlerine bak."
+      ]
+    ],
+    "title": "{short} Not Ortalaması Hesaplama – {name} Harf Notları",
+    "desc": "{name} ({short}) için vize–final ortalaması ve GANO hesaplama: harf notu aralıkları, katsayılar, geçme notu ve final barajı. Bilgiler üniversitenin yönetmeliğinden, kaynak bağlantısıyla.",
+    "h1_html": "{name} <em>not ortalaması hesaplama</em>",
+    "card": "{city} · harf notları, geçme notu, final barajı",
+    "facts_h2": "{short} not sistemi özeti",
+    "fact_system": "Değerlendirme",
+    "fact_weights": "Vize ve final ağırlığı",
+    "fact_floor": "Final barajı",
+    "fact_pass": "Geçme notu",
+    "fact_gpa": "Not ortalaması (GANO)",
+    "fact_round": "Yuvarlama",
+    "calc_h2": "{short} kurallarıyla hesapla",
+    "calc_p": "Hesaplayıcı {short} harf notu tablosuyla açılır; vize ağırlığı %{w}, final barajı {minf} olarak doldurulmuştur. Kendi notlarını ve dersinin ağırlıklarını gir.",
+    "calc_p0": "Hesaplayıcı {short} harf notu tablosuyla açılır; vize ağırlığı örnek olarak %{w} girilmiştir. Kendi notlarını ve dersinin ağırlıklarını gir.",
+    "calc_note": "Harf notu bu sayfadaki sabit aralık tablosuna göre gösterilir. Ders bağıl değerlendirmeyle notlandırılıyorsa harf notun sınıfın dağılımına göre farklı çıkabilir.",
+    "scale_h2": "{short} harf notları ve katsayıları",
+    "th_letter": "Harf notu",
+    "th_range": "Başarı puanı (100'lük)",
+    "th_coef": "Katsayı",
+    "th_status": "Durum",
+    "st_gecer": "Geçer",
+    "st_kosullu": "Koşullu geçer",
+    "st_basarisiz": "Başarısız",
+    "need_h2": "{short}: vize notuna göre finalden kaç almalıyım?",
+    "need_p": "Vize %{w}, final %{fw} ve final barajı {minf} iken, ham başarı notunun her harfin alt sınırına ulaşması için finalden en az kaç alman gerektiği. {round}",
+    "need_p0": "Vize %{w}, final %{fw} iken, ham başarı notunun her harfin alt sınırına ulaşması için finalden en az kaç alman gerektiği. {round}",
+    "need_note": "“>100”: finalden 100 alsan bile ulaşılamaz. Renkli hücreler: ortalama için daha azı yeterdi, final barajı nedeniyle en az {minf} gerekir.",
+    "need_note0": "“>100”: finalden 100 alsan bile ulaşılamaz. “0”: vize notun o harfin alt sınırını zaten garantiliyor.",
+    "round_none": "Tablo, ham başarı notunun yuvarlanmadığı varsayımıyla hesaplandı.",
+    "round_near": "Tablo, ham başarı notunun en yakın tam sayıya yuvarlandığı varsayımıyla hesaplandı.",
+    "th_mid": "Vize notu",
+    "notes_h2": "Bilmen gerekenler",
+    "sources_h2": "Kaynaklar",
+    "checked": "Son kontrol: {date}",
+    "disclaimer": "Bu sayfa resmî bir belge değildir. Kurallar değişebilir ve fakülteye ya da derse göre farklı uygulanabilir; kesin bilgi için bağlantıdaki belgelere ve üniversitenin öğrenci işlerine bak.",
+    "others_h2": "Diğer üniversiteler",
+    "all_link": "Bütün üniversiteler",
+    "faq_pass_q": "{short} geçme notu kaç?",
+    "faq_floor_q": "{short} final barajı var mı?",
+    "faq_weights_q": "{short} vize ve final yüzde kaç etkiliyor?",
+    "faq_system_q": "{short} bağıl değerlendirme (çan eğrisi) uyguluyor mu?",
+    "faq_gpa_q": "{short} not ortalaması (GANO) nasıl hesaplanır?",
+    "faq_scale_q": "{short} harf notları kaç puana denk geliyor?",
+    "faq_scale_a": "{title}: {list}."
+  },
+  "universities": [
+    {
+      "slug": "ondokuz-mayis-universitesi",
+      "name": "Ondokuz Mayıs Üniversitesi",
+      "short": "OMÜ",
+      "city": "Samsun",
+      "checked": "2026-12-02",
+      "lead": "OMÜ'de ham başarı notu vizenin %40'ı ile finalin %60'ından hesaplanır. Dersi geçmek için finalden en az 50 almak ve en az CC harf notuna ulaşmak gerekir; harf notları çoğu derste bağıl değerlendirmeyle verilir.",
+      "system": "Harf notları bağıl değerlendirmeyle, yani sınıfın not dağılımına göre verilir. Bağıl değerlendirmeye katılan öğrenci sayısı 10 ve altındaysa ya da dersin başarı notu ortalaması 80 ve üzerindeyse aşağıdaki sabit aralıklar (Tablo-1, mutlak değerlendirme) uygulanır. Staj, bitirme projesi, seminer gibi derslerde bağıl değerlendirme kullanılmaz. Tıp Fakültesi, Diş Hekimliği Fakültesi ve Yabancı Diller Yüksekokulu bu yönergenin kapsamı dışındadır. (Bağıl Değerlendirme Yönergesi m. 2, m. 5)",
+      "weights": "Ham başarı notu, dönem içi değerlendirmenin (vize) %40'ı ile dönem sonu sınavının (final) %60'ının toplamıdır. Bu oranlar birim kurulunun teklifi ve Senato onayıyla değiştirilebilir. (Bağıl Değerlendirme Yönergesi m. 4/d)",
+      "floor": "Var: dönem sonu sınavından 100 üzerinden en az 50 alman gerekir. 50'nin altında kalan öğrenci, bağıl değerlendirmede geçer not çıksa bile DC ile başarısız sayılır. Dönem içi değerlendirmenin ağırlıklı olduğu ve bütünleme yapılmayan birimlerde bu koşul aranmaz. (Bağıl Değerlendirme Yönergesi m. 4/ğ)",
+      "pass": "En düşük geçer not CC'dir; DC, DD ve FF başarısızdır. Finalden (ya da bütünlemeden) en az 50 alan ve ham başarı notu en az 60 olan öğrenciye, bağıl değerlendirmede daha düşük not çıksa bile CC verilir. Ham başarı notu 40'ın altındaysa öğrenci başarısız sayılır; 20'nin altındaysa bağıl değerlendirmeye alınmadan FF verilir. (Bağıl Değerlendirme Yönergesi m. 4/f, 4/g, 4/ı ve Tablo-1)",
+      "gpa": null,
+      "round": "Yönergede ham başarı notunun yuvarlanmasına ilişkin genel bir hüküm yok; bu sayfadaki hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin.",
+      "scale": {
+        "title": "OMÜ Tablo-1 (mutlak değerlendirme)",
+        "label": "OMÜ (Tablo-1)",
+        "round": "none",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            75,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            70,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            40,
+            1.5,
+            "basarisiz"
+          ],
+          [
+            "DD",
+            20,
+            1.0,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo-1, mutlak değerlendirme yapılan derslerde ham başarı notunun harf karşılığıdır. Bağıl değerlendirilen derslerde harf sınırları sınıfın dağılımına göre belirlenir; FD devamsızlık notudur. (Bağıl Değerlendirme Yönergesi m. 5 ve Tablo-1)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 50
+      },
+      "need": {
+        "targets": [
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Bütünleme sınavından sonra harf notları, dönem sonu sınavında oluşan harf notu aralıkları esas alınarak belirlenir. (Bağıl Değerlendirme Yönergesi m. 6)",
+        "Bu sayfadaki bilgiler OMÜ Bağıl Değerlendirme Yönergesi'nden alınmıştır. Not ortalamasının (GANO) hesabı ve mezuniyet koşulları çerçeve yönetmelikte düzenlenir; o kurallar bu sayfada henüz yer almıyor."
+      ],
+      "sources": [
+        {
+          "title": "Ondokuz Mayıs Üniversitesi Bağıl Değerlendirme Yönergesi (Senato kararı 31.07.2013, 2013/193; son değişiklik 05.09.2019, 2019/282)",
+          "url": "https://www.omu.edu.tr/sites/default/files/yonergeler/omubagildegerlendirmeyonergesi.pdf"
+        },
+        {
+          "title": "Çerçeve belge: Ondokuz Mayıs Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (Resmî Gazete, 29 Ocak 2023, sayı 32088)",
+          "url": "https://mutercumanlik-itbf.omu.edu.tr/en/egitim-ogretim/yonetmelikler/ONDOKUZ%20MAYIS%20%C3%9CN%C4%B0VERS%C4%B0TES%C4%B0%20%C3%96N%20L%C4%B0SANS%20VE%20L%C4%B0SANS%20E%C4%9E%C4%B0T%C4%B0M-%C3%96%C4%9ERET%C4%B0M%20Y%C3%96NETMEL%C4%B0%C4%9E%C4%B0.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "yakin-dogu-universitesi",
+      "name": "Yakın Doğu Üniversitesi",
+      "short": "YDÜ",
+      "city": "Lefkoşa",
+      "checked": "2026-12-02",
+      "lead": "Yakın Doğu Üniversitesi'nde (YDÜ, NEU) ham başarı notu kuramsal derslerde ara sınavın %40'ı ile finalin %60'ından hesaplanır. Finalden en az 30 almak gerekir; harf notları bağıl değerlendirmeyle verilir ve DD ile üzeri geçer nottur.",
+      "system": "Ders veren bütün akademik birimlerde bağıl değerlendirme uygulanır: 30 ve daha fazla öğrencisi olan sınıflarda T-skoru, 11–29 öğrencili sınıflarda yüzde dağılımı kullanılır; 10 ve daha az öğrencili sınıflarda notları öğretim elemanı belirler. Devamsız öğrenciler ve final sınavına girmeyenler değerlendirmeye alınmaz. (Bağıl Değerlendirme Sistemi Uygulama Yönergesi m. 2, 5, 9)",
+      "weights": "Kuramsal ve kuramsal-uygulamalı derslerde ham başarı notu, ara sınav ortalamasının %40'ı ile yarıyıl/yıl sonu sınavının (final) %60'ının toplamıdır. Uygulamalı derslerde oranlar %60 ve %40'tır. (Bağıl Değerlendirme Sistemi Uygulama Yönergesi m. 7)",
+      "floor": "Var: yarıyıl/yıl sonu sınavından en az 30 alman gerekir; ara sınav ortalaman ne olursa olsun bu sınır aranır. Ayrıca ham başarı notunun en az 30 olması gerekir. Bu sınırlardan birinin altında kalan öğrenciye FF verilir. (Bağıl Değerlendirme Sistemi Uygulama Yönergesi m. 8)",
+      "pass": "DD ve üzeri notlar geçer nottur; FF alan öğrenci dersi tekrar almak zorundadır. DC ve DD alınan dersler istenirse en geç üç dönem içinde tekrarlanabilir ve son alınan not geçerli olur. Genel not ortalamasının en az 2,00 olması beklenir; mezuniyet için de ortalama 2,00'ın altında olamaz. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 18, 20, 22)",
+      "gpa": "Dönem ve genel not ortalaması, her dersin kredisi ile harf notu katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur; ortalamalar virgülden sonra iki hane olarak gösterilir. Tekrar edilen derste genel ortalamaya son alınan not katılır. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 16, 20)",
+      "round": "Belgelerde ham başarı notunun yuvarlanmasına ilişkin hüküm yok; bu sayfadaki hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin.",
+      "scale": {
+        "title": "YDÜ harf notları (Yönetmelik m. 14)",
+        "label": "YDÜ (AA–FF)",
+        "round": "none",
+        "pass": "DD",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            80,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            75,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            70,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            60,
+            1.5,
+            "gecer"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "gecer"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Harf notlarının katsayıları ve 100 puan üzerinden karşılıkları yönetmelikte bu şekilde verilir. Bağıl değerlendirilen derslerde harf notu sınıfın dağılımına göre belirlenir; aynı çizelge ek sınavlarda ve mutlak notların dönüştürülmesinde kullanılır. (Yönetmelik m. 14; Bağıl Değerlendirme Sistemi Uygulama Yönergesi m. 10)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 30
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Genel not ortalaması dönem sonunda belirli sınırların altında kalan öğrenciye akademik yetersizlik uyarısı verilir: sınır 4. dönem sonunda 1,50, 5. dönemde 1,60, 6. dönemde 1,70, 7. dönemde 1,80, 8. dönem ve sonrasında 2,00'dır. (Yönetmelik m. 18)",
+        "Yönetmelik ara sınav ve final yüzdelerini kendisi belirlemez; dönem sonu ders notunu öğretim elemanı takdir eder. Yüzdeler Bağıl Değerlendirme Sistemi Uygulama Yönergesi'nde yazar. (Yönetmelik m. 12)"
+      ],
+      "sources": [
+        {
+          "title": "Yakın Doğu Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (üniversitenin sitesindeki 31.10.2024 tarihli dosya)",
+          "url": "https://neu.edu.tr/wp-content/uploads/2024/10/31/YDU-On-Lisans-Lisans-Egitim-Ogretim-Yonetmeligi-31.10.2024.pdf"
+        },
+        {
+          "title": "Yakın Doğu Üniversitesi Bağıl Değerlendirme Sistemi Uygulama Yönergesi (üniversitenin sitesindeki 21.06.2024 tarihli dosya)",
+          "url": "https://neu.edu.tr/wp-content/uploads/2024/06/21/ydu-bagil-degerlendirme-yonetmeligi-21.06.2024.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "pamukkale-universitesi",
+      "name": "Pamukkale Üniversitesi",
+      "short": "PAÜ",
+      "city": "Denizli",
+      "checked": "2026-12-02",
+      "lead": "Pamukkale Üniversitesi'nde A1–F1 harf sistemi kullanılır: C2 ve üzeri geçer, D1 ve D2 koşullu geçer nottur. Finalden 30'un altında alan ya da finale girmeyen öğrenci dersten F1 ile kalır.",
+      "system": "Notlandırma bağıldır: bağıl başarı puanı, şubenin ortalamasına ve standart sapmasına göre hesaplanır (bağıl puan = 60 + ((ham puan − ortalama) ÷ standart sapma) × 15) ve tam sayıya yuvarlanır. Ham başarı puanın 50 ve üzeriyse bağıl puanın ile ham puanından yüksek olanı geçerli olur; 50'nin altındaysa ham puanın geçerlidir. Ortalamaya giren öğrenci sayısı 15'in altındaysa, puan bütünleme sonucuna göre hesaplanıyorsa ve staj, proje, seminer gibi derslerde mutlak değerlendirme yapılır. (Değerlendirme ve Notlandırma Yönergesi m. 5)",
+      "weights": "Dönem içi notların toplam katkısı %30–%50, dönem sonu sınavının (final) katkısı %50–%70 aralığındadır; oranı dersin öğretim elemanı dönem başında belirler. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 30/3-4)",
+      "floor": "Var: dönem sonu sınavına girmeyen ya da bu sınavdan 30'un altında alan öğrenci F1 ile başarısız sayılır. (Değerlendirme ve Notlandırma Yönergesi m. 5/21)",
+      "pass": "C2 (60–64) ve üzeri notlar geçer nottur. D1 (55–59) ve D2 (50–54) koşullu geçerdir: bu notlarla dersin başarılı sayılması mezuniyet koşullarının sağlanmasına bağlıdır ve mezuniyet için akademik ortalamanın en az 2,25 olması gerekir. F1 (0–49) başarısızdır. Bu tablo 2018-2019 ve sonrasında kayıt olan öğrenciler içindir; daha önce kayıt olanlara farklı bir tablo uygulanır ve onlar için mezuniyet ortalaması 2,30'dur. (Yönetmelik m. 32, m. 43/1-c; Değerlendirme ve Notlandırma Yönergesi m. 6–7)",
+      "gpa": "Akademik ortalama, her dersin kredisi ile başarı notu katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur; kredi AKTS'ye göre tanımlanır. Tekrar edilen derste son alınan not esas alınır. Ortalamalar virgülden sonra iki hane olarak gösterilir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 36)",
+      "round": "Bağıl başarı puanı tam sayıya yuvarlanır (Değerlendirme ve Notlandırma Yönergesi m. 5/16); ham başarı puanının yuvarlanmasına ilişkin ayrı bir hüküm yok. Hesaplayıcı, uygulamadaki A1–F1 şablonunun varsayılanıyla (en yakına yuvarlama) açılır; “Ortalama yuvarlama” kutusundan değiştirebilirsin.",
+      "scale": {
+        "title": "PAÜ Tablo 1 (2018-2019 ve sonrasında kayıt olanlar)",
+        "builtin": "a1",
+        "rows": [
+          [
+            "A1",
+            95,
+            4.0,
+            "gecer"
+          ],
+          [
+            "A2",
+            90,
+            3.75,
+            "gecer"
+          ],
+          [
+            "A3",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "B1",
+            80,
+            3.25,
+            "gecer"
+          ],
+          [
+            "B2",
+            75,
+            3.0,
+            "gecer"
+          ],
+          [
+            "B3",
+            70,
+            2.75,
+            "gecer"
+          ],
+          [
+            "C1",
+            65,
+            2.5,
+            "gecer"
+          ],
+          [
+            "C2",
+            60,
+            2.25,
+            "gecer"
+          ],
+          [
+            "D1",
+            55,
+            2.0,
+            "kosullu"
+          ],
+          [
+            "D2",
+            50,
+            1.75,
+            "kosullu"
+          ],
+          [
+            "F1",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Ayrıca F2 notu devamsızlık nedeniyle başarısız anlamına gelir (katsayı 0,00). Tablo, uygulamadaki ve bu sitedeki A1–F1 ölçeğiyle aynıdır. (Yönetmelik m. 32; Değerlendirme ve Notlandırma Yönergesi m. 6)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 30
+      },
+      "need": {
+        "targets": [
+          "D2",
+          "D1",
+          "C2",
+          "C1",
+          "B3",
+          "B2",
+          "B1",
+          "A3"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik %30–%50 arasında bir oran öngördüğü için dersinin izlencesindeki oranı yaz.",
+        "Ham başarı puanın 50 ve üzeriyse bağıl değerlendirme notunu düşürmez: harf notun en az bu sayfadaki tabloda ham puanına karşılık gelen nottur. (Değerlendirme ve Notlandırma Yönergesi m. 5/17)",
+        "D1 ya da D2 koşullu geçer notu olan öğrenci bütünleme sınavına girebilir. (Uygulama Esasları Yönergesi m. 18/10)"
+      ],
+      "sources": [
+        {
+          "title": "Pamukkale Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (Resmî Gazete, 8 Eylül 2024, sayı 32656; metindeki son değişiklik: Resmî Gazete, 8 Temmuz 2026, sayı 33304)",
+          "url": "https://cdn.pau.edu.tr/APP/SYBS/159/3/PAU%20%C3%96nlisans%20Lisans%20Y%C3%B6netmeli%C4%9Fi.pdf"
+        },
+        {
+          "title": "Pamukkale Üniversitesi Değerlendirme ve Notlandırma Yönergesi (Senato kararı 17.09.2021, 17/2; son değişiklik 20.03.2024, 5/2)",
+          "url": "https://cdn.pau.edu.tr/APP/SYBS/372/2/de%C4%9Ferlendirme%20ve%20notland%C4%B1rma%20y%C3%B6nergesi.pdf"
+        },
+        {
+          "title": "Pamukkale Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği Uygulama Esasları Yönergesi (Senato kararı 19.09.2024, 18/4; son değişiklik 25.12.2024, 27/6)",
+          "url": "https://cdn.pau.edu.tr/APP/SYBS/215/3/%C3%96N%20L%C4%B0SANS%20VE%20L%C4%B0SANS%20E%C4%9E%C4%B0T%C4%B0M-%C3%96%C4%9ERET%C4%B0M%20Y%C3%96NETMEL%C4%B0%C4%9E%C4%B0%20UYGULAMA%20ESASLARI%20Y%C3%96NERGES%C4%B0.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "marmara-universitesi",
+      "name": "Marmara Üniversitesi",
+      "short": "Marmara",
+      "city": "İstanbul",
+      "checked": "2026-12-02",
+      "lead": "Marmara Üniversitesi'nde başarı notu tam sayıya yuvarlanır; doğrudan dönüşüm tablosunda DD (50–54) ve üzeri notlar başarılıdır. Bağıl değerlendirme kullanılmayan derslerde finalden en az 50 almak gerekir. Değerlendirme yöntemini ve sınav ağırlıklarını birim kurulu belirler.",
+      "system": "Değerlendirme yöntemini birim kurulu belirler: bağıl değerlendirme sistemi (BDS) ya da doğrudan dönüşüm sistemi (DDS). BDS'de başarı koşulunu sağlayan öğrenci sayısı 30 ve üzeriyse T-skoru, 10–29 ise yüzde oranları kullanılır; 10'dan azsa notları öğretim elemanı takdir eder. Staj, proje, bitirme tezi, seminer gibi derslerde BDS kullanılmaz. (Sınav ve Başarı Değerlendirme Yönergesi m. 6–11)",
+      "weights": "Yarıyıl içi değerlendirmenin katkısı birime göre %40, %50 ya da %60'tır (yönergedeki tabloda en yaygın değer %40); ara sınavların toplam katkısı en az %20 olmalıdır. Yarıyıl sonu sınavının (final) katkısı en az %40, en çok %60'tır. Oranları birim kurulu belirler. (Sınav ve Başarı Değerlendirme Yönergesi m. 3/4-5, m. 4/2, Tablo 1)",
+      "floor": "Var. Bağıl değerlendirme kullanılmayan derslerde fakülte, yüksekokul ve meslek yüksekokulu öğrencisinin yarıyıl sonu ya da bütünleme sınavından en az 50 alması gerekir; yıl esasına göre eğitim yapan birimlerde bu sınır 60'tır. Bağıl değerlendirmede sınav alt sınırı birime göre belirlenir ve 35'in altında olamaz; sınırın altında kalan öğrenciye FF verilir. (Sınav ve Başarı Değerlendirme Yönergesi m. 4/4, m. 8/3, m. 9, m. 10)",
+      "pass": "Fakülte, yüksekokul ve meslek yüksekokullarında AA, BA, BB, CB, CC, DC ve DD başarılı; FD ve FF başarısızdır. Diş Hekimliği ve Tıp Fakültelerinde DD de başarısız sayılır; Diş Hekimliği Fakültesi'nde bağıl değerlendirme dışındaki derslerde başarı notunun en az 65 olması gerekir. (Sınav ve Başarı Değerlendirme Yönergesi m. 5/2, m. 14/3)",
+      "gpa": null,
+      "round": "Başarı notu tam sayıya yuvarlanır: virgülden sonraki ilk hane 5 ya da daha büyükse yukarı, küçükse aşağı. Bu sayfadaki hesaplayıcı da bu kuralla (en yakın) açılır. (Sınav ve Başarı Değerlendirme Yönergesi m. 5/1)",
+      "scale": {
+        "title": "Marmara Üniversitesi Tablo 2 (doğrudan dönüşüm sistemi)",
+        "label": "Marmara (Tablo 2)",
+        "round": "near",
+        "pass": "DD",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            80,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            75,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            65,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            55,
+            1.5,
+            "gecer"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "gecer"
+          ],
+          [
+            "FD",
+            45,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo 2, doğrudan dönüşüm sistemi uygulanan derslerde başarı notunun harf karşılığıdır; bağıl değerlendirilen derslerde harf notu sınıfın dağılımına göre belirlenir. Durum sütunu fakülte, yüksekokul ve meslek yüksekokulları içindir. Ayrıca S (50–100, başarılı) ve U (0–49, başarısız) notları ortalamaya katılmaz. (Sınav ve Başarı Değerlendirme Yönergesi m. 7, m. 14/3)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 50
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Bağıl değerlendirmede sınav alt sınırı ve başarı notu alt sınırı birime göre değişir: yönergedeki tabloda en yaygın değer 40'tır, bazı birimlerde 35, Hukuk Fakültesi'nde sınav alt sınırı 50'dir. Hesaplayıcıdaki final barajını kendi birimine göre değiştir. (Sınav ve Başarı Değerlendirme Yönergesi Tablo 1, m. 8/3)",
+        "Hesaplayıcıda vize ağırlığı %40 girilmiştir; biriminde yarıyıl içi katkı %50 ya da %60 ise onu yaz.",
+        "Not ortalamasının (GANO) hesabı bu yönergede değil, Marmara Üniversitesi Önlisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği'nde (Resmî Gazete, 28 Eylül 2012, sayı 28425) düzenlenir; o kurallar bu sayfada henüz yer almıyor."
+      ],
+      "sources": [
+        {
+          "title": "Marmara Üniversitesi Sınav ve Başarı Değerlendirme Yönergesi (Senato kararları 03.07.2008/262-9, 12.10.2016/51-10; son değişiklik 04.11.2025/469-2)",
+          "url": "https://www.marmara.edu.tr/dosya/oidb/Mevzuat/2025/Sinav_ve_basari_degerlendirme_y%C3%B6nergesi_mu-04122025.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "gazi-universitesi",
+      "name": "Gazi Üniversitesi",
+      "short": "Gazi",
+      "city": "Ankara",
+      "checked": "2026-12-02",
+      "lead": "Gazi Üniversitesi'nde CC (60–64) ve üzeri notlar başarılıdır; DC ve DD, o yarıyılın not ortalaması 2,00 ve üzerindeyse başarılı sayılır. Ham başarı puanı 40'ın altında kalan öğrenci doğrudan FF alır.",
+      "system": "Sınavlar mutlak ya da bağıl ölçütlere göre değerlendirilir; aşağıdaki tablo mutlak değerlendirme içindir. Başarı harf notu, dersin Senato onaylı ders tanımlama formundaki değerlendirme ölçütlerine göre belirlenir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 12/7, m. 16/2, m. 16/5)",
+      "weights": "Yönetmelik ara sınav ve dönem sonu sınavı (final) için sabit bir oran vermez; oranlar dersin tanımlama formundaki değerlendirme ölçütlerinde yazar. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 16/2)",
+      "floor": "Dönem sonu sınavı için ayrı bir alt sınır yok. Ancak ham başarı puanı 40,00'ın altında olan öğrenci doğrudan FF alır ve dersten başarısız olur. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 16/4)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC ve DD, ilgili yarıyılın ya da yılın sonundaki not ortalaması 2,00 ve üzerindeyse başarılı kabul edilir. FD ve FF başarısızdır. Mezuniyet için genel not ortalamasının en az 2,00 olması gerekir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 16/6-7, m. 19/3)",
+      "gpa": "Not ortalaması, her dersin kredisi ile harf notu katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur; ortalamalar virgülden sonra iki hane olarak gösterilir. Tekrar edilen derste en son alınan not geçerlidir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 11/12, m. 17)",
+      "round": "Yönetmelikte başarı puanının yuvarlanmasına ilişkin hüküm yok; bu sayfadaki hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin.",
+      "scale": {
+        "title": "Gazi Üniversitesi mutlak değerlendirme tablosu (Yönetmelik m. 16/5)",
+        "label": "Gazi (mutlak)",
+        "round": "none",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            80,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            70,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            65,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            55,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FD",
+            41,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo mutlak değerlendirme içindir; bağıl değerlendirilen derslerde harf sınırları farklı olabilir. Ayrıca D (devamsız), G (girmedi), E (eksik) ve VZ (dersten çekilme) notları vardır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 16/5)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 0
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik oran belirlemediği için dersinin tanımlama formundaki oranı yaz.",
+        "Bütünleme sınavlarının uygulama esaslarını Senato belirler. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 15/10)"
+      ],
+      "sources": [
+        {
+          "title": "Gazi Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 21 Ekim 2025, sayı 33054; üniversitenin sitesindeki kopya)",
+          "url": "https://webupload.gazi.edu.tr/upload/46/2025/11/17/045b1e51-b40f-4fde-b7d2-d94d441f1e78-21-ekim-2025-sali-resmi-gazete.pdf"
+        }
+      ]
+    }
+  ]
+}

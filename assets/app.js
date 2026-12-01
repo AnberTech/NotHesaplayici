@@ -42,6 +42,8 @@ function rkey(box){var s=$('[data-k=round]',box);return s&&RND[s.value]?s.value:
 var DEMO={aa:['BA','BB','AA'],a1:['A3','B2','A1'],af:['A','B','A'],us:['A−','B','A'],five:['4,5','4,0','5,0']};
 /* hedef harf notu için varsayılan: en düşük geçer not */
 var PASS={aa:'DD',a1:'D2',af:'D',us:'D−',five:'3,0'};
+/* sayfa kendi not sistemini ekleyebilir (üniversite sayfaları); uygulamadaki özel skala gibi, hesap kuralları aynı kalır */
+if(NH.custom&&NH.custom.scale){SCALES[NH.custom.key]=NH.custom.scale;ROUND[NH.custom.key]=NH.custom.round;DEMO[NH.custom.key]=NH.custom.demo;PASS[NH.custom.key]=NH.custom.pass}
 function fmt(x,d){try{return x.toLocaleString(NH.lang,{minimumFractionDigits:d,maximumFractionDigits:d})}catch(e){return x.toFixed(d)}}
 function num(box,k,def){var el=$('[data-k='+k+']',box);if(!el||el.value==='')return def||0;var v=parseFloat(String(el.value).replace(',','.'));return isNaN(v)?(def||0):Math.max(0,Math.min(100,v))}
 function scaleKey(box){var s=$('[data-k=scale]',box);return s&&SCALES[s.value]?s.value:(SCALES[NH.scale]?NH.scale:'us')}

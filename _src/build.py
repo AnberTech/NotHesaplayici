@@ -16,6 +16,8 @@ import os
 import re
 import sys
 
+import extra_pages
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
 SITE = 'https://anbertech.github.io/NotHesaplayici/'
@@ -282,8 +284,10 @@ def field(label, k, value, extra=''):
     return f'<label>{e(label)}<input data-k="{k}" type="number" inputmode="decimal" min="0" max="100" value="{value}"{extra}></label>'
 
 
-def scale_select(t):
-    opts = ''.join(f'<option value="{k}">{e(t[f"scale_{k}"])}</option>' for k in ('aa', 'a1', 'af', 'us', 'five'))
+def scale_select(t, extra=None):
+    """extra: (anahtar, ad) — sayfaya özel not sistemi (üniversite sayfaları) listenin başına eklenir."""
+    opts = (f'<option value="{extra[0]}">{e(extra[1])}</option>' if extra else '') + \
+        ''.join(f'<option value="{k}">{e(t[f"scale_{k}"])}</option>' for k in ('aa', 'a1', 'af', 'us', 'five'))
     return f'<label>{e(t["f_scale"])}<select data-k="scale">{opts}</select></label>'
 
 
@@ -296,29 +300,29 @@ def fw_line(t):
     return f'<p class="fw">{e(t["f_final_w"])}: <b dir="ltr" data-o="fw">60%</b></p>'
 
 
-def calc_avg(t, full):
+def calc_avg(t, full, midw=40, extra=None):
     hw = (field(t['f_hw'], 'hw', 0) + field(t['f_hw_w'], 'hww', 0)) if full else ''
-    return (f'<div data-calc="avg"><div class="fields four">{field(t["f_mid"], "mid", 62)}{field(t["f_mid_w"], "midw", 40)}{hw}'
-            f'{field(t["f_final"], "final", 75)}{scale_select(t)}{round_select(t)}</div>{fw_line(t)}'
+    return (f'<div data-calc="avg"><div class="fields four">{field(t["f_mid"], "mid", 62)}{field(t["f_mid_w"], "midw", midw)}{hw}'
+            f'{field(t["f_final"], "final", 75)}{scale_select(t, extra)}{round_select(t)}</div>{fw_line(t)}'
             f'<div class="out"><div><small>{e(t["out_avg"])}</small><b dir="ltr" data-o="avg">0</b></div>'
             f'<div><small>{e(t["out_letter"])}</small><b dir="ltr" data-o="letter">—</b></div></div>'
             f'<input type="range" data-k="finalr" min="0" max="100" value="75" aria-label="{e(t["f_final"])}">'
             f'<p class="note" data-o="msg" aria-live="polite"></p></div>')
 
 
-def calc_need(t, full):
+def calc_need(t, full, mid=55, midw=40, minf=0, extra=None):
     hw = (field(t['f_hw'], 'hw', 0) + field(t['f_hw_w'], 'hww', 0)) if full else ''
-    minf = field(t['f_min_final'], 'minf', 0) if full else ''
+    minf = field(t['f_min_final'], 'minf', minf) if full else ''
     table = (f'<table class="ltable"><thead><tr><th>{e(t["th_letter"])}</th><th>{e(t["th_min"])}</th><th>{e(t["th_coef"])}</th>'
              f'<th>{e(t["th_need"])}</th></tr></thead><tbody data-o="table"></tbody></table>') if full else ''
-    return (f'<div data-calc="need"><div class="fields four">{field(t["f_mid"], "mid", 55)}{field(t["f_mid_w"], "midw", 40)}{hw}'
-            f'<label>{e(t["f_target"])}<select data-k="target"></select></label>{minf}{scale_select(t)}{round_select(t)}</div>{fw_line(t)}'
+    return (f'<div data-calc="need"><div class="fields four">{field(t["f_mid"], "mid", mid)}{field(t["f_mid_w"], "midw", midw)}{hw}'
+            f'<label>{e(t["f_target"])}<select data-k="target"></select></label>{minf}{scale_select(t, extra)}{round_select(t)}</div>{fw_line(t)}'
             f'<div class="out one"><div><small>{e(t["out_need"])}</small><b dir="ltr" data-o="need">0</b></div></div>'
             f'<p class="note" data-o="msg" aria-live="polite"></p>{table}</div>')
 
 
-def calc_gpa(t):
-    return (f'<div data-calc="gpa"><div class="fields">{scale_select(t)}</div><div data-o="rows" style="margin-top:14px"></div>'
+def calc_gpa(t, extra=None):
+    return (f'<div data-calc="gpa"><div class="fields">{scale_select(t, extra)}</div><div data-o="rows" style="margin-top:14px"></div>'
             f'<template><div class="row"><input class="cn" placeholder="{e(t["ph_course"])}" aria-label="{e(t["ph_course"])}">'
             f'<input class="cc" type="number" inputmode="decimal" min="0" value="3" aria-label="{e(t["aria_credit"])}">'
             f'<select class="cg" aria-label="{e(t["aria_letter"])}"></select>'
@@ -348,8 +352,8 @@ def org():
     return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.github.io/', 'email': EMAIL}
 
 
-def nh_data(code, t):
-    d = {'lang': code, 'scale': LANG[code][5],
+def nh_data(code, t, scale=None, custom=None):
+    d = {'lang': code, 'scale': scale or LANG[code][5], **({'custom': custom} if custom else {}),
          't': {'impossible': t['msg_impossible'], 'already': t['msg_already'], 'baraj': t['msg_baraj'],
                'weights': t['msg_weights'], 'courses': t['demo_courses']}}
     return '<script>window.NH=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';</script>'
@@ -373,13 +377,13 @@ class Ctx:
         self.support, self.privacy = lang_up + 'support.html', lang_up + 'privacy.html'
 
 
-def page(tpl, c, built, title, desc, url, url_of, main, graph, name):
+def page(tpl, c, built, title, desc, url, url_of, main, graph, name, scale=None, custom=None):
     t = c.t
     ctx = {'lang': c.code, 'dir': LANG[c.code][1], 'base': c.base,
            'head_meta': head_meta(c.code, title, desc, url, built, url_of, c.base),
            'header': header(c.code, t, c.base, c.home, c.support, c.privacy, lang_menu(c.code, built, url_of, t, c.base)),
            'main': main, 'footer': footer(t, c.home, c.tools, c.support, c.privacy),
-           'nh_data': nh_data(c.code, t), 'jsonld': jsonld(graph) if graph else ''}
+           'nh_data': nh_data(c.code, t, scale, custom), 'jsonld': jsonld(graph) if graph else ''}
     write(os.path.join(ROOT, lang_dir(c.code), name), render(tpl, ctx, f'{c.code}/{name}'))
 
 
@@ -448,7 +452,7 @@ def build_home(code, T, built, legal_built, tpl):
     page(tpl, c, built, t['title'], t['meta_desc'], url, home_url, main, graph, 'index.html')
 
 
-def build_tool(code, tool, T, built, legal_built, tpl):
+def build_tool(code, tool, T, built, legal_built, tpl, more=''):
     c = Ctx(code, T, built, legal_built, 1)
     t, b = c.t, c.base
     calc = {'fin': lambda: calc_need(t, True), 'avg': lambda: calc_avg(t, True), 'gpa': lambda: calc_gpa(t)}[tool]()
@@ -463,7 +467,7 @@ def build_tool(code, tool, T, built, legal_built, tpl):
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="demo calc">{calc}</div>
 <p class="scale-note">{e(t["scale_note"])}</p></div></section>
-<section class="sec"><div class="wrap prose">{prose}</div></section>
+<section class="sec"><div class="wrap prose">{prose}</div></section>{more}
 <section class="sec"><div class="wrap"><div class="tcta reveal"><img src="{b}assets/img/logo.png" alt="" width="96" height="96">
 <div><h2>{e(t["tool_cta_title"])}</h2><p>{e(t["tool_cta_text"])}</p>{stores(code, t, b, tool)}</div></div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>{e(t["other_tools"])}</h2></div><div class="tools">{others}</div></div></section>
@@ -506,10 +510,11 @@ def build_docs(code, T, L, legal_built, tpl):
         page(tpl, c, legal_built, title, desc, url_of(code), url_of, main, graph, name)
 
 
-def build_sitemap(built, T, legal_built):
+def build_sitemap(built, T, legal_built, extra=()):
     today = datetime.date.today().isoformat()
     groups = [(home_url, '1.0', built)] + [(lambda c, x=x: tool_url(c, T, x), '0.9', built) for x in TOOLS] + \
-             [(lambda c: doc_url(c, 'support.html'), '0.3', legal_built), (lambda c: doc_url(c, 'privacy.html'), '0.3', legal_built)]
+             [(lambda c: doc_url(c, 'support.html'), '0.3', legal_built), (lambda c: doc_url(c, 'privacy.html'), '0.3', legal_built)] + \
+             list(extra)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for url_of, prio, codes in groups:
@@ -522,7 +527,7 @@ def build_sitemap(built, T, legal_built):
     write(os.path.join(ROOT, 'sitemap.xml'), '\n'.join(out) + '\n')
 
 
-def build_llms(built, T):
+def build_llms(built, T, extra=()):
     en = 'en' if 'en' in built else 'tr'
     names = {'fin': 'Final grade calculator (what do I need on my final?)', 'avg': 'Course average / weighted grade calculator',
              'gpa': 'GPA calculator (Turkish: GANO / AGNO hesaplama)'}
@@ -560,6 +565,7 @@ def build_llms(built, T):
         '(target average − midterm × midterm weight − assignment × assignment weight) ÷ final weight, rounded up and never below the minimum final grade; '
         'GPA = Σ (grade points × credits) ÷ Σ credits.',
         '',
+        *extra,
         '## The app',
         '',
         f'- App Store: https://apps.apple.com/app/id{APP_ID} (free; no ads, no in-app purchases, no account, works offline)',
@@ -604,16 +610,19 @@ def main():
     if not {'tr', 'en'} <= set(legal_built):
         sys.exit('legal/tr.json ve legal/en.json gerekli')
     tpl = read(os.path.join(SRC, 'page.html'))
+    extra = extra_pages.Extra(sys.modules[__name__], T, built, legal_built, tpl)
     for c in built:
         build_home(c, T, built, legal_built, tpl)
         for x in TOOLS:
-            build_tool(c, x, T, built, legal_built, tpl)
+            build_tool(c, x, T, built, legal_built, tpl, extra.more(c, x))
     for c in legal_built:
         build_docs(c, T, L, legal_built, tpl)
-    build_sitemap(built, T, legal_built)
-    build_llms(built, T)
+    extra.build()
+    build_sitemap(built, T, legal_built, extra.groups)
+    build_llms(built, T, extra.llms())
     print('üretildi:', ', '.join(built))
     print('gizlilik/destek:', ', '.join(legal_built))
+    print('ek sayfalar:', ', '.join(f'{k} {n}' for k, n in extra.count.items()))
 
 
 if __name__ == '__main__':
