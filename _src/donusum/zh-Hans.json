@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ".",
+  "months": [
+    "一月",
+    "二月",
+    "三月",
+    "四月",
+    "五月",
+    "六月",
+    "七月",
+    "八月",
+    "九月",
+    "十月",
+    "十一月",
+    "十二月"
+  ],
+  "date_fmt": "{y}年{month}{d}日",
+  "more_h2": "成绩换算与等级",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/4-0-gpa-to-percentage",
+      "name": "4.0 GPA 换算百分制成绩",
+      "card": "美国常用等级对照表，以及土耳其官方的 4.00 制与百分制换算表。",
+      "title": "4.0 GPA 换算百分制成绩：换算表与等级对照 | 成绩计算器",
+      "desc": "将 4.0 制 GPA 换算为百分制成绩：参考美国常用等级对照表（A = [range:us:A]、B = [range:us:B] 等）和土耳其官方 YÖK 换算表（4.00 = [yok:4.00]、3.00 = [yok:3.00]）。了解两种评分制的区别，并查看资料来源。",
+      "h1_html": "4.0 GPA <em>换算百分制成绩</em>",
+      "lead": "GPA 换算没有统一的官方公式：不同国家，甚至不同学校，使用的方法都可能不同。本页提供大家最常查询的两种参考：美国常用等级对照表和土耳其官方换算表。",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "美国 4.0 制：绩点与百分制分数范围",
+          "th_letter": "等级",
+          "th_range": "课程总成绩 (%)",
+          "th_coef": "绩点",
+          "p": "这是美国常用的带加减号评分制，也是成绩计算器应用中默认的“A+/A− … F（美制 4.0）”评分制。表格列出了各绩点对应的百分制分数范围。各校自行规定等级分数线，请核对课程大纲或成绩单上的说明。"
+        },
+        {
+          "type": "prose",
+          "h2": "为什么 GPA 没有唯一对应的百分制成绩",
+          "html": "GPA 是绩点的平均值，而每个绩点都对应一个百分制分数范围：在上表的评分制中，课程总成绩从 [min:us:B] 到 [max:us:B]，都计为相同的 [coef:us:B] 绩点。因此，将 GPA 反向换算成一个百分制分数，始终需要采用某种约定。如果申请要求提供百分制成绩，请使用自己成绩单上注明的换算方法，或申请机构指定的换算表。"
+        },
+        {
+          "type": "conv",
+          "h2": "土耳其：官方 YÖK 换算表",
+          "label_g": "土耳其 4.00 制 GPA",
+          "label_p": "按百分制成绩反查",
+          "out": "YÖK 表中 {g} 对应的百分制成绩",
+          "p": "土耳其高等教育委员会（YÖK）发布了官方换算表“4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları”（4 分制成绩对应的百分制成绩）。例如，大学招聘研究助理和讲师时会使用此表。输入土耳其大学的 GPA，即可查询表中对应的百分制成绩。",
+          "msg_range": "表格涵盖 1.00 至 4.00。",
+          "msg_exact": "表中 {p} 对应的 GPA 为 {g}。",
+          "msg_between": "表中没有 {p}：它位于 {g1} = {p1} 和 {g2} = {p2} 这两行之间。",
+          "note": "结果直接取自下方官方表格，不作估算。",
+          "out_rev": "YÖK 表中你的百分制成绩对应的 4 分制成绩",
+          "msg_range_p": "表格涵盖 30 至 100。"
+        },
+        {
+          "type": "quick",
+          "h2": "YÖK 表中的常用数值",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "完整 YÖK 表（4.00 至 1.00）",
+          "th_g": "4 分制成绩",
+          "th_p": "对应百分制成绩",
+          "p": "每行左侧是 4 分制成绩，右侧是对应的百分制成绩。表格包含从 [g:4.00] = [yok:4.00] 到 [g:1.00] = [yok:1.00] 的全部 [n_yok] 个数值。"
+        },
+        {
+          "type": "prose",
+          "h2": "YÖK 表的数值如何得出",
+          "html": "表格两端为 <b>4.00 = 100</b> 和 <b>1.00 = 30</b>，中间按线性关系换算。全部 [n_yok] 个数值均符合公式<b>百分制成绩 = 30 + (GPA − 1) × 70 ÷ 3</b>，结果保留两位小数，直接截断，不作四舍五入：3.99 算得 99.7667，表中记为 [yok:3.99]。<br><br>这套换算制与等级分数范围不同。在土耳其常用的 AA–FF 评分制中，单门课程获得 CC（[coef:aa:CC]）表示分数为 [range:aa:CC]，但 GPA 为 2.00 时，在此表中对应 [yok:2.00]。土耳其各大学也可能使用自己的换算表，结果可能不同；请确认申请机构要求使用哪一张表。"
+        },
+        {
+          "type": "sources",
+          "h2": "资料来源",
+          "checked": "上次核查：[checked]",
+          "items": [
+            [
+              "土耳其高等教育委员会（YÖK），“4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları”（YÖK 官网的土耳其语文件，未注明日期）",
+              "src:yok"
+            ],
+            [
+              "阿塔图尔克大学教务处发布的同一张表（本页数值逐行抄录自该表，并与 YÖK 文件核对）",
+              "src:atauni"
+            ],
+            [
+              "埃斯基谢希尔奥斯曼加齐大学校务委员会于 2008 年 12 月 24 日通过的第 30/2 号决议，其中说明 YÖK 于 2008 年 10 月 9 日采用了此表",
+              "src:esogu"
+            ],
+            [
+              "《聘任教授职级以外学术人员的统一考试与入职考试条例》第 6(3) 条（土耳其《官方公报》，2018 年 11 月 9 日，第 30590 号）",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "相关页面",
+          "items": [
+            [
+              "GPA 计算器",
+              "tool:gpa"
+            ],
+            [
+              "等级对照表",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "GPA 3.0 相当于百分制多少分？",
+          "在美国常用评分制中，3.0 对应 B，分数范围为 [range:us:B]%。在土耳其官方 YÖK 表中，GPA 3.00 对应 [yok:3.00]。"
+        ],
+        [
+          "GPA 3.5 相当于百分制多少分？",
+          "在美国常用评分制中，3.5 介于 B+（[coef:us:B+]，[range:us:B+]%）与 A−（[coef:us:A−]，[range:us:A−]%）之间。在土耳其 YÖK 表中，GPA 3.50 对应 [yok:3.50]。"
+        ],
+        [
+          "GPA 4.0 相当于百分制多少分？",
+          "在美国常用评分制中，4.0 对应 A 或 A+，即 [min:us:A]% 及以上。在土耳其 YÖK 表中，4.00 对应 [yok:4.00]。"
+        ],
+        [
+          "GPA 换算百分制成绩有官方公式吗？",
+          "没有通用的官方公式。美国各校自行规定评分制。土耳其高等教育委员会（YÖK）发布了官方换算表，本页列出了完整内容；各大学也可能另有自己的换算表。"
+        ],
+        [
+          "如何将百分制成绩换算为 4.0 制 GPA？",
+          "先按学校的评分制，将每门课的成绩换成绩点，再乘以该课程的学分，将结果相加后除以总学分。GPA 计算器可以帮你完成这些计算。"
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/letter-grade-chart",
+      "name": "等级对照表",
+      "card": "美国和土耳其评分制中，各等级对应的百分制分数范围与绩点。",
+      "title": "等级对照表：百分制分数范围与 GPA 绩点 | 成绩计算器",
+      "desc": "查询各等级对应的百分制分数范围和 4.0 制绩点，涵盖成绩计算器应用中的美国 A+/A− … F 评分制和土耳其 AA–FF 评分制。了解等级如何参与 GPA 计算，以及不同学校评分标准的差异。各校的等级分数线可能不同，请以本校规定为准。",
+      "h1_html": "等级<em>对照表</em>",
+      "lead": "查看成绩计算器应用所用评分制中，各等级对应的百分制分数范围与绩点。各校自行规定等级分数线；本表仅供参考，请核对本校的评分规定。",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "美国评分制：A+ 至 F",
+          "th_letter": "等级",
+          "th_range": "课程总成绩 (%)",
+          "th_coef": "绩点",
+          "p": "美国常用的 4.0 制带加减号评分制。A 和 A+ 的绩点均为 4.0。"
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "土耳其评分制：AA 至 FF",
+          "th_letter": "等级",
+          "th_range": "课程总成绩（满分 100）",
+          "th_coef": "绩点",
+          "p": "土耳其大学常用的评分制。绩点从 4.00（AA）到 0.00（FF），每档相差半个绩点。"
+        },
+        {
+          "type": "prose",
+          "h2": "所有学校的等级分数线都一样吗？",
+          "html": "不一样。每所学校，有时甚至每位教师，都会自行规定百分制分数范围、绩点和及格分。有些采用上表这样的固定分数范围；另一些采用相对评分，因此相同的百分制成绩在不同课堂中可能对应不同等级。如果学校采用不同的评分制，你可以在应用中修改分数范围和绩点，使其与学校规定完全一致。"
+        },
+        {
+          "type": "prose",
+          "h2": "绩点有什么用？",
+          "html": "GPA 是按学分加权的平均绩点：<b>GPA = Σ（绩点 × 学分）÷ Σ 学分</b>。例如，一门 4 学分课程获得 A−（[coef:us:A−]），另一门 3 学分课程获得 B（[coef:us:B]），则 GPA 为 (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>。"
+        },
+        {
+          "type": "links",
+          "h2": "相关页面",
+          "items": [
+            [
+              "GPA 计算器",
+              "tool:gpa"
+            ],
+            [
+              "课程平均分计算器与等级换算",
+              "tool:avg"
+            ],
+            [
+              "4.0 GPA 换算百分制成绩",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A 等级对应百分制多少分？",
+          "在美国常用评分制中，A 对应 [range:us:A]%，A+ 对应 [range:us:A+]%；两者的绩点均为 [coef:us:A]。A− 对应 [range:us:A−]%（[coef:us:A−]）。"
+        ],
+        [
+          "C 等级对应百分制多少分？",
+          "在同一评分制中，C 对应 [range:us:C]%，绩点为 [coef:us:C]。C+ 对应 [range:us:C+]%（[coef:us:C+]），C− 对应 [range:us:C−]%（[coef:us:C−]）。"
+        ],
+        [
+          "D 等级算及格吗？",
+          "这取决于学校和课程。D 通常能让单门课程及格，但许多专业要求专业课或先修课至少达到 C。请查看学校的规定。"
+        ],
+        [
+          "如何将等级换算为 GPA？",
+          "每个等级都有对应的绩点。将绩点乘以课程学分，把所有课程的结果相加，再除以总学分。"
+        ],
+        [
+          "土耳其 AA–FF 评分制是什么？",
+          "这是一种用两个字母表示等级的 4.00 制：AA（[range:aa:AA]）对应绩点 [coef:aa:AA]，BA（[range:aa:BA]）对应 [coef:aa:BA]，BB（[range:aa:BB]）对应 [coef:aa:BB]，依次降至 FF（[range:aa:FF]），对应 [coef:aa:FF]。各大学的分数范围可能不同。"
+        ]
+      ]
+    }
+  }
+}

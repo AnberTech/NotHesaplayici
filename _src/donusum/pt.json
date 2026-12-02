@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ",",
+  "months": [
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro"
+  ],
+  "date_fmt": "{d} de {month} de {y}",
+  "more_h2": "Conversão de notas e notas por letras",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/gpa-4-0-para-porcentagem",
+      "name": "GPA 4,0 para porcentagem",
+      "card": "Tabela comum de notas por letras dos EUA e tabela oficial da Turquia para conversão de 4,00 para 100.",
+      "title": "GPA 4,0 para porcentagem: tabelas | Calculadora de Notas",
+      "desc": "Converta GPA 4,0 em porcentagem: escala dos EUA (A = [range:us:A], B = [range:us:B] …) e tabela YÖK da Turquia (4,00 = [yok:4.00], 3,00 = [yok:3.00]), com fontes.",
+      "h1_html": "GPA 4,0 <em>para porcentagem</em>",
+      "lead": "Não existe uma fórmula oficial única: cada país, e muitas vezes cada instituição, faz a conversão de forma diferente. Esta página traz duas das referências mais procuradas: a tabela comum de notas por letras dos EUA e a tabela oficial de conversão da Turquia.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Escala 4,0 dos EUA: pontos e faixas percentuais",
+          "th_letter": "Letra",
+          "th_range": "Média da disciplina (%)",
+          "th_coef": "Pontos",
+          "p": "Uma escala comum dos EUA com sinais de mais e menos, usada como padrão na opção “A+/A− … F (EUA, 4,0)” da Calculadora de Notas. Ela mostra a faixa percentual correspondente a cada valor em pontos. As instituições definem seus próprios limites, então consulte o plano de ensino ou a legenda do seu histórico escolar."
+        },
+        {
+          "type": "prose",
+          "h2": "Por que o GPA não tem uma porcentagem exata?",
+          "html": "O GPA é uma média dos pontos das notas, e cada valor em pontos abrange uma faixa de porcentagens: na escala acima, qualquer média da disciplina de [min:us:B] a [max:us:B] equivale aos mesmos [coef:us:B] pontos. Por isso, converter um GPA de volta para uma única porcentagem sempre depende de uma convenção. Se uma inscrição pedir uma porcentagem, use a conversão indicada no seu histórico escolar ou a tabela exigida pela instituição à qual você está se candidatando."
+        },
+        {
+          "type": "conv",
+          "h2": "Turquia: tabela oficial de conversão do YÖK",
+          "label_g": "GPA na escala turca de 4,00",
+          "label_p": "Consultar a partir de uma nota de 0 a 100",
+          "out": "Equivalente de {g} na escala de 100 pontos na tabela YÖK",
+          "p": "Na Turquia, o Conselho de Ensino Superior (YÖK) publica uma tabela oficial, “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (equivalentes na escala de 100 pontos das notas na escala de 4 pontos). Ela é usada, por exemplo, na contratação de assistentes de pesquisa e docentes pelas universidades. Digite um GPA de uma universidade turca para consultar o equivalente nessa tabela.",
+          "msg_range": "A tabela abrange de 1,00 a 4,00.",
+          "msg_exact": "Na tabela, {p} corresponde a um GPA de {g}.",
+          "msg_between": "{p} não consta na tabela: fica entre as linhas {g1} = {p1} e {g2} = {p2}.",
+          "note": "O resultado é consultado na tabela oficial abaixo; nenhum valor é estimado.",
+          "out_rev": "Equivalente da sua nota de 0 a 100 na escala de 4 pontos na tabela YÖK",
+          "msg_range_p": "A tabela abrange de 30 a 100."
+        },
+        {
+          "type": "quick",
+          "h2": "Valores comuns na tabela YÖK",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Tabela YÖK completa (de 4,00 a 1,00)",
+          "th_g": "Nota na escala de 4 pontos",
+          "th_p": "Equivalente na escala de 100 pontos",
+          "p": "Em cada linha, o número à esquerda é a nota na escala de 4 pontos e o número à direita é seu equivalente na escala de 100 pontos. A tabela contém todos os [n_yok] valores, de [g:4.00] = [yok:4.00] até [g:1.00] = [yok:1.00]."
+        },
+        {
+          "type": "prose",
+          "h2": "Como a tabela YÖK é calculada",
+          "html": "A tabela é linear entre seus dois extremos, <b>4,00 = 100</b> e <b>1,00 = 30</b>. Todos os [n_yok] valores seguem a fórmula <b>nota na escala de 100 pontos = 30 + (GPA − 1) × 70 ÷ 3</b>, com o resultado truncado, sem arredondamento, após duas casas decimais: 3,99 resulta em 99,7667 e a tabela indica [yok:3.99].<br><br>Essa escala é diferente das faixas das notas por letras. Na escala turca comum AA–FF, uma disciplina com letra CC ([coef:aa:CC]) corresponde a uma nota de [range:aa:CC], mas um GPA de 2,00 é convertido em [yok:2.00] nesta tabela. As universidades turcas também podem ter tabelas próprias de conversão, que podem dar resultados diferentes; confira qual é exigida pela instituição à qual você está se candidatando."
+        },
+        {
+          "type": "sources",
+          "h2": "Fontes",
+          "checked": "Última verificação: [checked]",
+          "items": [
+            [
+              "Conselho de Ensino Superior da Turquia (YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (documento no próprio site do YÖK, em turco, sem data)",
+              "src:yok"
+            ],
+            [
+              "A mesma tabela publicada pela Secretaria Acadêmica da Universidade Atatürk (os valores desta página foram copiados dela linha por linha e comparados com o documento do YÖK)",
+              "src:atauni"
+            ],
+            [
+              "Decisão 30/2 do Senado da Universidade Eskişehir Osmangazi, de 24 de dezembro de 2008, que informa que a tabela foi adotada pelo YÖK em 9 de outubro de 2008",
+              "src:esogu"
+            ],
+            [
+              "Regulamento dos exames centralizados e de ingresso para nomeação a cargos acadêmicos que não integram o corpo docente, artigo 6(3) (Diário Oficial da Turquia, 9 de novembro de 2018, nº 30590)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Páginas relacionadas",
+          "items": [
+            [
+              "Calculadora de GPA e CR",
+              "tool:gpa"
+            ],
+            [
+              "Tabela de notas por letras",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Quanto é um GPA de 3,0 em porcentagem?",
+          "Na escala comum dos EUA, 3,0 equivale à letra B, que abrange [range:us:B]%. Na tabela oficial do YÖK da Turquia, um GPA de 3,00 é convertido em [yok:3.00]."
+        ],
+        [
+          "Quanto é um GPA de 3,5 em porcentagem?",
+          "Na escala comum dos EUA, 3,5 fica entre B+ ([coef:us:B+], [range:us:B+]%) e A− ([coef:us:A−], [range:us:A−]%). Na tabela do YÖK da Turquia, um GPA de 3,50 é convertido em [yok:3.50]."
+        ],
+        [
+          "Quanto é um GPA de 4,0 em porcentagem?",
+          "Na escala comum dos EUA, 4,0 equivale à letra A ou A+, ou seja, [min:us:A]% ou mais. Na tabela do YÖK da Turquia, 4,00 é convertido em [yok:4.00]."
+        ],
+        [
+          "Existe uma fórmula oficial para converter GPA em porcentagem?",
+          "Não existe uma fórmula universal. Nos EUA, cada instituição define sua própria escala. Na Turquia, o Conselho de Ensino Superior (YÖK) publica uma tabela oficial, apresentada na íntegra nesta página, e as universidades também podem ter tabelas próprias."
+        ],
+        [
+          "Como converter porcentagens em GPA na escala de 4,0?",
+          "Converta a nota de cada disciplina em pontos usando a escala da sua instituição, multiplique pelos créditos da disciplina, some os resultados e divida pelo total de créditos. A Calculadora de GPA e CR faz isso para você."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/tabela-notas-letras",
+      "name": "Tabela de notas por letras",
+      "card": "Faixas percentuais e pontos de cada letra nas escalas dos EUA e da Turquia.",
+      "title": "Notas por letras: porcentagens e pontos | Calculadora de Notas",
+      "desc": "Notas por letras, faixas percentuais e pontos na escala 4,0: escalas A+/A− … F dos EUA e AA–FF da Turquia na Calculadora de Notas. Os limites variam por instituição.",
+      "h1_html": "<em>Tabela</em> de notas por letras",
+      "lead": "Faixas percentuais e pontos de cada letra nas escalas usadas na Calculadora de Notas. As instituições definem seus próprios limites; use estas tabelas como referência e confira suas regras de avaliação.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Escala dos EUA: de A+ a F",
+          "th_letter": "Letra",
+          "th_range": "Média da disciplina (%)",
+          "th_coef": "Pontos",
+          "p": "Uma escala comum dos EUA com sinais de mais e menos, na escala de 4,0. Tanto A quanto A+ valem 4,0 pontos."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Escala turca: de AA a FF",
+          "th_letter": "Letra",
+          "th_range": "Média da disciplina (de 0 a 100)",
+          "th_coef": "Pontos",
+          "p": "Uma escala comum nas universidades turcas. Os pontos vão de 4,00 (AA) até 0,00 (FF), em intervalos de meio ponto."
+        },
+        {
+          "type": "prose",
+          "h2": "Todas as instituições usam os mesmos limites?",
+          "html": "Não. Cada instituição, e às vezes cada professor, define suas próprias faixas percentuais, seus pontos e sua média de aprovação. Algumas usam faixas fixas como as acima; outras ajustam as notas conforme o desempenho da turma, então a mesma porcentagem pode receber uma letra diferente em outra turma. Se a escala da sua instituição for diferente, você pode editar as faixas e os pontos no aplicativo para reproduzi-la exatamente."
+        },
+        {
+          "type": "prose",
+          "h2": "Para que servem os pontos das notas?",
+          "html": "Seu GPA é a média dos pontos das notas ponderada pelos créditos: <b>GPA = Σ (pontos × créditos) ÷ Σ créditos</b>. Por exemplo, um A− ([coef:us:A−]) em uma disciplina de 4 créditos e um B ([coef:us:B]) em uma disciplina de 3 créditos resultam em (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Páginas relacionadas",
+          "items": [
+            [
+              "Calculadora de GPA e CR",
+              "tool:gpa"
+            ],
+            [
+              "Calculadora de Média da Disciplina e letra",
+              "tool:avg"
+            ],
+            [
+              "GPA 4,0 para porcentagem",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A letra A corresponde a qual porcentagem?",
+          "Na escala comum dos EUA, A corresponde a [range:us:A]% e A+ a [range:us:A+]%; ambas valem [coef:us:A] pontos. A− corresponde a [range:us:A−]% ([coef:us:A−])."
+        ],
+        [
+          "A letra C corresponde a qual porcentagem?",
+          "Na mesma escala, C corresponde a [range:us:C]% e vale [coef:us:C] pontos. C+ corresponde a [range:us:C+]% ([coef:us:C+]) e C− a [range:us:C−]% ([coef:us:C−])."
+        ],
+        [
+          "A letra D é suficiente para passar?",
+          "Depende da instituição e da disciplina. A letra D costuma ser suficiente para passar em uma disciplina, mas muitos cursos exigem C ou uma letra superior em disciplinas da área de formação ou em pré-requisitos. Confira as regras da sua instituição."
+        ],
+        [
+          "Como as notas por letras são convertidas em GPA?",
+          "Cada letra tem um valor em pontos. Multiplique esse valor pelos créditos da disciplina, some os resultados de todas as disciplinas e divida pelo total de créditos."
+        ],
+        [
+          "O que é a escala turca AA–FF?",
+          "É uma escala de 4,00 com notas de duas letras: AA ([range:aa:AA]) vale [coef:aa:AA], BA ([range:aa:BA]) vale [coef:aa:BA], BB ([range:aa:BB]) vale [coef:aa:BB], até FF ([range:aa:FF]), que vale [coef:aa:FF]. As faixas variam entre universidades."
+        ]
+      ]
+    }
+  }
+}

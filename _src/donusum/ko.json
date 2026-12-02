@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ".",
+  "months": [
+    "1월",
+    "2월",
+    "3월",
+    "4월",
+    "5월",
+    "6월",
+    "7월",
+    "8월",
+    "9월",
+    "10월",
+    "11월",
+    "12월"
+  ],
+  "date_fmt": "{y}년 {month} {d}일",
+  "more_h2": "성적 환산과 학점",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/4-0-gpa-to-percentage",
+      "name": "4.0 GPA를 백분율로",
+      "card": "흔한 미국 학점표와 튀르키예 공식 4.00→100 환산표.",
+      "title": "4.0 GPA를 백분율로: 미국 학점표·YÖK 표 | 성적 계산기",
+      "desc": "4.0 척도 GPA를 백분율로 바꿉니다. 흔한 미국 학점표(A = [range:us:A], B = [range:us:B] …)와 튀르키예의 공식 YÖK 변환표(4.00 = [yok:4.00], 3.00 = [yok:3.00])를 이 페이지에서 출처와 함께 확인할 수 있습니다.",
+      "h1_html": "4.0 GPA <em>백분율 환산</em>",
+      "lead": "공식으로 정해진 단 하나의 환산식은 없습니다. 나라마다, 흔히 학교마다 방식이 다릅니다. 이 페이지는 가장 많이 묻는 두 기준을 담습니다. 흔한 미국 학점표와 튀르키예의 공식 환산표입니다.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "미국 4.0 척도: 평점과 백분율 구간",
+          "th_letter": "학점",
+          "th_range": "과목 성적 (%)",
+          "th_coef": "평점",
+          "p": "흔한 미국 +/− 척도이며, 성적 계산기 앱의 기본 척도 “A+/A− … F (미국, 4.0)”입니다. 각 평점이 어떤 백분율 구간인지 보여 줍니다. 커트라인은 학교가 정하므로 강의계획서나 성적표의 범례를 확인하세요."
+        },
+        {
+          "type": "prose",
+          "h2": "GPA에 정확한 백분율이 없는 이유",
+          "html": "GPA는 평점의 평균이고, 평점 하나는 백분율 구간을 가집니다. 위 척도에서는 [min:us:B]부터 [max:us:B]까지의 과목 성적이 모두 같은 평점 [coef:us:B]입니다. 그래서 GPA 하나를 백분율 하나로 되돌리려면 언제나 어떤 약속이 필요합니다. 지원서에서 백분율을 요구하면, 본인 성적표에 적힌 환산을 쓰거나 지원 기관이 지정한 표를 따르세요."
+        },
+        {
+          "type": "conv",
+          "h2": "튀르키예: 공식 YÖK 환산표",
+          "label_g": "튀르키예 4.00 척도의 GPA",
+          "label_p": "100점 성적으로 찾기",
+          "out": "YÖK 표에서 {g}의 100점 환산",
+          "p": "튀르키예 고등교육위원회(YÖK)는 공식 표 “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları”(4점 척도 성적의 100점 환산)를 발표합니다. 예를 들어 대학이 연구조교와 강사를 뽑을 때 씁니다. 튀르키예 대학의 GPA를 입력하면 그 표의 해당 값을 볼 수 있습니다.",
+          "msg_range": "이 표는 1.00부터 4.00까지입니다.",
+          "msg_exact": "표에서 {p}에 해당하는 GPA는 {g}입니다.",
+          "msg_between": "{p} 값은 표에 없습니다. {g1} = {p1} 행과 {g2} = {p2} 행 사이에 있습니다.",
+          "note": "결과는 아래 공식 표에서 그대로 읽은 값이며, 추정하지 않습니다.",
+          "out_rev": "YÖK 표에서 본 100점 성적의 4점 환산",
+          "msg_range_p": "이 표는 30부터 100까지입니다."
+        },
+        {
+          "type": "quick",
+          "h2": "YÖK 표에서 자주 찾는 값",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "YÖK 표 전체 (4.00에서 1.00까지)",
+          "th_g": "4점 성적",
+          "th_p": "100점 환산",
+          "p": "각 행에서 왼쪽은 4점 척도 성적이고 오른쪽은 100점 환산입니다. 표에는 [g:4.00] = [yok:4.00]부터 [g:1.00] = [yok:1.00]까지 [n_yok]개 값이 모두 있습니다."
+        },
+        {
+          "type": "prose",
+          "h2": "YÖK 표가 만들어지는 방식",
+          "html": "표는 양 끝인 <b>4.00 = 100</b>과 <b>1.00 = 30</b> 사이에서 직선입니다. [n_yok]개 값은 모두 <b>100점 성적 = 30 + (GPA − 1) × 70 ÷ 3</b>과 맞으며, 결과는 반올림하지 않고 소수점 둘째 자리 아래를 버립니다. 3.99는 99.7667이 되고, 표에는 [yok:3.99]으로 나옵니다.<br><br>이것은 학점 구간과는 다른 척도입니다. 흔한 튀르키예 AA–FF 척도에서 CC([coef:aa:CC]) 한 과목은 [range:aa:CC]점이지만, GPA 2.00은 이 표에서 [yok:2.00]으로 환산됩니다. 튀르키예 대학은 자체 환산표를 두기도 해서 결과가 다를 수 있으니, 지원하는 기관이 어느 표를 요구하는지 확인하세요."
+        },
+        {
+          "type": "sources",
+          "h2": "출처",
+          "checked": "마지막 확인: [checked]",
+          "items": [
+            [
+              "고등교육위원회(YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları”(YÖK 공식 사이트의 튀르키예어 문서, 날짜 없음)",
+              "src:yok"
+            ],
+            [
+              "아타튀르크 대학교(Atatürk University) 학생처가 공개한 같은 표(이 페이지의 값은 그 표에서 한 행씩 옮긴 뒤 YÖK 문서와 대조했습니다)",
+              "src:atauni"
+            ],
+            [
+              "에스키셰히르 오스만가지 대학교(Eskişehir Osmangazi University) 평의원회 2008년 12월 24일 의결 30/2. 이 표가 2008년 10월 9일에 YÖK에서 채택되었다고 밝힙니다.",
+              "src:esogu"
+            ],
+            [
+              "전임교원 외 교원 임용을 위한 중앙 시험 및 선발 시험 규정 제6조 제3항(튀르키예 관보, 2018년 11월 9일, 제30590호)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "관련 페이지",
+          "items": [
+            [
+              "학점(GPA) 계산기",
+              "tool:gpa"
+            ],
+            [
+              "학점표",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "GPA 3.0은 백분율로 얼마인가요?",
+          "흔한 미국 척도에서 3.0은 B이고 구간은 [range:us:B]%입니다. 튀르키예 공식 YÖK 표에서 GPA 3.00은 [yok:3.00]입니다."
+        ],
+        [
+          "GPA 3.5는 백분율로 얼마인가요?",
+          "흔한 미국 척도에서 3.5는 B+([coef:us:B+], [range:us:B+]%)와 A−([coef:us:A−], [range:us:A−]%) 사이입니다. 튀르키예 YÖK 표에서 GPA 3.50은 [yok:3.50]입니다."
+        ],
+        [
+          "GPA 4.0은 백분율로 얼마인가요?",
+          "흔한 미국 척도에서 4.0은 A 또는 A+로, [min:us:A]% 이상입니다. 튀르키예 YÖK 표에서 4.00은 [yok:4.00]입니다."
+        ],
+        [
+          "GPA를 백분율로 바꾸는 공식 환산식이 있나요?",
+          "전 세계에 공통된 식은 없습니다. 미국에서는 학교마다 척도를 정합니다. 튀르키예에서는 고등교육위원회(YÖK)가 공식 표를 발표하며 이 페이지에 전체가 있고, 대학이 자체 표를 두기도 합니다."
+        ],
+        [
+          "백분율을 4.0 GPA로 어떻게 바꾸나요?",
+          "학교 척도에 따라 각 과목 성적을 평점으로 바꾸고, 이수 학점을 곱한 뒤 모두 더하고, 총 이수 학점으로 나눕니다. 학점(GPA) 계산기가 이 계산을 해 줍니다."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/letter-grade-chart",
+      "name": "학점표",
+      "card": "미국·튀르키예 척도의 학점별 백분율 구간과 평점.",
+      "title": "학점표: 백분율 구간과 GPA 평점 | 성적 계산기",
+      "desc": "각 학점의 백분율 구간과 4.0 평점을 한눈에 정리한 참고 자료입니다. 성적 계산기 앱의 가장 흔한 미국 A+/A− … F 척도와 튀르키예 AA–FF 척도를 담습니다. 통과 점수와 커트라인은 학교마다 다르므로, 강의계획서와 본인 학교의 성적 규정을 함께 확인하세요.",
+      "h1_html": "학점 <em>표</em>",
+      "lead": "성적 계산기 앱에서 쓰는 척도의 학점별 백분율 구간과 평점입니다. 커트라인은 학교가 정합니다. 참고로 보고, 본인 학교의 성적 규정을 확인하세요.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "미국 척도: A+부터 F까지",
+          "th_letter": "학점",
+          "th_range": "과목 성적 (%)",
+          "th_coef": "평점",
+          "p": "4.0 만점의 흔한 미국 +/− 척도입니다. A와 A+의 평점은 모두 4.0입니다."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "튀르키예 척도: AA부터 FF까지",
+          "th_letter": "학점",
+          "th_range": "과목 성적 (100점 만점)",
+          "th_coef": "평점",
+          "p": "튀르키예 대학에서 흔한 척도입니다. 평점은 4.00(AA)부터 0.00(FF)까지 반 점 간격으로 내려갑니다."
+        },
+        {
+          "type": "prose",
+          "h2": "모든 학교의 커트라인이 같나요?",
+          "html": "아닙니다. 학교마다, 때로는 교수마다 백분율 구간, 평점, 통과 점수를 따로 정합니다. 위와 같은 고정 구간을 쓰는 곳도 있고, 상대평가를 해서 같은 백분율이라도 수업에 따라 학점이 달라지기도 합니다. 학교 척도가 다르면 앱에서 구간과 평점을 맞게 고칠 수 있습니다."
+        },
+        {
+          "type": "prose",
+          "h2": "평점은 어디에 쓰나요?",
+          "html": "GPA는 평점을 이수 학점으로 가중 평균한 값입니다. <b>GPA = Σ (평점 × 이수 학점) ÷ Σ 이수 학점</b>. 예를 들어 4학점 과목의 A−([coef:us:A−])와 3학점 과목의 B([coef:us:B])이면 (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>입니다."
+        },
+        {
+          "type": "links",
+          "h2": "관련 페이지",
+          "items": [
+            [
+              "학점(GPA) 계산기",
+              "tool:gpa"
+            ],
+            [
+              "과목 평균 계산기",
+              "tool:avg"
+            ],
+            [
+              "4.0 GPA를 백분율로",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "A는 몇 퍼센트인가요?",
+          "흔한 미국 척도에서 A는 [range:us:A]%, A+는 [range:us:A+]%이고, 둘 다 평점은 [coef:us:A]입니다. A−는 [range:us:A−]%([coef:us:A−])입니다."
+        ],
+        [
+          "C는 몇 퍼센트인가요?",
+          "같은 척도에서 C는 [range:us:C]%이고 평점은 [coef:us:C]입니다. C+는 [range:us:C+]%([coef:us:C+]), C−는 [range:us:C−]%([coef:us:C−])입니다."
+        ],
+        [
+          "D는 통과 학점인가요?",
+          "학교와 과목에 따라 다릅니다. D로 한 과목을 통과하는 경우가 많지만, 전공이나 선수 과목은 C 이상을 요구하는 프로그램도 많습니다. 학교 규정을 확인하세요."
+        ],
+        [
+          "학점은 GPA로 어떻게 바뀌나요?",
+          "학점마다 평점이 있습니다. 이수 학점을 곱하고, 모든 과목을 더한 뒤 총 이수 학점으로 나눕니다."
+        ],
+        [
+          "튀르키예 AA–FF 척도란 무엇인가요?",
+          "두 글자 학점의 4.00 척도입니다. AA([range:aa:AA])의 평점은 [coef:aa:AA], BA([range:aa:BA])는 [coef:aa:BA], BB([range:aa:BB])는 [coef:aa:BB] 등으로 내려가 FF([range:aa:FF])는 [coef:aa:FF]입니다. 구간은 대학마다 다릅니다."
+        ]
+      ]
+    }
+  }
+}

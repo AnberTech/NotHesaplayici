@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ",",
+  "months": [
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Konversi nilai dan nilai huruf",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/ipk-4-0-ke-persen",
+      "name": "IPK 4,0 ke Persentase",
+      "card": "Bagan nilai huruf AS yang umum dan tabel konversi resmi 4,00 ke 100 dari Turki.",
+      "title": "IPK 4,0 ke persen: bagan dan tabel konversi | Kalkulator Nilai",
+      "desc": "Konversi IPK 4,0 ke persen: bagan huruf AS (A = [range:us:A], B = [range:us:B] …) dan tabel resmi YÖK Turki (4,00 = [yok:4.00], 3,00 = [yok:3.00]), dengan sumber.",
+      "h1_html": "IPK 4,0 <em>ke persentase</em>",
+      "lead": "Tidak ada satu rumus resmi: setiap negara, dan sering kali setiap kampus, mengonversi dengan cara berbeda. Halaman ini memberi dua acuan yang paling sering dicari: bagan nilai huruf AS yang umum dan tabel konversi resmi Turki.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Skala 4,0 AS: bobot nilai dan rentang persentase",
+          "th_letter": "Nilai huruf",
+          "th_range": "Nilai akhir (%)",
+          "th_coef": "Bobot nilai",
+          "p": "Skala plus/minus AS yang umum, dan skala bawaan “A+/A− … F (AS, 4,0)” di aplikasi Kalkulator Nilai. Skala ini menunjukkan rentang persentase untuk setiap bobot nilai. Kampus menetapkan batasnya sendiri, jadi cek silabus atau keterangan di transkripmu."
+        },
+        {
+          "type": "prose",
+          "h2": "Mengapa IPK tidak punya persentase yang pasti",
+          "html": "IPK adalah rata-rata bobot nilai, dan setiap bobot nilai mencakup satu rentang persentase: pada skala di atas, setiap nilai akhir dari [min:us:B] sampai [max:us:B] dihitung sebagai [coef:us:B] yang sama. Mengembalikan IPK menjadi satu persentase selalu bergantung pada kesepakatan. Jika lamaran meminta persentase, gunakan konversi yang tercetak di transkripmu, atau tabel yang disebutkan institusi tujuan."
+        },
+        {
+          "type": "conv",
+          "h2": "Turki: tabel konversi resmi YÖK",
+          "label_g": "IPK pada skala 4,00 Turki",
+          "label_p": "Cari dari nilai skala 100",
+          "out": "Padanan skala 100 untuk {g} di tabel YÖK",
+          "p": "Di Turki, Dewan Pendidikan Tinggi (YÖK) menerbitkan tabel resmi, “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (padanan skala 100 untuk nilai pada skala 4). Tabel ini dipakai, misalnya, saat universitas merekrut asisten peneliti dan dosen. Ketik IPK dari universitas di Turki untuk membaca padanannya pada tabel itu.",
+          "msg_range": "Tabel mencakup 1,00 sampai 4,00.",
+          "msg_exact": "Di tabel, {p} sesuai dengan IPK {g}.",
+          "msg_between": "{p} tidak ada di tabel: nilainya terletak di antara baris {g1} = {p1} dan {g2} = {p2}.",
+          "note": "Hasil dibaca dari tabel resmi di bawah; tidak ada yang diperkirakan.",
+          "out_rev": "Padanan skala 4 untuk nilai skala 100-mu di tabel YÖK",
+          "msg_range_p": "Tabel mencakup 30 sampai 100."
+        },
+        {
+          "type": "quick",
+          "h2": "Nilai umum di tabel YÖK",
+          "label": "IPK {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Tabel YÖK lengkap (4,00 sampai 1,00)",
+          "th_g": "Nilai skala 4",
+          "th_p": "Padanan skala 100",
+          "p": "Pada setiap baris, angka di kiri adalah nilai pada skala 4 dan angka di kanan adalah padanan skala 100-nya. Tabel memuat semua [n_yok] nilai dari [g:4.00] = [yok:4.00] sampai [g:1.00] = [yok:1.00]."
+        },
+        {
+          "type": "prose",
+          "h2": "Bagaimana tabel YÖK disusun",
+          "html": "Tabel bersifat linear di antara dua ujungnya, <b>4,00 = 100</b> dan <b>1,00 = 30</b>. Semua [n_yok] nilai sesuai <b>nilai skala 100 = 30 + (IPK − 1) × 70 ÷ 3</b>, dengan hasil dipotong, bukan dibulatkan, setelah dua desimal: 3,99 menghasilkan 99,7667 dan tabel mencantumkan [yok:3.99].<br><br>Ini berbeda dari rentang nilai huruf. Pada skala AA–FF Turki yang umum, satu mata kuliah bernilai CC ([coef:aa:CC]) berarti angka [range:aa:CC], tetapi IPK 2,00 dikonversi menjadi [yok:2.00] di tabel ini. Universitas di Turki juga dapat punya tabel konversi sendiri, yang bisa memberi hasil berbeda; cek mana yang diminta institusi tujuanmu."
+        },
+        {
+          "type": "sources",
+          "h2": "Sumber",
+          "checked": "Terakhir diperiksa: [checked]",
+          "items": [
+            [
+              "Dewan Pendidikan Tinggi (YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (dokumen di situs YÖK sendiri, berbahasa Turki; tidak mencantumkan tanggal)",
+              "src:yok"
+            ],
+            [
+              "Tabel yang sama sebagaimana diterbitkan Biro Registrasi Universitas Atatürk (nilai di halaman ini disalin baris demi baris darinya dan dibandingkan dengan dokumen YÖK)",
+              "src:atauni"
+            ],
+            [
+              "Keputusan Senat Universitas Eskişehir Osmangazi 30/2 tanggal 24 Desember 2008, yang menyatakan bahwa tabel itu ditetapkan oleh YÖK pada 9 Oktober 2008",
+              "src:esogu"
+            ],
+            [
+              "Peraturan tentang ujian pusat dan ujian masuk untuk pengangkatan jabatan tenaga akademik selain anggota fakultas, pasal 6(3) (Lembaran Resmi Türkiye, 9 November 2018, No. 30590)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Halaman terkait",
+          "items": [
+            [
+              "Kalkulator IPK",
+              "tool:gpa"
+            ],
+            [
+              "Bagan nilai huruf",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Berapa persen IPK 3,0?",
+          "Pada skala AS yang umum, 3,0 adalah B, yang mencakup [range:us:B]%. Di tabel resmi YÖK Turki, IPK 3,00 dikonversi menjadi [yok:3.00]."
+        ],
+        [
+          "Berapa persen IPK 3,5?",
+          "Pada skala AS yang umum, 3,5 berada di antara B+ ([coef:us:B+], [range:us:B+]%) dan A− ([coef:us:A−], [range:us:A−]%). Di tabel YÖK Turki, IPK 3,50 dikonversi menjadi [yok:3.50]."
+        ],
+        [
+          "Berapa persen IPK 4,0?",
+          "Pada skala AS yang umum, 4,0 adalah A atau A+, yaitu [min:us:A]% ke atas. Di tabel YÖK Turki, 4,00 dikonversi menjadi [yok:4.00]."
+        ],
+        [
+          "Apakah ada rumus resmi untuk mengonversi IPK ke persentase?",
+          "Tidak ada yang universal. Di AS setiap kampus menetapkan skalanya sendiri. Di Turki, Dewan Pendidikan Tinggi (YÖK) menerbitkan tabel resmi, yang ditampilkan lengkap di halaman ini, dan universitas juga dapat punya tabel sendiri."
+        ],
+        [
+          "Bagaimana cara mengonversi persentase ke IPK 4,0?",
+          "Ubah setiap nilai mata kuliah menjadi bobot nilai dengan skala kampusmu, kalikan dengan SKS, jumlahkan hasilnya, lalu bagi dengan total SKS. Kalkulator IPK melakukan ini untukmu."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/bagan-nilai-huruf",
+      "name": "Bagan Nilai Huruf",
+      "card": "Rentang persentase dan bobot nilai untuk setiap nilai huruf, skala AS dan Turki.",
+      "title": "Bagan nilai huruf: rentang persen & bobot IPK | Kalkulator Nilai",
+      "desc": "Nilai huruf dengan rentang persentase dan bobot 4,0: skala A+/A− … F AS serta skala AA–FF Turki di aplikasi Kalkulator Nilai. Batas nilai berbeda antarkampus.",
+      "h1_html": "Bagan <em>nilai huruf</em>",
+      "lead": "Rentang persentase dan bobot nilai untuk setiap nilai huruf pada skala yang dipakai di aplikasi Kalkulator Nilai. Kampus menetapkan batasnya sendiri; gunakan ini sebagai acuan dan cek kebijakan penilaianmu.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Skala AS: A+ sampai F",
+          "th_letter": "Nilai huruf",
+          "th_range": "Nilai akhir (%)",
+          "th_coef": "Bobot nilai",
+          "p": "Skala plus/minus AS yang umum pada 4,0. A dan A+ sama-sama bernilai 4,0 bobot nilai."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Skala Turki: AA sampai FF",
+          "th_letter": "Nilai huruf",
+          "th_range": "Nilai akhir (dari 100)",
+          "th_coef": "Bobot nilai",
+          "p": "Skala yang umum di universitas Turki. Bobot nilai berjalan dari 4,00 (AA) sampai 0,00 (FF) dengan langkah setengah poin."
+        },
+        {
+          "type": "prose",
+          "h2": "Apakah semua kampus memakai batas yang sama?",
+          "html": "Tidak. Setiap kampus, dan kadang setiap dosen, menetapkan rentang persentase, bobot nilai, dan nilai kelulusan sendiri. Ada yang memakai rentang tetap seperti di atas; ada yang menilai dengan kurva, jadi persentase yang sama bisa mendapat huruf berbeda di kelas lain. Jika skala kampusmu berbeda, rentang dan bobot nilai bisa diubah di aplikasi agar persis sama."
+        },
+        {
+          "type": "prose",
+          "h2": "Untuk apa bobot nilai dipakai?",
+          "html": "IPK adalah rata-rata bobot nilai yang dibobot SKS: <b>IPK = Σ (bobot nilai × SKS) ÷ Σ SKS</b>. Misalnya, A− ([coef:us:A−]) pada mata kuliah 4 SKS dan B ([coef:us:B]) pada mata kuliah 3 SKS menghasilkan (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Halaman terkait",
+          "items": [
+            [
+              "Kalkulator IPK",
+              "tool:gpa"
+            ],
+            [
+              "Kalkulator Rata-rata Mata Kuliah",
+              "tool:avg"
+            ],
+            [
+              "IPK 4,0 ke persentase",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Nilai A berapa persen?",
+          "Pada skala AS yang umum, A adalah [range:us:A]% dan A+ adalah [range:us:A+]%; keduanya bernilai [coef:us:A] bobot nilai. A− adalah [range:us:A−]% ([coef:us:A−])."
+        ],
+        [
+          "Nilai C berapa persen?",
+          "Pada skala yang sama, C adalah [range:us:C]% dan bernilai [coef:us:C] bobot nilai. C+ adalah [range:us:C+]% ([coef:us:C+]) dan C− adalah [range:us:C−]% ([coef:us:C−])."
+        ],
+        [
+          "Apakah nilai D termasuk lulus?",
+          "Tergantung kampus dan mata kuliahnya. D sering kali meluluskan satu mata kuliah, tetapi banyak program mensyaratkan C atau lebih baik untuk mata kuliah jurusan atau prasyarat. Cek kebijakan kampusmu."
+        ],
+        [
+          "Bagaimana nilai huruf menjadi IPK?",
+          "Setiap huruf punya bobot nilai. Kalikan dengan SKS mata kuliah, jumlahkan hasil semua mata kuliah, lalu bagi dengan total SKS."
+        ],
+        [
+          "Apa itu skala AA–FF Turki?",
+          "Skala 4,00 dengan nilai dua huruf: AA ([range:aa:AA]) bernilai [coef:aa:AA], BA ([range:aa:BA]) [coef:aa:BA], BB ([range:aa:BB]) [coef:aa:BB], sampai FF ([range:aa:FF]) sebesar [coef:aa:FF]. Rentangnya berbeda antaruniversitas."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ",",
+  "months": [
+    "januari",
+    "februari",
+    "maart",
+    "april",
+    "mei",
+    "juni",
+    "juli",
+    "augustus",
+    "september",
+    "oktober",
+    "november",
+    "december"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Cijfers omrekenen en lettercijfers",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/4-0-gpa-naar-percentage",
+      "name": "GPA van 4,0 naar percentage",
+      "card": "De gangbare Amerikaanse lettercijfers en de officiële Turkse omrekentabel van 4,00 naar 100.",
+      "title": "GPA van 4,0 naar percentage: omrekentabel | Cijfercalculator",
+      "desc": "GPA naar percentage: VS (A = [range:us:A], B = [range:us:B] …) en de officiële Turkse YÖK-tabel (4,00 = [yok:4.00], 3,00 = [yok:3.00]), met bronnen.",
+      "h1_html": "GPA van 4,0 <em>naar percentage</em>",
+      "lead": "Er is geen universele officiële formule: elk land, en vaak elke onderwijsinstelling, rekent anders om. Deze pagina biedt de twee meest gevraagde overzichten: de gangbare Amerikaanse lettercijfers en de officiële Turkse omrekentabel.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Amerikaanse schaal van 4,0: punten en percentages",
+          "th_letter": "Letter",
+          "th_range": "Vakcijfer (%)",
+          "th_coef": "Punten",
+          "p": "Een gangbare Amerikaanse schaal met plus- en mincijfers, in Cijfercalculator de standaardschaal “A+/A− … F (VS, 4.0)”. Je ziet welk percentagebereik bij elke puntenwaarde hoort. Onderwijsinstellingen bepalen hun eigen grenzen, dus controleer de studiehandleiding of de legenda bij je cijferlijst."
+        },
+        {
+          "type": "prose",
+          "h2": "Waarom een GPA geen exact percentage heeft",
+          "html": "Een GPA is een gemiddelde van puntenwaarden. Elke puntenwaarde hoort bij een bereik van percentages: op de schaal hierboven telt elk vakcijfer van [min:us:B] tot [max:us:B] als dezelfde [coef:us:B] punten. Om een GPA terug te rekenen naar één percentage is dus altijd een afgesproken omrekenmethode nodig. Vraagt een aanmeldingsformulier om een percentage? Gebruik dan de omrekening op je eigen cijferlijst of de tabel die de instelling waar je je aanmeldt voorschrijft."
+        },
+        {
+          "type": "conv",
+          "h2": "Turkije: de officiële YÖK-omrekentabel",
+          "label_g": "GPA op de Turkse schaal van 4,00",
+          "label_p": "Opzoeken vanuit een cijfer op 100",
+          "out": "Equivalent van {g} op 100 punten in de YÖK-tabel",
+          "p": "In Turkije publiceert de Raad voor het Hoger Onderwijs (YÖK) een officiële tabel: “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (equivalenten op 100 punten van cijfers op de vierpuntsschaal). Die wordt bijvoorbeeld gebruikt bij de aanstelling van onderzoeksassistenten en docenten aan universiteiten. Voer een GPA van een Turkse universiteit in om het bijbehorende cijfer in die tabel op te zoeken.",
+          "msg_range": "De tabel loopt van 1,00 tot 4,00.",
+          "msg_exact": "In de tabel komt {p} overeen met een GPA van {g}.",
+          "msg_between": "{p} staat niet in de tabel: het ligt tussen de rijen {g1} = {p1} en {g2} = {p2}.",
+          "note": "Het resultaat wordt uit de officiële tabel hieronder overgenomen; er wordt niets geschat.",
+          "out_rev": "Equivalent op de vierpuntsschaal van je cijfer op 100 in de YÖK-tabel",
+          "msg_range_p": "De tabel loopt van 30 tot 100."
+        },
+        {
+          "type": "quick",
+          "h2": "Veelgezochte waarden in de YÖK-tabel",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Volledige YÖK-tabel (4,00 tot 1,00)",
+          "th_g": "Cijfer op 4 punten",
+          "th_p": "Equivalent op 100 punten",
+          "p": "In elke rij staat links het cijfer op de vierpuntsschaal en rechts het equivalent op 100 punten. De tabel bevat alle [n_yok] waarden van [g:4.00] = [yok:4.00] tot [g:1.00] = [yok:1.00]."
+        },
+        {
+          "type": "prose",
+          "h2": "Hoe de YÖK-tabel is opgebouwd",
+          "html": "De tabel verloopt lineair tussen de twee uiteinden, <b>4,00 = 100</b> en <b>1,00 = 30</b>. Alle [n_yok] waarden volgen <b>cijfer op 100 punten = 30 + (GPA − 1) × 70 ÷ 3</b>, waarbij het resultaat na twee decimalen wordt afgekapt en niet afgerond: 3,99 geeft 99,7667 en in de tabel staat [yok:3.99].<br><br>Dit is een andere schaal dan de percentagebereiken van lettercijfers. Op de gangbare Turkse AA–FF-schaal betekent een CC ([coef:aa:CC]) voor een afzonderlijk vak een cijfer van [range:aa:CC], terwijl een GPA van 2,00 in deze tabel wordt omgerekend naar [yok:2.00]. Turkse universiteiten kunnen ook eigen omrekentabellen hebben die andere uitkomsten geven; controleer welke tabel de instelling waar je je aanmeldt voorschrijft."
+        },
+        {
+          "type": "sources",
+          "h2": "Bronnen",
+          "checked": "Laatst gecontroleerd: [checked]",
+          "items": [
+            [
+              "Turkse Raad voor het Hoger Onderwijs (YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (document op de eigen website van YÖK, in het Turks; zonder datum)",
+              "src:yok"
+            ],
+            [
+              "Dezelfde tabel, gepubliceerd door de studentenadministratie van de Atatürk-universiteit (de waarden op deze pagina zijn hieruit rij voor rij overgenomen en vergeleken met het YÖK-document)",
+              "src:atauni"
+            ],
+            [
+              "Senaatsbesluit 30/2 van de Eskişehir Osmangazi-universiteit van 24 december 2008, waarin staat dat YÖK de tabel op 9 oktober 2008 heeft vastgesteld",
+              "src:esogu"
+            ],
+            [
+              "Regeling voor de centrale examens en toelatingsexamens voor aanstelling in academische functies anders dan die van faculteitslid, artikel 6(3) (Turks Staatsblad, 9 november 2018, nr. 30590)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Gerelateerde pagina's",
+          "items": [
+            [
+              "GPA berekenen",
+              "tool:gpa"
+            ],
+            [
+              "Lettercijfertabel",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Welk percentage is een GPA van 3,0?",
+          "Op de gangbare Amerikaanse schaal is 3,0 een B, met een bereik van [range:us:B]%. In de officiële Turkse YÖK-tabel wordt een GPA van 3,00 omgerekend naar [yok:3.00]."
+        ],
+        [
+          "Welk percentage is een GPA van 3,5?",
+          "Op de gangbare Amerikaanse schaal ligt 3,5 tussen een B+ ([coef:us:B+], [range:us:B+]%) en een A− ([coef:us:A−], [range:us:A−]%). In de Turkse YÖK-tabel wordt een GPA van 3,50 omgerekend naar [yok:3.50]."
+        ],
+        [
+          "Welk percentage is een GPA van 4,0?",
+          "Op de gangbare Amerikaanse schaal is 4,0 een A of A+, dus [min:us:A]% of hoger. In de Turkse YÖK-tabel wordt 4,00 omgerekend naar [yok:4.00]."
+        ],
+        [
+          "Is er een officiële formule om een GPA naar een percentage om te rekenen?",
+          "Er is geen universele formule. In de VS bepaalt elke onderwijsinstelling haar eigen schaal. In Turkije publiceert de Raad voor het Hoger Onderwijs (YÖK) een officiële tabel, die volledig op deze pagina staat. Universiteiten kunnen ook hun eigen tabel hebben."
+        ],
+        [
+          "Hoe reken ik percentages om naar een GPA op een schaal van 4,0?",
+          "Zet elk vakcijfer met de schaal van je onderwijsinstelling om in punten, vermenigvuldig die met de studiepunten van het vak, tel de uitkomsten op en deel door het totale aantal studiepunten. GPA berekenen doet dit voor je."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/lettercijfertabel",
+      "name": "Lettercijfertabel",
+      "card": "Percentagebereiken en punten per lettercijfer op de Amerikaanse en Turkse schaal.",
+      "title": "Lettercijfers: percentages en GPA-punten | Cijfercalculator",
+      "desc": "Lettercijfers met percentages en punten op de schaal van 4,0: A+/A− … F (VS) en AA–FF (Turkije) in Cijfercalculator. Grenzen verschillen per instelling.",
+      "h1_html": "Lettercijfers <em>in een tabel</em>",
+      "lead": "Percentagebereiken en punten per lettercijfer op de schalen van Cijfercalculator. Onderwijsinstellingen bepalen hun eigen grenzen; gebruik dit als naslag en controleer de beoordelingsregels van je eigen instelling.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Amerikaanse schaal: A+ tot F",
+          "th_letter": "Letter",
+          "th_range": "Vakcijfer (%)",
+          "th_coef": "Punten",
+          "p": "Een gangbare Amerikaanse schaal met plus- en mincijfers op 4,0. Een A en een A+ zijn allebei 4,0 punten waard."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Turkse schaal: AA tot FF",
+          "th_letter": "Letter",
+          "th_range": "Vakcijfer (op 100)",
+          "th_coef": "Punten",
+          "p": "Een gangbare schaal aan Turkse universiteiten. De punten lopen van 4,00 (AA) tot 0,00 (FF), in stappen van een half punt."
+        },
+        {
+          "type": "prose",
+          "h2": "Gebruiken alle onderwijsinstellingen dezelfde grenzen?",
+          "html": "Nee. Elke onderwijsinstelling, en soms elke docent, bepaalt de eigen percentagebereiken, puntenwaarden en slaaggrens. Sommige gebruiken vaste grenzen zoals hierboven; andere beoordelen relatief ten opzichte van de groep. Hetzelfde percentage kan daardoor in een andere groep een ander lettercijfer opleveren. Gebruikt jouw onderwijsinstelling een andere schaal? Dan kun je de bereiken en puntenwaarden in de app precies daarop aanpassen."
+        },
+        {
+          "type": "prose",
+          "h2": "Waarvoor worden de punten gebruikt?",
+          "html": "Je GPA is het naar studiepunten gewogen gemiddelde van je puntenwaarden: <b>GPA = Σ (puntenwaarde × studiepunten) ÷ Σ studiepunten</b>. Een A− ([coef:us:A−]) voor een vak van 4 studiepunten en een B ([coef:us:B]) voor een vak van 3 studiepunten geven bijvoorbeeld (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Gerelateerde pagina's",
+          "items": [
+            [
+              "GPA berekenen",
+              "tool:gpa"
+            ],
+            [
+              "Vakgemiddelde berekenen en lettercijfer bepalen",
+              "tool:avg"
+            ],
+            [
+              "GPA van 4,0 naar percentage",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Welk percentage is een A?",
+          "Op de gangbare Amerikaanse schaal is een A [range:us:A]% en een A+ [range:us:A+]%; beide zijn [coef:us:A] punten waard. Een A− is [range:us:A−]% ([coef:us:A−])."
+        ],
+        [
+          "Welk percentage is een C?",
+          "Op dezelfde schaal is een C [range:us:C]% en [coef:us:C] punten waard. Een C+ is [range:us:C+]% ([coef:us:C+]) en een C− is [range:us:C−]% ([coef:us:C−])."
+        ],
+        [
+          "Ben je geslaagd met een D?",
+          "Dat hangt af van de onderwijsinstelling en het vak. Een D is vaak voldoende om een afzonderlijk vak te halen, maar veel opleidingen eisen minstens een C voor hoofdvakken of vakken die toegang geven tot vervolgvakken. Controleer de regels van je onderwijsinstelling."
+        ],
+        [
+          "Hoe worden lettercijfers omgerekend naar een GPA?",
+          "Elk lettercijfer heeft een puntenwaarde. Vermenigvuldig die met de studiepunten van het vak, tel de uitkomsten voor alle vakken op en deel door het totale aantal studiepunten."
+        ],
+        [
+          "Wat is de Turkse AA–FF-schaal?",
+          "Een schaal van 4,00 met cijfers van twee letters: AA ([range:aa:AA]) is [coef:aa:AA] punten waard, BA ([range:aa:BA]) [coef:aa:BA], BB ([range:aa:BB]) [coef:aa:BB], tot FF ([range:aa:FF]) met [coef:aa:FF]. De bereiken verschillen per universiteit."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "_note": "Not dönüşüm sayfalarının metinleri. Her sayfa sıralı bloklardan oluşur (type: conv, quick, yoktable, scale, prose, sources, links). Metne elle tablo değeri yazma, yer tutucu kullan: [yok:3.00] YÖK tablosundaki değer, [g:3.00] 4'lük notun yazılışı, [n_yok] tablodaki satır sayısı, [range:aa:CC] harfin 100'lük aralığı, [min:aa:CC] / [max:aa:CC] aralığın uçları, [coef:aa:CC] katsayı, [gpa:aa:BA=4,CC=3] kredilerle hesaplanmış ortalama, [checked] kaynakların son kontrol tarihi. Ölçek adları assets/app.js içindeki SCALES anahtarlarıdır (aa, a1, af, us, five). Bağlantı hedefleri: tool:fin / tool:avg / tool:gpa, page:<sayfa anahtarı>, uni:hub (o dilde yoksa bağlantı atlanır), src:<yok_4_100.json içindeki kaynak anahtarı>. Sayfa anahtarları (yok, letters) bütün dillerde aynı kalmalı; path yayına girdikten sonra değiştirilmez.",
+  "dec": ",",
+  "months": [
+    "Çile",
+    "Sibat",
+    "Adar",
+    "Nîsan",
+    "Gulan",
+    "Hezîran",
+    "Tîrmeh",
+    "Tebax",
+    "Îlon",
+    "Cotmeh",
+    "Mijdar",
+    "Kanûn"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Veguherîna notan û notên herfî",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/veguherina-4-bi-100",
+      "name": "Veguherîna 4'î → 100'î",
+      "card": "Navînîya notên xwe ya sîstema 4'î li gorî tabloya fermî ya YÖK'a Tirkiyeyê veguherîne sîstema 100'î.",
+      "title": "Veguherîna Ji Sîstema 4'î bo 100'î: Tabloya YÖK'ê",
+      "desc": "Navînîya xwe ya 4'î bi tabloya fermî ya YÖK'ê veguherîne 100'î: 4,00 = [yok:4.00], 3,00 = [yok:3.00], 2,00 = [yok:2.00]. Hemû [n_yok] nirxên 1,00–4,00 bi çavkaniyan.",
+      "h1_html": "Ji sîstema 4'î <em>veguherîna bo sîstema 100'î</em>",
+      "lead": "Navînîya notên xwe li gorî tabloya fermî ya Lijneya Perwerdehiya Bilind a Tirkiyeyê (YÖK) ya bi navê “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (Beramberên Notên Sîstema 4'î di Sîstema 100'î de) veguherîne. Navînîya xwe di qutiyê de binivîse an jî li tevahiya tabloya jêrîn binêre.",
+      "blocks": [
+        {
+          "type": "conv",
+          "label_g": "Navînîya notên te ya 4'î",
+          "label_p": "Ji nota 100'î berovajî binêre",
+          "out": "Berambera navînîya {g} di tabloya YÖK'ê de",
+          "msg_range": "Tablo navbera 1,00 û 4,00 digire nav xwe.",
+          "msg_exact": "Di tabloyê de {p}, di sîstema 4'î de beramberî navînîya {g} e.",
+          "msg_between": "{p} di tabloyê de tune ye: di navbera rêzên {g1} = {p1} û {g2} = {p2} de dimîne.",
+          "note": "Encam ji tabloya fermî ya jêrîn tê xwendin; hesab an texmîneke cuda nayê kirin.",
+          "out_rev": "Berambera 4'î ya nota 100'î di tabloya YÖK'ê de",
+          "msg_range_p": "Tablo navbera 30 û 100 digire nav xwe."
+        },
+        {
+          "type": "quick",
+          "h2": "Beramberên ku herî zêde tên lêgerîn",
+          "label": "{g} di sîstema 4'î de",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Tabloya veguherînê ya 4'î – 100'î ya YÖK'ê",
+          "th_g": "Nota 4'î",
+          "th_p": "Berambera 100'î",
+          "p": "Di her rêzê de hejmara li milê çepê nota di sîstema 4'î de ye, hejmara li milê rastê jî berambera wê ya di sîstema 100'î de ye. Tablo hemû [n_yok] nirxên di navbera [g:4.00] = [yok:4.00] û [g:1.00] = [yok:1.00] de dihewîne."
+        },
+        {
+          "type": "prose",
+          "h2": "Tablo çawa hatiye amadekirin?",
+          "html": "Tablo di navbera her du serên xwe de xêzî ye: <b>4,00 = 100</b> û <b>1,00 = 30</b>. Her zêdebûna 0,01 ya di navberê de nêzîkî 0,2333 pûanan dike. Hemû [n_yok] nirxên di tabloyê de yek bi yek bi vî hesabî re li hev dikin: <b>nota 100'î = 30 + (nota 4'î − 1) × 70 ÷ 3</b>; ji du reqemên piştî bêhnokê zêdetir nayên giroverkirin, tên avêtin. Mînak ji bo 3,99 hesab 99,7667 dide, di tabloyê de [yok:3.99] hatiye nivîsandin.<br><br>Ev pîvanek e ku ji navberên notên herfî cuda ye. Di pîvana belav a AA–FF ya li Hesabkera Notan de, standina CC ([coef:aa:CC]) ji dersekê tê wateya [range:aa:CC] pûanan; lê navînîya mezûniyetê ya 2,00 di tabloya YÖK'ê de wekî [yok:2.00] tê veguherandin. Tablo ne ji bo veguherandina nota dersekê bi tenê, ji bo veguherandina navînîya notan tê bikaranîn."
+        },
+        {
+          "type": "prose",
+          "h2": "Ev tablo li ku derê tê bikaranîn?",
+          "html": "Di wergirtina lêkolîner û mamosteyên zanîngehê yên li Tirkiyeyê de, dema nota mezûniyetê ya lîsansê vediguhere sîstema 100'î, beramberiya sîstemên 4'î û 5'î ji aliyê Lijneya Perwerdehiya Bilind (YÖK) ve tê diyarkirin; ji bo sîstemên notan ên din senatoya zanîngehê biryarê dide (rêziknameya ku di Rojnameya Fermî ya Tirkiyeyê ya 9 Mijdar 2018, hejmara 30590 de hatiye weşandin, xala 6/3). Di serlêdanên din de kîjan tablo tê bikaranîn di daxuyaniyê an rêberê de hatiye nivîsandin.<br><br>Dibe ku zanîngehan tabloyên xwe yên veguherînê hebin û encam cuda derkeve. Di serlêdana ku bûye mijara biryara 20 Mijdar 2019 a Saziya Çavdêriya Giştî ya Tirkiyeyê (KDK) de, navînîya 2,47 di tabloya zanîngehê bi xwe de 71,58, di tabloya YÖK'ê de [yok:2.47] dikir. Ji ber vê yekê berî serlêdanê tabloya xwestî ji daxuyaniyê kontrol bike."
+        },
+        {
+          "type": "sources",
+          "h2": "Çavkanî",
+          "checked": "Kontrola dawî: [checked]",
+          "items": [
+            [
+              "Lijneya Perwerdehiya Bilind a Tirkiyeyê (YÖK), “4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (belgeya li ser malpera fermî ya YÖK'ê; li ser belgeyê dîrok nehatiye nivîsandin)",
+              "src:yok"
+            ],
+            [
+              "Kopyaya heman tabloyê li Serokatiya Karên Xwendekaran a Zanîngeha Ataturkê (nirxên li ser vê rûpelê rêz bi rêz ji vir hatine girtin û bi belgeya YÖK'ê re hatine berawirdkirin)",
+              "src:atauni"
+            ],
+            [
+              "Biryara hejmara 30/2 ya 24.12.2008 a Senatoya Zanîngeha Osmangazî ya Eskişehîrê; diyar dike ku tablo di 09.10.2008 de ji aliyê Serokatiya YÖK'ê ve hatiye pejirandin",
+              "src:esogu"
+            ],
+            [
+              "Rêziknameya Rêbaz û Esasên Imtîhana Navendî û Imtîhanên Têketinê yên ji bo Tayînkirina Kadroyên Hînkeran ên ji Derveyî Endamên Hîndekariyê, xala 6/3 (Rojnameya Fermî ya Tirkiyeyê, 9 Mijdar 2018, hejmar 30590)",
+              "src:rg"
+            ],
+            [
+              "Saziya Çavdêriya Giştî ya Tirkiyeyê (Kamu Denetçiliği Kurumu), biryara 20/11/2019 (hejmara serlêdanê 2019/11459)",
+              "src:kdk"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Rûpelên têkildar",
+          "items": [
+            [
+              "Hesabkera GPA",
+              "tool:gpa"
+            ],
+            [
+              "Beramberên notên herfî û pûan",
+              "page:letters"
+            ],
+            [
+              "Sîstema notan û hesabkirina navînîyê li gorî zanîngeha te",
+              "uni:hub"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Navînîya 3,00 di sîstema 4'î de, di sîstema 100'î de çend dike?",
+          "Li gorî tabloya YÖK'ê [yok:3.00] dike. Di heman tabloyê de 3,50 = [yok:3.50], 2,50 = [yok:2.50] û 2,00 = [yok:2.00] dike."
+        ],
+        [
+          "Gelo tabloya veguherîna notan a YÖK'ê li her derê derbasdar e?",
+          "Na. Di wergirtina hînkeran li Tirkiyeyê de berambera 100'î ya sîstemên 4'î û 5'î ji aliyê Lijneya Perwerdehiya Bilind (YÖK) ve tê diyarkirin (rêziknameya 9 Mijdar 2018, xala 6/3). Di serlêdanên din de saziya ku daxuyaniyê dide diyar dike kîjan tabloyê dixwaze; hin zanîngeh tabloya xwe bi kar tînin û dibe ku encam cuda derkeve."
+        ],
+        [
+          "Ez çawa nota xwe ya 100'î veguherînim sîstema 4'î?",
+          "Tabloya YÖK'ê ji 4'î ber bi 100'î ve hatiye amadekirin. Dema tu berovajî lê dinêrî, di tabloyê de rêzên herî nêzî nota xwe dibînî: mînak 75 di tabloyê de tune ye, di navbera rêzên 2,92 = [yok:2.92] û 2,93 = [yok:2.93] de dimîne. Qutiya li ser vê rûpelê lêgerînê li şûna te dike."
+        ],
+        [
+          "Çima navînîya 2,00 di sîstema 100'î de 53 dike?",
+          "Tabloya YÖK'ê navbera 1,00 = 30 û 4,00 = 100 bi gavên wekhev dabeş dike; ev pîvanek e ku ji navberên notên herfî cuda ye. Ji ber vê yekê navînîya 2,00 di tabloyê de wekî [yok:2.00] tê veguherandin, lê standina CC ji dersekê bi tenê di pîvana belav a AA–FF de tê wateya [range:aa:CC] pûanan."
+        ],
+        [
+          "Çima navînîyên di bin 1,00 de di tabloyê de tune ne?",
+          "Tabloya ku ji aliyê YÖK'ê ve hatiye weşandin li rêza 1,00 = 30 diqede; ji bo navînîyên kêmtir di tabloyê de beramber nehatiye dayîn."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/noten-herfi-u-puan",
+      "name": "Beramberên Notên Herfî",
+      "card": "Navberên 100'î û pûanên 4'î yên notên herfî yên AA–FF û A1–F1.",
+      "title": "Notên Herfî: AA, BA, BB, CC Çend Pûan in? Tabloya Pûanan",
+      "desc": "Navberên 100'î û pûanên sîstema 4'î yên notên herfî AA, BA, BB, CB, CC, DC, DD, FD, FF û A1–F1. Rêgezên ku li gorî zanîngehê diguherin û hesabê GPA.",
+      "h1_html": "Beramberên <em>notên herfî</em>",
+      "lead": "Navberên notan ên 100'î û pûanên sîstema 4'î yên notên herfî AA–FF û A1–F1. Navber ji zanîngehekê heta zanîngeheke din diguherin; tabloyên li vir pîvanên standard ên Hesabkera Notan in.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Notên herfî û pûanên AA–FF",
+          "th_letter": "Nota herfî",
+          "th_range": "Navînîya dersê (100'î)",
+          "th_coef": "Pûan (4'î)",
+          "p": "Navînîya dersa te bikeve kîjan navberê tu wê nota herfî distînî; pûan di hesabkirina navînîya giştî ya notan (GPA) de tê bikaranîn."
+        },
+        {
+          "type": "scale",
+          "scale": "a1",
+          "h2": "Notên herfî û pûanên A1–F1",
+          "th_letter": "Nota herfî",
+          "th_range": "Navînîya dersê (100'î)",
+          "th_coef": "Pûan (4'î)",
+          "p": "Şêweyê hûrtir ê sîstema 4'î: her herf li sê pêlikan tê dabeşkirin."
+        },
+        {
+          "type": "prose",
+          "h2": "Gelo ev navber li her zanîngehê wekî hev in?",
+          "html": "Na. Her zanîngeh navberên pûanan ên notên herfî, pûanên wan ên 4'î û bi kîjan notê derbasbûn çêdibe di rêziknameya xwe ya perwerde û imtîhanan de diyar dike. Hin zanîngeh navberên sabît bi kar tînin (nirxandina mutleq), hin jî nota herfî li gorî belavbûna serkeftina polê didin (nirxandina rêjeyî). Tabloyên li ser vê rûpelê pîvanên standard ên sepanê ne; heke rêgeza zanîngeha te cuda be, tu dikarî di sepanê de pîvanê yek bi yek li gorî rêziknameya xwe sererast bikî."
+        },
+        {
+          "type": "prose",
+          "h2": "Pûana 4'î bi kêrî çi tê?",
+          "html": "Dema navînîya giştî ya notan (GPA) tê hesabkirin, pûana her dersê bi krediya wê re tê carandin, encam tên komkirin û li tevahiya krediyan tên dabeşkirin: <b>GPA = Σ (pûan × kredî) ÷ Σ kredî</b>. Mînak heke te ji derseke 4 kredî BA ([coef:aa:BA]) û ji derseke 3 kredî CC ([coef:aa:CC]) standibe, navînîya te dibe (4 × [coef:aa:BA] + 3 × [coef:aa:CC]) ÷ 7 = <b>[gpa:aa:BA=4,CC=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Rûpelên têkildar",
+          "items": [
+            [
+              "Hesabkera GPA",
+              "tool:gpa"
+            ],
+            [
+              "Hesabkera Navînîya Dersê û nota herfî",
+              "tool:avg"
+            ],
+            [
+              "Veguherîna ji sîstema 4'î bo 100'î (tabloya YÖK'ê)",
+              "page:yok"
+            ],
+            [
+              "Sîstema notan û hesabkirina navînîyê li gorî zanîngeha te",
+              "uni:hub"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "AA çend pûan e?",
+          "Di pîvana AA–FF ya li Hesabkera Notan de, AA beramberî navînîya dersê ya di navbera [range:aa:AA] de ye û pûana wê [coef:aa:AA] e. Dibe ku navber li gorî zanîngehê biguhere."
+        ],
+        [
+          "CC çend pûan e, pûana wê ya 4'î çend e?",
+          "Di heman pîvanê de CC di navbera [range:aa:CC] de ye û pûana wê [coef:aa:CC] e. BB di navbera [range:aa:BB] ([coef:aa:BB]), DD jî di navbera [range:aa:DD] ([coef:aa:DD]) de ye."
+        ],
+        [
+          "Ez çawa nota xwe ya herfî bibînim?",
+          "Pêşî navînîya dersa xwe hesab bike, paşê di tabloyê de binêre ka dikeve kîjan navberê. Hesabkera Navînîya Dersê ji notên vîze, final û karê malê navînî û nota te ya herfî bi hev re dide."
+        ],
+        [
+          "Gelo bi DC û DD mirov dersê derbas dike?",
+          "Li gorî zanîngehê diguhere. Li hin zanîngehan ev not rasterast derbasdar tên hesibandin, li hinan jî tenê heke navînîya te ya notan li ser sînorekî diyarkirî be (derbasbûna bi şert). Rêgeza teqez di rêziknameya zanîngehê de hatiye nivîsandin."
+        ],
+        [
+          "Nirxandina rêjeyî (xêza zengilê / çan) çi ye?",
+          "Dayîna notên herfî ne li gorî navberên pûanan ên sabît, lê li gorî belavbûna notên di polê de ye. Di vê sîstemê de heman pûan di polên cuda de dikare beramberî herfeke cuda be; ji ber vê yekê tabloyeke navberên sabît nikare bê dayîn."
+        ]
+      ]
+    }
+  }
+}

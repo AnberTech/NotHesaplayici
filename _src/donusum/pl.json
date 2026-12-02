@@ -1,0 +1,224 @@
+{
+  "_note": "Texts for the grade-conversion pages. Each page is an ordered list of blocks (type: conv, quick, yoktable, scale, prose, sources, links). Never type a table value into a text; use placeholders: [yok:3.00] value in the YÖK table, [g:3.00] the 4-point grade as written, [n_yok] number of rows in that table, [range:us:B] percentage range of a letter, [min:us:B] / [max:us:B] ends of that range, [coef:us:B] grade points, [gpa:us:A−=4,B=3] average computed with those credits, [checked] date the sources were last checked. Scale names are the SCALES keys in assets/app.js (aa, a1, af, us, five). Link targets: tool:fin / tool:avg / tool:gpa, page:<page key>, uni:hub (skipped when the language has none), src:<source key in yok_4_100.json>. Page keys (yok, letters) must stay the same in every language; never change a path once it is live. {gpa_slug} in a path is the GPA calculator's address in this language.",
+  "dec": ",",
+  "months": [
+    "stycznia",
+    "lutego",
+    "marca",
+    "kwietnia",
+    "maja",
+    "czerwca",
+    "lipca",
+    "sierpnia",
+    "września",
+    "października",
+    "listopada",
+    "grudnia"
+  ],
+  "date_fmt": "{d} {month} {y}",
+  "more_h2": "Przeliczanie ocen i oceny literowe",
+  "pages": {
+    "yok": {
+      "path": "{gpa_slug}/gpa-4-0-na-procenty",
+      "name": "GPA 4,0 na procenty",
+      "card": "Popularna amerykańska tabela ocen literowych oraz oficjalna turecka tabela przeliczeniowa ze skali 4,00 na 100.",
+      "title": "GPA 4,0 na procenty: tabela i przelicznik | Kalkulator ocen",
+      "desc": "Przelicz GPA (skala 4,0) na procenty: amerykańska tabela ocen (A = [range:us:A], B = [range:us:B] …) i turecka tabela YÖK (4,00 = [yok:4.00], 3,00 = [yok:3.00]), ze źródłami.",
+      "h1_html": "GPA 4,0 <em>na procenty</em>",
+      "lead": "Nie istnieje jeden uniwersalny wzór: każdy kraj, a często i każda uczelnia, przelicza oceny inaczej. Na tej stronie znajdziesz dwa najczęściej poszukiwane zestawienia: popularną amerykańską tabelę ocen literowych oraz oficjalną turecką tabelę przeliczeniową.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Amerykańska skala 4,0: punkty i progi procentowe",
+          "th_letter": "Ocena literowa",
+          "th_range": "Ocena z przedmiotu (%)",
+          "th_coef": "Punkty",
+          "p": "Popularna amerykańska skala z plusami i minusami, domyślna skala „A+/A− … F (USA, 4,0)” w aplikacji Kalkulator ocen. Pokazuje, jakiemu przedziałowi procentowemu odpowiada każda wartość punktowa. Uczelnie ustalają własne progi, dlatego sprawdź sylabus lub legendę na wykazie ocen."
+        },
+        {
+          "type": "prose",
+          "h2": "Dlaczego GPA nie ma jednego dokładnego odpowiednika w procentach",
+          "html": "GPA to średnia wartości punktowych, a każda wartość punktowa obejmuje pewien przedział procentowy: w powyższej skali każda ocena z przedmiotu od [min:us:B] do [max:us:B] daje tyle samo punktów — [coef:us:B]. Przeliczenie GPA z powrotem na jedną wartość procentową zawsze opiera się więc na umowie. Jeśli w rekrutacji wymagany jest wynik w procentach, użyj przelicznika z własnego wykazu ocen lub tabeli wskazanej przez instytucję, do której aplikujesz."
+        },
+        {
+          "type": "conv",
+          "h2": "Turcja: oficjalna tabela przeliczeniowa YÖK",
+          "label_g": "Średnia GPA w tureckiej skali 4,00",
+          "label_p": "Sprawdź na podstawie oceny w skali 100",
+          "out": "Odpowiednik {g} w skali 100 według tabeli YÖK",
+          "p": "W Turcji Rada Szkolnictwa Wyższego (YÖK) publikuje oficjalną tabelę „4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (odpowiedniki ocen ze skali 4-punktowej w skali 100-punktowej). Stosuje się ją m.in. przy zatrudnianiu asystentów i wykładowców na uczelniach. Wpisz średnią GPA z tureckiej uczelni, aby odczytać jej odpowiednik z tej tabeli.",
+          "msg_range": "Tabela obejmuje wartości od 1,00 do 4,00.",
+          "msg_exact": "W tabeli wynikowi {p} odpowiada średnia GPA {g}.",
+          "msg_between": "Wartości {p} nie ma w tabeli: leży między wierszami {g1} = {p1} a {g2} = {p2}.",
+          "note": "Wynik jest odczytywany bezpośrednio z oficjalnej tabeli poniżej — nic nie jest szacowane.",
+          "out_rev": "Odpowiednik Twojej oceny w skali 100 w 4-punktowej tabeli YÖK",
+          "msg_range_p": "Tabela obejmuje wartości od 30 do 100."
+        },
+        {
+          "type": "quick",
+          "h2": "Najczęstsze wartości w tabeli YÖK",
+          "label": "GPA {g}",
+          "values": [
+            "4.00",
+            "3.50",
+            "3.00",
+            "2.75",
+            "2.50",
+            "2.00"
+          ]
+        },
+        {
+          "type": "yoktable",
+          "h2": "Pełna tabela YÖK (od 4,00 do 1,00)",
+          "th_g": "Skala 4-punktowa",
+          "th_p": "Odpowiednik w skali 100",
+          "p": "W każdym wierszu liczba po lewej to ocena w skali 4-punktowej, a liczba po prawej to jej odpowiednik w skali 100-punktowej. Tabela zawiera wszystkie [n_yok] wartości od [g:4.00] = [yok:4.00] w dół do [g:1.00] = [yok:1.00]."
+        },
+        {
+          "type": "prose",
+          "h2": "Jak skonstruowana jest tabela YÖK",
+          "html": "Tabela jest liniowa między dwoma końcami: <b>4,00 = 100</b> i <b>1,00 = 30</b>. Wszystkie [n_yok] wartości spełniają wzór <b>ocena w skali 100 = 30 + (GPA − 1) × 70 ÷ 3</b>, z wynikiem obcinanym, a nie zaokrąglanym po dwóch miejscach po przecinku: dla 3,99 wychodzi 99,7667, a w tabeli widnieje [yok:3.99].<br><br>To inna skala niż przedziały ocen literowych. W popularnej tureckiej skali AA–FF pojedynczy przedmiot z oceną CC ([coef:aa:CC]) oznacza wynik [range:aa:CC], podczas gdy średnia GPA 2,00 daje w tej tabeli [yok:2.00]. Tureckie uczelnie mogą również stosować własne tabele przeliczeniowe o innych wynikach — sprawdź, której wymaga instytucja, do której składasz dokumenty."
+        },
+        {
+          "type": "sources",
+          "h2": "Źródła",
+          "checked": "Ostatnio sprawdzono: [checked]",
+          "items": [
+            [
+              "Rada Szkolnictwa Wyższego Turcji (YÖK), „4'lük Sistemdeki Notların 100'lük Sistemdeki Karşılıkları” (dokument na stronie YÖK w języku tureckim; bez daty)",
+              "src:yok"
+            ],
+            [
+              "Ta sama tabela opublikowana przez Dział Spraw Studenckich Uniwersytetu Atatürka (wartości na tej stronie przepisano z niej wiersz po wierszu i porównano z dokumentem YÖK)",
+              "src:atauni"
+            ],
+            [
+              "Uchwała Senatu Uniwersytetu Eskişehir Osmangazi nr 30/2 z dnia 24 grudnia 2008 r., stwierdzająca przyjęcie tabeli przez YÖK dnia 9 października 2008 r.",
+              "src:esogu"
+            ],
+            [
+              "Rozporządzenie w sprawie egzaminów centralnych i wstępnych przy powoływaniu na stanowiska nauczycieli akademickich inne niż profesorowie, art. 6 ust. 3 (Dziennik Urzędowy Turcji z dnia 9 listopada 2018 r., nr 30590)",
+              "src:rg"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "h2": "Powiązane strony",
+          "items": [
+            [
+              "Kalkulator GPA",
+              "tool:gpa"
+            ],
+            [
+              "Tabela ocen literowych",
+              "page:letters"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Ile procent to GPA 3,0?",
+          "W popularnej skali amerykańskiej 3,0 odpowiada ocenie B, która obejmuje [range:us:B]%. W oficjalnej tureckiej tabeli YÖK średnia GPA 3,00 odpowiada wartości [yok:3.00]."
+        ],
+        [
+          "Ile procent to GPA 3,5?",
+          "W popularnej skali amerykańskiej 3,5 leży między B+ ([coef:us:B+], [range:us:B+]%) a A− ([coef:us:A−], [range:us:A−]%). W tureckiej tabeli YÖK średnia GPA 3,50 odpowiada wartości [yok:3.50]."
+        ],
+        [
+          "Ile procent to GPA 4,0?",
+          "W popularnej skali amerykańskiej 4,0 to ocena A lub A+, czyli [min:us:A]% i więcej. W tureckiej tabeli YÖK wartość 4,00 odpowiada [yok:4.00]."
+        ],
+        [
+          "Czy istnieje oficjalny wzór do przeliczania GPA na procenty?",
+          "Nie ma jednego uniwersalnego wzoru. W USA każda uczelnia określa własną skalę. W Turcji Rada Szkolnictwa Wyższego (YÖK) publikuje oficjalną tabelę przedstawioną w całości na tej stronie, ale uczelnie mogą mieć też własne."
+        ],
+        [
+          "Jak przeliczyć procenty na średnią GPA w skali 4,0?",
+          "Przelicz każdą ocenę z przedmiotu na punkty według skali swojej uczelni, pomnóż przez liczbę punktów kredytowych przedmiotu, zsumuj wyniki i podziel przez łączną liczbę punktów kredytowych. Kalkulator GPA zrobi to za Ciebie."
+        ]
+      ]
+    },
+    "letters": {
+      "path": "{gpa_slug}/tabela-ocen-literowych",
+      "name": "Tabela ocen literowych",
+      "card": "Progi procentowe i punkty dla każdej oceny literowej w skali amerykańskiej i tureckiej.",
+      "title": "Tabela ocen literowych: progi procentowe i GPA | Kalkulator ocen",
+      "desc": "Oceny literowe, progi procentowe i punkty GPA (4,0): amerykańska skala A+/A− … F i turecka AA–FF z aplikacji Kalkulator ocen. Progi zależą od uczelni.",
+      "h1_html": "Tabela <em>ocen literowych</em>",
+      "lead": "Progi procentowe i punkty dla każdej oceny literowej w skalach używanych w aplikacji Kalkulator ocen. Uczelnie ustalają własne progi — traktuj te zestawienia jako punkt odniesienia i sprawdź regulamin swojej uczelni.",
+      "blocks": [
+        {
+          "type": "scale",
+          "scale": "us",
+          "h2": "Skala amerykańska: od A+ do F",
+          "th_letter": "Ocena literowa",
+          "th_range": "Ocena z przedmiotu (%)",
+          "th_coef": "Punkty",
+          "p": "Popularna amerykańska skala z plusami i minusami do 4,0. Zarówno A, jak i A+ dają 4,0 punktu."
+        },
+        {
+          "type": "scale",
+          "scale": "aa",
+          "h2": "Skala turecka: od AA do FF",
+          "th_letter": "Ocena literowa",
+          "th_range": "Ocena z przedmiotu (na 100)",
+          "th_coef": "Punkty",
+          "p": "Popularna skala na tureckich uczelniach. Wartości punktowe biegną od 4,00 (AA) w dół do 0,00 (FF) co pół punktu."
+        },
+        {
+          "type": "prose",
+          "h2": "Czy wszystkie uczelnie stosują takie same progi?",
+          "html": "Nie. Każda uczelnia, a czasem każdy prowadzący, ustala własne progi procentowe, wartości punktowe i próg zaliczenia. Jedni stosują stałe przedziały, takie jak powyżej, inni oceniają względnie (na krzywej), przez co ten sam wynik procentowy może dać inną ocenę literową w innej grupie. Jeśli skala Twojej uczelni jest inna, możesz edytować progi i punkty w aplikacji, aby dokładnie ją odwzorować."
+        },
+        {
+          "type": "prose",
+          "h2": "Do czego służą punkty ocenowe?",
+          "html": "Średnia GPA to średnia punktów ważona punktami kredytowymi: <b>GPA = Σ (punkty × kredyty) ÷ Σ kredyty</b>. Na przykład ocena A− ([coef:us:A−]) z przedmiotu za 4 kredyty i ocena B ([coef:us:B]) z przedmiotu za 3 kredyty dają (4 × [coef:us:A−] + 3 × [coef:us:B]) ÷ 7 = <b>[gpa:us:A−=4,B=3]</b>."
+        },
+        {
+          "type": "links",
+          "h2": "Powiązane strony",
+          "items": [
+            [
+              "Kalkulator GPA",
+              "tool:gpa"
+            ],
+            [
+              "Kalkulator średniej z przedmiotu",
+              "tool:avg"
+            ],
+            [
+              "GPA 4,0 na procenty",
+              "page:yok"
+            ]
+          ]
+        }
+      ],
+      "faq": [
+        [
+          "Ile procent to ocena A?",
+          "W popularnej skali amerykańskiej A to [range:us:A]%, a A+ to [range:us:A+]%; obie oceny są warte [coef:us:A] pkt. A− to [range:us:A−]% ([coef:us:A−])."
+        ],
+        [
+          "Ile procent to ocena C?",
+          "W tej samej skali C to [range:us:C]% i daje [coef:us:C] pkt. C+ to [range:us:C+]% ([coef:us:C+]), a C− to [range:us:C−]% ([coef:us:C−])."
+        ],
+        [
+          "Czy ocena D daje zaliczenie?",
+          "To zależy od uczelni i przedmiotu. Ocena D często wystarcza do zaliczenia pojedynczego przedmiotu, ale wiele kierunków wymaga co najmniej C z przedmiotów kierunkowych lub stanowiących warunek wstępny. Sprawdź regulamin swojej uczelni."
+        ],
+        [
+          "Jak oceny literowe przelicza się na GPA?",
+          "Każdej ocenie literowej odpowiada wartość punktowa. Pomnóż ją przez liczbę kredytów danego przedmiotu, zsumuj wyniki dla wszystkich przedmiotów i podziel przez łączną liczbę kredytów."
+        ],
+        [
+          "Czym jest turecka skala AA–FF?",
+          "To skala 4,00 z ocenami dwuliterowymi: AA ([range:aa:AA]) daje [coef:aa:AA], BA ([range:aa:BA]) — [coef:aa:BA], BB ([range:aa:BB]) — [coef:aa:BB], aż do FF ([range:aa:FF]) z wartością [coef:aa:FF]. Progi różnią się w zależności od uczelni."
+        ]
+      ]
+    }
+  }
+}
