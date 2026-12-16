@@ -20,10 +20,10 @@ import extra_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
-SITE = 'https://nothesaplayici.anbertech.app/'   # kendi alan adı (16.12.2026); AnberTech ana sayfası hâlâ anbertech.github.io
+SITE = 'https://nothesaplayici.anbertech.app/'   # kendi alan adı (16.12.2026)
 APP_ID = '6745179531'
 EMAIL = 'destek.anbertech@gmail.com'
-ORG = 'https://anbertech.github.io/#org'
+ORG = 'https://anbertech.app/#org'
 
 # kod, yön, yerel ad, og:locale, bayrak dosyası (None: bayrak yerine kısaltma), varsayılan not sistemi
 LANGS = [
@@ -349,7 +349,7 @@ def jsonld(graph):
 
 
 def org():
-    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.github.io/', 'email': EMAIL}
+    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/', 'email': EMAIL}
 
 
 def nh_data(code, t, scale=None, custom=None):
