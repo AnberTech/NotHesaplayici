@@ -20,7 +20,7 @@ import extra_pages
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
-SITE = 'https://anbertech.github.io/NotHesaplayici/'
+SITE = 'https://nothesaplayici.anbertech.app/'   # kendi alan adı (16.12.2026); AnberTech ana sayfası hâlâ anbertech.github.io
 APP_ID = '6745179531'
 EMAIL = 'destek.anbertech@gmail.com'
 ORG = 'https://anbertech.github.io/#org'

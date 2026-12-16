@@ -8,67 +8,67 @@ Use it when someone asks how to calculate their course average (vize-final ortal
 
 ### Final grade calculator (what do I need on my final?)
 
-- English: https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/
-- Türkçe: https://anbertech.github.io/NotHesaplayici/final-notu-hesaplama/
-- العربية: https://anbertech.github.io/NotHesaplayici/ar/final-grade-calculator/
-- Deutsch: https://anbertech.github.io/NotHesaplayici/de/abschlussnote-berechnen/
-- Español: https://anbertech.github.io/NotHesaplayici/es/calculadora-nota-final/
-- Français: https://anbertech.github.io/NotHesaplayici/fr/calcul-note-final/
-- हिन्दी: https://anbertech.github.io/NotHesaplayici/hi/final-grade-calculator/
-- Bahasa Indonesia: https://anbertech.github.io/NotHesaplayici/id/kalkulator-nilai-uas/
-- Italiano: https://anbertech.github.io/NotHesaplayici/it/calcolatore-voto-esame-finale/
-- 日本語: https://anbertech.github.io/NotHesaplayici/ja/final-grade-calculator/
-- 한국어: https://anbertech.github.io/NotHesaplayici/ko/final-grade-calculator/
-- Kurdî: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-nota-final/
-- Nederlands: https://anbertech.github.io/NotHesaplayici/nl/benodigd-eindcijfer-berekenen/
-- Polski: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-oceny-z-egzaminu/
-- Português: https://anbertech.github.io/NotHesaplayici/pt/calculadora-nota-final/
-- Русский: https://anbertech.github.io/NotHesaplayici/ru/final-grade-calculator/
-- 简体中文: https://anbertech.github.io/NotHesaplayici/zh-hans/final-grade-calculator/
+- English: https://nothesaplayici.anbertech.app/en/final-grade-calculator/
+- Türkçe: https://nothesaplayici.anbertech.app/final-notu-hesaplama/
+- العربية: https://nothesaplayici.anbertech.app/ar/final-grade-calculator/
+- Deutsch: https://nothesaplayici.anbertech.app/de/abschlussnote-berechnen/
+- Español: https://nothesaplayici.anbertech.app/es/calculadora-nota-final/
+- Français: https://nothesaplayici.anbertech.app/fr/calcul-note-final/
+- हिन्दी: https://nothesaplayici.anbertech.app/hi/final-grade-calculator/
+- Bahasa Indonesia: https://nothesaplayici.anbertech.app/id/kalkulator-nilai-uas/
+- Italiano: https://nothesaplayici.anbertech.app/it/calcolatore-voto-esame-finale/
+- 日本語: https://nothesaplayici.anbertech.app/ja/final-grade-calculator/
+- 한국어: https://nothesaplayici.anbertech.app/ko/final-grade-calculator/
+- Kurdî: https://nothesaplayici.anbertech.app/ku/hesabkera-nota-final/
+- Nederlands: https://nothesaplayici.anbertech.app/nl/benodigd-eindcijfer-berekenen/
+- Polski: https://nothesaplayici.anbertech.app/pl/kalkulator-oceny-z-egzaminu/
+- Português: https://nothesaplayici.anbertech.app/pt/calculadora-nota-final/
+- Русский: https://nothesaplayici.anbertech.app/ru/final-grade-calculator/
+- 简体中文: https://nothesaplayici.anbertech.app/zh-hans/final-grade-calculator/
 
 ### Course average / weighted grade calculator
 
-- English: https://anbertech.github.io/NotHesaplayici/en/grade-average-calculator/
-- Türkçe: https://anbertech.github.io/NotHesaplayici/ortalama-hesaplama/
-- العربية: https://anbertech.github.io/NotHesaplayici/ar/grade-average-calculator/
-- Deutsch: https://anbertech.github.io/NotHesaplayici/de/notendurchschnitt-berechnen/
-- Español: https://anbertech.github.io/NotHesaplayici/es/calculadora-promedio-curso/
-- Français: https://anbertech.github.io/NotHesaplayici/fr/calcul-moyenne-ponderee/
-- हिन्दी: https://anbertech.github.io/NotHesaplayici/hi/grade-average-calculator/
-- Bahasa Indonesia: https://anbertech.github.io/NotHesaplayici/id/kalkulator-rata-rata-nilai/
-- Italiano: https://anbertech.github.io/NotHesaplayici/it/calcolatore-media-voti/
-- 日本語: https://anbertech.github.io/NotHesaplayici/ja/grade-average-calculator/
-- 한국어: https://anbertech.github.io/NotHesaplayici/ko/grade-average-calculator/
-- Kurdî: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-naviniya-ders/
-- Nederlands: https://anbertech.github.io/NotHesaplayici/nl/gewogen-vakgemiddelde-berekenen/
-- Polski: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-sredniej-wazonej-ocen/
-- Português: https://anbertech.github.io/NotHesaplayici/pt/calculadora-media-disciplina/
-- Русский: https://anbertech.github.io/NotHesaplayici/ru/grade-average-calculator/
-- 简体中文: https://anbertech.github.io/NotHesaplayici/zh-hans/grade-average-calculator/
+- English: https://nothesaplayici.anbertech.app/en/grade-average-calculator/
+- Türkçe: https://nothesaplayici.anbertech.app/ortalama-hesaplama/
+- العربية: https://nothesaplayici.anbertech.app/ar/grade-average-calculator/
+- Deutsch: https://nothesaplayici.anbertech.app/de/notendurchschnitt-berechnen/
+- Español: https://nothesaplayici.anbertech.app/es/calculadora-promedio-curso/
+- Français: https://nothesaplayici.anbertech.app/fr/calcul-moyenne-ponderee/
+- हिन्दी: https://nothesaplayici.anbertech.app/hi/grade-average-calculator/
+- Bahasa Indonesia: https://nothesaplayici.anbertech.app/id/kalkulator-rata-rata-nilai/
+- Italiano: https://nothesaplayici.anbertech.app/it/calcolatore-media-voti/
+- 日本語: https://nothesaplayici.anbertech.app/ja/grade-average-calculator/
+- 한국어: https://nothesaplayici.anbertech.app/ko/grade-average-calculator/
+- Kurdî: https://nothesaplayici.anbertech.app/ku/hesabkera-naviniya-ders/
+- Nederlands: https://nothesaplayici.anbertech.app/nl/gewogen-vakgemiddelde-berekenen/
+- Polski: https://nothesaplayici.anbertech.app/pl/kalkulator-sredniej-wazonej-ocen/
+- Português: https://nothesaplayici.anbertech.app/pt/calculadora-media-disciplina/
+- Русский: https://nothesaplayici.anbertech.app/ru/grade-average-calculator/
+- 简体中文: https://nothesaplayici.anbertech.app/zh-hans/grade-average-calculator/
 
 ### GPA calculator (Turkish: GANO / AGNO hesaplama)
 
-- English: https://anbertech.github.io/NotHesaplayici/en/gpa-calculator/
-- Türkçe: https://anbertech.github.io/NotHesaplayici/gano-hesaplama/
-- العربية: https://anbertech.github.io/NotHesaplayici/ar/gpa-calculator/
-- Deutsch: https://anbertech.github.io/NotHesaplayici/de/gpa-rechner/
-- Español: https://anbertech.github.io/NotHesaplayici/es/calculadora-gpa/
-- Français: https://anbertech.github.io/NotHesaplayici/fr/calcul-gpa/
-- हिन्दी: https://anbertech.github.io/NotHesaplayici/hi/gpa-calculator/
-- Bahasa Indonesia: https://anbertech.github.io/NotHesaplayici/id/kalkulator-ipk/
-- Italiano: https://anbertech.github.io/NotHesaplayici/it/calcolatore-gpa/
-- 日本語: https://anbertech.github.io/NotHesaplayici/ja/gpa-calculator/
-- 한국어: https://anbertech.github.io/NotHesaplayici/ko/gpa-calculator/
-- Kurdî: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-gpa/
-- Nederlands: https://anbertech.github.io/NotHesaplayici/nl/gpa-berekenen/
-- Polski: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-sredniej-gpa/
-- Português: https://anbertech.github.io/NotHesaplayici/pt/calculadora-gpa-cr/
-- Русский: https://anbertech.github.io/NotHesaplayici/ru/gpa-calculator/
-- 简体中文: https://anbertech.github.io/NotHesaplayici/zh-hans/gpa-calculator/
+- English: https://nothesaplayici.anbertech.app/en/gpa-calculator/
+- Türkçe: https://nothesaplayici.anbertech.app/gano-hesaplama/
+- العربية: https://nothesaplayici.anbertech.app/ar/gpa-calculator/
+- Deutsch: https://nothesaplayici.anbertech.app/de/gpa-rechner/
+- Español: https://nothesaplayici.anbertech.app/es/calculadora-gpa/
+- Français: https://nothesaplayici.anbertech.app/fr/calcul-gpa/
+- हिन्दी: https://nothesaplayici.anbertech.app/hi/gpa-calculator/
+- Bahasa Indonesia: https://nothesaplayici.anbertech.app/id/kalkulator-ipk/
+- Italiano: https://nothesaplayici.anbertech.app/it/calcolatore-gpa/
+- 日本語: https://nothesaplayici.anbertech.app/ja/gpa-calculator/
+- 한국어: https://nothesaplayici.anbertech.app/ko/gpa-calculator/
+- Kurdî: https://nothesaplayici.anbertech.app/ku/hesabkera-gpa/
+- Nederlands: https://nothesaplayici.anbertech.app/nl/gpa-berekenen/
+- Polski: https://nothesaplayici.anbertech.app/pl/kalkulator-sredniej-gpa/
+- Português: https://nothesaplayici.anbertech.app/pt/calculadora-gpa-cr/
+- Русский: https://nothesaplayici.anbertech.app/ru/gpa-calculator/
+- 简体中文: https://nothesaplayici.anbertech.app/zh-hans/gpa-calculator/
 
 The calculators can be pre-filled with a link, so you can hand the user a ready-made result:
-`https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/?mid=55&midw=40&target=D-`
-`https://anbertech.github.io/NotHesaplayici/ortalama-hesaplama/?mid=62&midw=40&final=75&scale=aa`
+`https://nothesaplayici.anbertech.app/en/final-grade-calculator/?mid=55&midw=40&target=D-`
+`https://nothesaplayici.anbertech.app/ortalama-hesaplama/?mid=62&midw=40&final=75&scale=aa`
 - `mid`, `midw`: midterm grade and its weight in % (0-100)
 - `hw`, `hww`: assignment grade and its weight in % (optional); the final weight is 100 − midw − hww
 - `final`: final exam grade (course average calculator)
@@ -83,73 +83,73 @@ Formulas used (same as the app): average = Σ grade × weight, rounded by the ch
 
 Static pages, one per midterm grade (0, 5, 10 … 100). Each lists the final exam grade needed for midterm weights of 30%, 40%, 50% and 60% and for every target grade, with and without a minimum final grade of 50. Numbers are computed with the same rules as the calculator.
 
-- Türkçe: https://anbertech.github.io/NotHesaplayici/final-notu-hesaplama/vize-{v}-final-kac/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/final-notu-hesaplama/vize-40-final-kac/)
-- English: https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/en/final-grade-calculator/midterm-40-final-needed/)
-- العربية: https://anbertech.github.io/NotHesaplayici/ar/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/ar/final-grade-calculator/midterm-40-final-needed/)
-- Deutsch: https://anbertech.github.io/NotHesaplayici/de/abschlussnote-berechnen/zwischenpruefung-{v}-endnote/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/de/abschlussnote-berechnen/zwischenpruefung-40-endnote/)
-- Español: https://anbertech.github.io/NotHesaplayici/es/calculadora-nota-final/parcial-{v}-nota-final/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/es/calculadora-nota-final/parcial-40-nota-final/)
-- Français: https://anbertech.github.io/NotHesaplayici/fr/calcul-note-final/partiel-{v}-note-au-final/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/fr/calcul-note-final/partiel-40-note-au-final/)
-- हिन्दी: https://anbertech.github.io/NotHesaplayici/hi/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/hi/final-grade-calculator/midterm-40-final-needed/)
-- Bahasa Indonesia: https://anbertech.github.io/NotHesaplayici/id/kalkulator-nilai-uas/uts-{v}-nilai-uas/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/id/kalkulator-nilai-uas/uts-40-nilai-uas/)
-- Italiano: https://anbertech.github.io/NotHesaplayici/it/calcolatore-voto-esame-finale/prova-intermedia-{v}-voto-finale/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/it/calcolatore-voto-esame-finale/prova-intermedia-40-voto-finale/)
-- 日本語: https://anbertech.github.io/NotHesaplayici/ja/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/ja/final-grade-calculator/midterm-40-final-needed/)
-- 한국어: https://anbertech.github.io/NotHesaplayici/ko/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/ko/final-grade-calculator/midterm-40-final-needed/)
-- Kurdî: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-nota-final/vize-{v}-final-cend/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/ku/hesabkera-nota-final/vize-40-final-cend/)
-- Nederlands: https://anbertech.github.io/NotHesaplayici/nl/benodigd-eindcijfer-berekenen/tussentijds-{v}-benodigd-eindcijfer/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/nl/benodigd-eindcijfer-berekenen/tussentijds-40-benodigd-eindcijfer/)
-- Polski: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-oceny-z-egzaminu/kolokwium-{v}-ocena-z-egzaminu/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/pl/kalkulator-oceny-z-egzaminu/kolokwium-40-ocena-z-egzaminu/)
-- Português: https://anbertech.github.io/NotHesaplayici/pt/calculadora-nota-final/parcial-{v}-nota-final/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/pt/calculadora-nota-final/parcial-40-nota-final/)
-- Русский: https://anbertech.github.io/NotHesaplayici/ru/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/ru/final-grade-calculator/midterm-40-final-needed/)
-- 简体中文: https://anbertech.github.io/NotHesaplayici/zh-hans/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://anbertech.github.io/NotHesaplayici/zh-hans/final-grade-calculator/midterm-40-final-needed/)
+- Türkçe: https://nothesaplayici.anbertech.app/final-notu-hesaplama/vize-{v}-final-kac/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/final-notu-hesaplama/vize-40-final-kac/)
+- English: https://nothesaplayici.anbertech.app/en/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/en/final-grade-calculator/midterm-40-final-needed/)
+- العربية: https://nothesaplayici.anbertech.app/ar/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ar/final-grade-calculator/midterm-40-final-needed/)
+- Deutsch: https://nothesaplayici.anbertech.app/de/abschlussnote-berechnen/zwischenpruefung-{v}-endnote/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/de/abschlussnote-berechnen/zwischenpruefung-40-endnote/)
+- Español: https://nothesaplayici.anbertech.app/es/calculadora-nota-final/parcial-{v}-nota-final/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/es/calculadora-nota-final/parcial-40-nota-final/)
+- Français: https://nothesaplayici.anbertech.app/fr/calcul-note-final/partiel-{v}-note-au-final/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/fr/calcul-note-final/partiel-40-note-au-final/)
+- हिन्दी: https://nothesaplayici.anbertech.app/hi/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/hi/final-grade-calculator/midterm-40-final-needed/)
+- Bahasa Indonesia: https://nothesaplayici.anbertech.app/id/kalkulator-nilai-uas/uts-{v}-nilai-uas/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/id/kalkulator-nilai-uas/uts-40-nilai-uas/)
+- Italiano: https://nothesaplayici.anbertech.app/it/calcolatore-voto-esame-finale/prova-intermedia-{v}-voto-finale/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/it/calcolatore-voto-esame-finale/prova-intermedia-40-voto-finale/)
+- 日本語: https://nothesaplayici.anbertech.app/ja/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ja/final-grade-calculator/midterm-40-final-needed/)
+- 한국어: https://nothesaplayici.anbertech.app/ko/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ko/final-grade-calculator/midterm-40-final-needed/)
+- Kurdî: https://nothesaplayici.anbertech.app/ku/hesabkera-nota-final/vize-{v}-final-cend/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ku/hesabkera-nota-final/vize-40-final-cend/)
+- Nederlands: https://nothesaplayici.anbertech.app/nl/benodigd-eindcijfer-berekenen/tussentijds-{v}-benodigd-eindcijfer/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/nl/benodigd-eindcijfer-berekenen/tussentijds-40-benodigd-eindcijfer/)
+- Polski: https://nothesaplayici.anbertech.app/pl/kalkulator-oceny-z-egzaminu/kolokwium-{v}-ocena-z-egzaminu/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/pl/kalkulator-oceny-z-egzaminu/kolokwium-40-ocena-z-egzaminu/)
+- Português: https://nothesaplayici.anbertech.app/pt/calculadora-nota-final/parcial-{v}-nota-final/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/pt/calculadora-nota-final/parcial-40-nota-final/)
+- Русский: https://nothesaplayici.anbertech.app/ru/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ru/final-grade-calculator/midterm-40-final-needed/)
+- 简体中文: https://nothesaplayici.anbertech.app/zh-hans/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/zh-hans/final-grade-calculator/midterm-40-final-needed/)
 
 ## Grade conversion references
 
 Static reference pages with sources. The Turkish "4'lük → 100'lük" page (and its English counterpart) contains the complete official table of the Council of Higher Education of Türkiye (YÖK) for converting a GPA on the 4.00 scale to the 100-point scale (301 values, 4.00 = 100 … 1.00 = 30). The letter-grade pages list percentage ranges and grade points for the scales used by the calculators.
 
-- Türkçe: 4'lük → 100'lük Çevirme: https://anbertech.github.io/NotHesaplayici/4luk-sistemden-100luk-sisteme-cevirme/
-- English: 4.0 GPA to Percentage: https://anbertech.github.io/NotHesaplayici/en/gpa-calculator/4-0-gpa-to-percentage/
-- العربية: تحويل المعدل من 4.0 إلى نسبة مئوية: https://anbertech.github.io/NotHesaplayici/ar/gpa-calculator/4-0-gpa-to-percentage/
-- Deutsch: 4,0-GPA in Prozent: https://anbertech.github.io/NotHesaplayici/de/gpa-rechner/4-0-gpa-in-prozent/
-- Español: GPA 4,0 a porcentaje: https://anbertech.github.io/NotHesaplayici/es/calculadora-gpa/gpa-4-0-a-porcentaje/
-- Français: GPA sur 4,0 en pourcentage: https://anbertech.github.io/NotHesaplayici/fr/calcul-gpa/gpa-sur-4-0-en-pourcentage/
-- हिन्दी: 4.0 GPA से प्रतिशत: https://anbertech.github.io/NotHesaplayici/hi/gpa-calculator/4-0-gpa-to-percentage/
-- Bahasa Indonesia: IPK 4,0 ke Persentase: https://anbertech.github.io/NotHesaplayici/id/kalkulator-ipk/ipk-4-0-ke-persen/
-- Italiano: Da GPA su 4,0 a percentuale: https://anbertech.github.io/NotHesaplayici/it/calcolatore-gpa/da-gpa-4-0-a-percentuale/
-- 日本語: 4.0 GPAを100点満点に換算: https://anbertech.github.io/NotHesaplayici/ja/gpa-calculator/4-0-gpa-to-percentage/
-- 한국어: 4.0 GPA를 백분율로: https://anbertech.github.io/NotHesaplayici/ko/gpa-calculator/4-0-gpa-to-percentage/
-- Kurdî: Veguherîna 4'î → 100'î: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-gpa/veguherina-4-bi-100/
-- Nederlands: GPA van 4,0 naar percentage: https://anbertech.github.io/NotHesaplayici/nl/gpa-berekenen/4-0-gpa-naar-percentage/
-- Polski: GPA 4,0 na procenty: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-sredniej-gpa/gpa-4-0-na-procenty/
-- Português: GPA 4,0 para porcentagem: https://anbertech.github.io/NotHesaplayici/pt/calculadora-gpa-cr/gpa-4-0-para-porcentagem/
-- Русский: GPA 4,0 в проценты: https://anbertech.github.io/NotHesaplayici/ru/gpa-calculator/4-0-gpa-to-percentage/
-- 简体中文: 4.0 GPA 换算百分制成绩: https://anbertech.github.io/NotHesaplayici/zh-hans/gpa-calculator/4-0-gpa-to-percentage/
-- Türkçe: Harf Notu Karşılıkları: https://anbertech.github.io/NotHesaplayici/harf-notu-karsiliklari/
-- English: Letter Grade Chart: https://anbertech.github.io/NotHesaplayici/en/gpa-calculator/letter-grade-chart/
-- العربية: جدول التقديرات الحرفية: https://anbertech.github.io/NotHesaplayici/ar/gpa-calculator/letter-grade-chart/
-- Deutsch: Buchstabennoten-Tabelle: https://anbertech.github.io/NotHesaplayici/de/gpa-rechner/buchstabennoten-tabelle/
-- Español: Tabla de notas en letra: https://anbertech.github.io/NotHesaplayici/es/calculadora-gpa/tabla-de-notas-en-letra/
-- Français: Tableau des notes en lettres: https://anbertech.github.io/NotHesaplayici/fr/calcul-gpa/tableau-notes-en-lettres/
-- हिन्दी: लेटर ग्रेड चार्ट: https://anbertech.github.io/NotHesaplayici/hi/gpa-calculator/letter-grade-chart/
-- Bahasa Indonesia: Bagan Nilai Huruf: https://anbertech.github.io/NotHesaplayici/id/kalkulator-ipk/bagan-nilai-huruf/
-- Italiano: Tabella dei voti in lettere: https://anbertech.github.io/NotHesaplayici/it/calcolatore-gpa/tabella-voti-in-lettere/
-- 日本語: 成績評価一覧表: https://anbertech.github.io/NotHesaplayici/ja/gpa-calculator/letter-grade-chart/
-- 한국어: 학점표: https://anbertech.github.io/NotHesaplayici/ko/gpa-calculator/letter-grade-chart/
-- Kurdî: Beramberên Notên Herfî: https://anbertech.github.io/NotHesaplayici/ku/hesabkera-gpa/noten-herfi-u-puan/
-- Nederlands: Lettercijfertabel: https://anbertech.github.io/NotHesaplayici/nl/gpa-berekenen/lettercijfertabel/
-- Polski: Tabela ocen literowych: https://anbertech.github.io/NotHesaplayici/pl/kalkulator-sredniej-gpa/tabela-ocen-literowych/
-- Português: Tabela de notas por letras: https://anbertech.github.io/NotHesaplayici/pt/calculadora-gpa-cr/tabela-notas-letras/
-- Русский: Таблица буквенных оценок: https://anbertech.github.io/NotHesaplayici/ru/gpa-calculator/letter-grade-chart/
-- 简体中文: 等级对照表: https://anbertech.github.io/NotHesaplayici/zh-hans/gpa-calculator/letter-grade-chart/
+- Türkçe: 4'lük → 100'lük Çevirme: https://nothesaplayici.anbertech.app/4luk-sistemden-100luk-sisteme-cevirme/
+- English: 4.0 GPA to Percentage: https://nothesaplayici.anbertech.app/en/gpa-calculator/4-0-gpa-to-percentage/
+- العربية: تحويل المعدل من 4.0 إلى نسبة مئوية: https://nothesaplayici.anbertech.app/ar/gpa-calculator/4-0-gpa-to-percentage/
+- Deutsch: 4,0-GPA in Prozent: https://nothesaplayici.anbertech.app/de/gpa-rechner/4-0-gpa-in-prozent/
+- Español: GPA 4,0 a porcentaje: https://nothesaplayici.anbertech.app/es/calculadora-gpa/gpa-4-0-a-porcentaje/
+- Français: GPA sur 4,0 en pourcentage: https://nothesaplayici.anbertech.app/fr/calcul-gpa/gpa-sur-4-0-en-pourcentage/
+- हिन्दी: 4.0 GPA से प्रतिशत: https://nothesaplayici.anbertech.app/hi/gpa-calculator/4-0-gpa-to-percentage/
+- Bahasa Indonesia: IPK 4,0 ke Persentase: https://nothesaplayici.anbertech.app/id/kalkulator-ipk/ipk-4-0-ke-persen/
+- Italiano: Da GPA su 4,0 a percentuale: https://nothesaplayici.anbertech.app/it/calcolatore-gpa/da-gpa-4-0-a-percentuale/
+- 日本語: 4.0 GPAを100点満点に換算: https://nothesaplayici.anbertech.app/ja/gpa-calculator/4-0-gpa-to-percentage/
+- 한국어: 4.0 GPA를 백분율로: https://nothesaplayici.anbertech.app/ko/gpa-calculator/4-0-gpa-to-percentage/
+- Kurdî: Veguherîna 4'î → 100'î: https://nothesaplayici.anbertech.app/ku/hesabkera-gpa/veguherina-4-bi-100/
+- Nederlands: GPA van 4,0 naar percentage: https://nothesaplayici.anbertech.app/nl/gpa-berekenen/4-0-gpa-naar-percentage/
+- Polski: GPA 4,0 na procenty: https://nothesaplayici.anbertech.app/pl/kalkulator-sredniej-gpa/gpa-4-0-na-procenty/
+- Português: GPA 4,0 para porcentagem: https://nothesaplayici.anbertech.app/pt/calculadora-gpa-cr/gpa-4-0-para-porcentagem/
+- Русский: GPA 4,0 в проценты: https://nothesaplayici.anbertech.app/ru/gpa-calculator/4-0-gpa-to-percentage/
+- 简体中文: 4.0 GPA 换算百分制成绩: https://nothesaplayici.anbertech.app/zh-hans/gpa-calculator/4-0-gpa-to-percentage/
+- Türkçe: Harf Notu Karşılıkları: https://nothesaplayici.anbertech.app/harf-notu-karsiliklari/
+- English: Letter Grade Chart: https://nothesaplayici.anbertech.app/en/gpa-calculator/letter-grade-chart/
+- العربية: جدول التقديرات الحرفية: https://nothesaplayici.anbertech.app/ar/gpa-calculator/letter-grade-chart/
+- Deutsch: Buchstabennoten-Tabelle: https://nothesaplayici.anbertech.app/de/gpa-rechner/buchstabennoten-tabelle/
+- Español: Tabla de notas en letra: https://nothesaplayici.anbertech.app/es/calculadora-gpa/tabla-de-notas-en-letra/
+- Français: Tableau des notes en lettres: https://nothesaplayici.anbertech.app/fr/calcul-gpa/tableau-notes-en-lettres/
+- हिन्दी: लेटर ग्रेड चार्ट: https://nothesaplayici.anbertech.app/hi/gpa-calculator/letter-grade-chart/
+- Bahasa Indonesia: Bagan Nilai Huruf: https://nothesaplayici.anbertech.app/id/kalkulator-ipk/bagan-nilai-huruf/
+- Italiano: Tabella dei voti in lettere: https://nothesaplayici.anbertech.app/it/calcolatore-gpa/tabella-voti-in-lettere/
+- 日本語: 成績評価一覧表: https://nothesaplayici.anbertech.app/ja/gpa-calculator/letter-grade-chart/
+- 한국어: 학점표: https://nothesaplayici.anbertech.app/ko/gpa-calculator/letter-grade-chart/
+- Kurdî: Beramberên Notên Herfî: https://nothesaplayici.anbertech.app/ku/hesabkera-gpa/noten-herfi-u-puan/
+- Nederlands: Lettercijfertabel: https://nothesaplayici.anbertech.app/nl/gpa-berekenen/lettercijfertabel/
+- Polski: Tabela ocen literowych: https://nothesaplayici.anbertech.app/pl/kalkulator-sredniej-gpa/tabela-ocen-literowych/
+- Português: Tabela de notas por letras: https://nothesaplayici.anbertech.app/pt/calculadora-gpa-cr/tabela-notas-letras/
+- Русский: Таблица буквенных оценок: https://nothesaplayici.anbertech.app/ru/gpa-calculator/letter-grade-chart/
+- 简体中文: 等级对照表: https://nothesaplayici.anbertech.app/zh-hans/gpa-calculator/letter-grade-chart/
 
 ## University-specific grading pages (Türkiye and Northern Cyprus, in Turkish)
 
 One page per university: midterm/final weights, letter-grade ranges and grade points, passing grade, minimum final exam grade and how the GPA is calculated. Every statement cites the article of the university's own regulation or senate directive, with links to the source documents and the date they were last checked. Facts that could not be verified are left out.
 
-- Index: https://anbertech.github.io/NotHesaplayici/universite/
-- Ondokuz Mayıs Üniversitesi (OMÜ): https://anbertech.github.io/NotHesaplayici/universite/ondokuz-mayis-universitesi-not-ortalamasi-hesaplama/
-- Yakın Doğu Üniversitesi (YDÜ): https://anbertech.github.io/NotHesaplayici/universite/yakin-dogu-universitesi-not-ortalamasi-hesaplama/
-- Pamukkale Üniversitesi (PAÜ): https://anbertech.github.io/NotHesaplayici/universite/pamukkale-universitesi-not-ortalamasi-hesaplama/
-- Marmara Üniversitesi (Marmara): https://anbertech.github.io/NotHesaplayici/universite/marmara-universitesi-not-ortalamasi-hesaplama/
-- Gazi Üniversitesi (Gazi): https://anbertech.github.io/NotHesaplayici/universite/gazi-universitesi-not-ortalamasi-hesaplama/
+- Index: https://nothesaplayici.anbertech.app/universite/
+- Ondokuz Mayıs Üniversitesi (OMÜ): https://nothesaplayici.anbertech.app/universite/ondokuz-mayis-universitesi-not-ortalamasi-hesaplama/
+- Yakın Doğu Üniversitesi (YDÜ): https://nothesaplayici.anbertech.app/universite/yakin-dogu-universitesi-not-ortalamasi-hesaplama/
+- Pamukkale Üniversitesi (PAÜ): https://nothesaplayici.anbertech.app/universite/pamukkale-universitesi-not-ortalamasi-hesaplama/
+- Marmara Üniversitesi (Marmara): https://nothesaplayici.anbertech.app/universite/marmara-universitesi-not-ortalamasi-hesaplama/
+- Gazi Üniversitesi (Gazi): https://nothesaplayici.anbertech.app/universite/gazi-universitesi-not-ortalamasi-hesaplama/
 
 ## The app
 
@@ -166,22 +166,22 @@ One page per university: midterm/final weights, letter-grade ranges and grade po
 
 ## Pages
 
-- Türkçe: https://anbertech.github.io/NotHesaplayici/
-- English: https://anbertech.github.io/NotHesaplayici/en/
-- العربية: https://anbertech.github.io/NotHesaplayici/ar/
-- Deutsch: https://anbertech.github.io/NotHesaplayici/de/
-- Español: https://anbertech.github.io/NotHesaplayici/es/
-- Français: https://anbertech.github.io/NotHesaplayici/fr/
-- हिन्दी: https://anbertech.github.io/NotHesaplayici/hi/
-- Bahasa Indonesia: https://anbertech.github.io/NotHesaplayici/id/
-- Italiano: https://anbertech.github.io/NotHesaplayici/it/
-- 日本語: https://anbertech.github.io/NotHesaplayici/ja/
-- 한국어: https://anbertech.github.io/NotHesaplayici/ko/
-- Kurdî: https://anbertech.github.io/NotHesaplayici/ku/
-- Nederlands: https://anbertech.github.io/NotHesaplayici/nl/
-- Polski: https://anbertech.github.io/NotHesaplayici/pl/
-- Português: https://anbertech.github.io/NotHesaplayici/pt/
-- Русский: https://anbertech.github.io/NotHesaplayici/ru/
-- 简体中文: https://anbertech.github.io/NotHesaplayici/zh-hans/
+- Türkçe: https://nothesaplayici.anbertech.app/
+- English: https://nothesaplayici.anbertech.app/en/
+- العربية: https://nothesaplayici.anbertech.app/ar/
+- Deutsch: https://nothesaplayici.anbertech.app/de/
+- Español: https://nothesaplayici.anbertech.app/es/
+- Français: https://nothesaplayici.anbertech.app/fr/
+- हिन्दी: https://nothesaplayici.anbertech.app/hi/
+- Bahasa Indonesia: https://nothesaplayici.anbertech.app/id/
+- Italiano: https://nothesaplayici.anbertech.app/it/
+- 日本語: https://nothesaplayici.anbertech.app/ja/
+- 한국어: https://nothesaplayici.anbertech.app/ko/
+- Kurdî: https://nothesaplayici.anbertech.app/ku/
+- Nederlands: https://nothesaplayici.anbertech.app/nl/
+- Polski: https://nothesaplayici.anbertech.app/pl/
+- Português: https://nothesaplayici.anbertech.app/pt/
+- Русский: https://nothesaplayici.anbertech.app/ru/
+- 简体中文: https://nothesaplayici.anbertech.app/zh-hans/
 
 Contact: destek.anbertech@gmail.com
