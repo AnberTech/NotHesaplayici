@@ -59,3 +59,5 @@ Sayfalardaki sayılar Python'da `app.js` ile aynı kuralla hesaplanıp HTML'e st
   --window-size=1200,630 --virtual-time-budget=3000 --screenshot=/tmp/og.png "file://$PWD/_src/og.html"
 sips -s format jpeg -s formatOptions 86 /tmp/og.png --out assets/img/og.jpg
 ```
+
+**2026-12-16:** Paylaşım görselleri artık her dilde ayrı: `assets/img/og-<dil>.jpg`. Üretim ve metinler `~/Encephala/anbertech.app_Local/kartlar/uret_diller.py`; kart başlığı ve açıklaması `_src/kart.json` (Google başlığından ayrı). `og.html` eski karttır.

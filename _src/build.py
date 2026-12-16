@@ -228,10 +228,14 @@ def lang_menu(code, built, url_of, t, base):
             f'{e(code.split("-")[0].upper())}</summary><nav class="lm-list" aria-label="{e(t["aria_lang"])} / Language">{links}</nav></details>')
 
 
-def head_meta(code, title, desc, url, built, url_of, base):
+KART = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kart.json'), encoding='utf-8').read())   # ana sayfanın paylaşım kartı: {dil: [kısa başlık, kısa açıklama]}; görseller og-<dil>.jpg (üretim: anbertech.app_Local/kartlar/uret_diller.py)
+
+
+def head_meta(code, title, desc, url, built, url_of, base, kart=None):
+    kb, ka = kart or (title, desc)
     alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{e(url_of(c))}">\n' for c in built)
     xdef = 'en' if 'en' in built else 'tr'
-    img = SITE + 'assets/img/og.jpg'
+    img = SITE + f'assets/img/og-{code.lower()}.jpg'
     return (f'<title>{e(title)}</title>\n'
             f'<meta name="description" content="{e(desc)}">\n'
             f'<link rel="canonical" href="{e(url)}">\n'
@@ -242,15 +246,15 @@ def head_meta(code, title, desc, url, built, url_of, base):
             f'<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="{e(T_BRAND.get(code, "Grade Calculator"))}">\n'
             f'<meta property="og:locale" content="{LANG[code][3]}">\n'
-            f'<meta property="og:title" content="{e(title)}">\n'
-            f'<meta property="og:description" content="{e(desc)}">\n'
+            f'<meta property="og:title" content="{e(kb)}">\n'
+            f'<meta property="og:description" content="{e(ka)}">\n'
             f'<meta property="og:url" content="{e(url)}">\n'
             f'<meta property="og:image" content="{img}">\n'
             f'<meta property="og:image:width" content="1200">\n'
             f'<meta property="og:image:height" content="630">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
-            f'<meta name="twitter:title" content="{e(title)}">\n'
-            f'<meta name="twitter:description" content="{e(desc)}">\n'
+            f'<meta name="twitter:title" content="{e(kb)}">\n'
+            f'<meta name="twitter:description" content="{e(ka)}">\n'
             f'<meta name="twitter:image" content="{img}">')
 
 
@@ -380,7 +384,7 @@ class Ctx:
 def page(tpl, c, built, title, desc, url, url_of, main, graph, name, scale=None, custom=None):
     t = c.t
     ctx = {'lang': c.code, 'dir': LANG[c.code][1], 'base': c.base,
-           'head_meta': head_meta(c.code, title, desc, url, built, url_of, c.base),
+           'head_meta': head_meta(c.code, title, desc, url, built, url_of, c.base, KART[c.code] if name == 'index.html' else None),
            'header': header(c.code, t, c.base, c.home, c.support, c.privacy, lang_menu(c.code, built, url_of, t, c.base)),
            'main': main, 'footer': footer(t, c.home, c.tools, c.support, c.privacy),
            'nh_data': nh_data(c.code, t, scale, custom), 'jsonld': jsonld(graph) if graph else ''}

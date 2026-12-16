@@ -1,0 +1,70 @@
+{
+ "ar": [
+  "حاسبة الدرجات",
+  "حساب درجة الاختبار النهائي ومعدل المادة والمعدل التراكمي GPA"
+ ],
+ "de": [
+  "Notenrechner",
+  "Abschlussnote, Kursdurchschnitt & GPA berechnen"
+ ],
+ "en": [
+  "Grade Calculator",
+  "Final Grade, Course Average & GPA Calculator"
+ ],
+ "es": [
+  "Calculadora de notas",
+  "Nota del examen final, media ponderada de la asignatura y GPA"
+ ],
+ "fr": [
+  "Calculateur de notes",
+  "Note au final, moyenne de cours et GPA"
+ ],
+ "hi": [
+  "ग्रेड कैलकुलेटर",
+  "फ़ाइनल ग्रेड, कोर्स औसत और GPA कैलकुलेटर"
+ ],
+ "id": [
+  "Kalkulator Nilai",
+  "Hitung Nilai UAS, Rata-rata Mata Kuliah & Kalkulator IPK"
+ ],
+ "it": [
+  "Calcolo Voti",
+  "Calcolatore voto finale, media del corso e GPA"
+ ],
+ "ja": [
+  "成績計算機",
+  "必要な期末点・科目平均・GPA計算ツール"
+ ],
+ "ko": [
+  "성적 계산기",
+  "기말고사 필요한 점수, 과목 평균 및 학점(GPA) 계산기"
+ ],
+ "ku": [
+  "Hesabkera Notan",
+  "Nota Finalê ya Pêwîst, Navînîya Dersê û Hesabkera GPA"
+ ],
+ "nl": [
+  "Cijfercalculator",
+  "Eindcijfer, vakgemiddelde en GPA berekenen"
+ ],
+ "pl": [
+  "Kalkulator ocen",
+  "Ocena z egzaminu, średnia z przedmiotu i GPA"
+ ],
+ "pt": [
+  "Calculadora de Notas",
+  "Nota Final, Média da Disciplina e GPA (CR)"
+ ],
+ "ru": [
+  "Калькулятор оценок",
+  "Итоговая оценка, средний балл за курс и GPA"
+ ],
+ "tr": [
+  "Not Hesaplayıcı: finalden kaç lazım?",
+  "Vize-final ortalaması ve GANO hesabı."
+ ],
+ "zh-Hans": [
+  "成绩计算器",
+  "期末成绩、课程平均分与 GPA 绩点计算器"
+ ]
+}
