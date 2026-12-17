@@ -234,7 +234,7 @@ KART = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 
 # Sayı sayfaları ("vize 45, final kaç?") yalnız bu dillerde arama motorlarına listelenir. Diğer dillerdekiler yayında kalır ama
 # noindex taşır, site haritasına ve hreflang'e girmez. Bir dili yeniden açmak için buraya eklemek yeterli; None = hepsi açık.
-LISTED = ('tr', 'en', 'ru', 'ko')
+LISTED = ('tr', 'en')
 
 
 def listed(codes):

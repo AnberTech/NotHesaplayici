@@ -65,7 +65,7 @@ sips -s format jpeg -s formatOptions 86 /tmp/og.png --out assets/img/og.jpg
 
 ## Aramaya açık diller (LISTED)
 
-`build.py` içindeki `LISTED`, sayı sayfalarının (vize X / takım sayısı) hangi dillerde aramaya açık olduğunu söyler; şimdi `tr`, `en`, `ru`, `ko`. Diğer diller yayında kalır ama `noindex` alır, site haritasına ve hreflang'a girmez (17.12.2026). Hepsini geri açmak için `LISTED = None`.
+`build.py` içindeki `LISTED`, sayı sayfalarının (vize X / takım sayısı) hangi dillerde aramaya açık olduğunu söyler; şimdi yalnız `tr` ve `en`. Diğer diller yayında kalır ama `noindex` alır, site haritasına ve hreflang'a girmez (17.12.2026). Hepsini geri açmak için `LISTED = None`.
 
 ## Ağırlıklı ortalama (satır eklenen)
 
