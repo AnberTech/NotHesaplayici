@@ -154,7 +154,6 @@ One page per university: midterm/final weights, letter-grade ranges and grade po
 - Ankara Üniversitesi (Ankara Üniversitesi): https://nothesaplayici.anbertech.app/universite/ankara-universitesi-not-ortalamasi-hesaplama/
 - Sakarya Üniversitesi (SAÜ): https://nothesaplayici.anbertech.app/universite/sakarya-universitesi-not-ortalamasi-hesaplama/
 - Orta Doğu Teknik Üniversitesi (ODTÜ): https://nothesaplayici.anbertech.app/universite/orta-dogu-teknik-universitesi-not-ortalamasi-hesaplama/
-- Recep Tayyip Erdoğan Üniversitesi (RTEÜ): https://nothesaplayici.anbertech.app/universite/recep-tayyip-erdogan-universitesi-not-ortalamasi-hesaplama/
 
 ## The app
 
