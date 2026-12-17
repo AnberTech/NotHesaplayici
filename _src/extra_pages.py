@@ -116,6 +116,10 @@ def show(n):
 
 # ---------------------------------------------------------------- metin dosyaları
 
+# Yalnız bazı dillerde bulunan anahtarlar (ortalamayı yuvarlayan ölçek kullanan diller: tr, ku)
+OPTIONAL = {'vize': ['lead_round', 'fact_alt']}
+
+
 def load_texts(src, folder, codes, req, html_keys=(), lists=None):
     """_src/<folder>/<dil>.json dosyalarını okur ve en.json'daki anahtarlarla karşılaştırır."""
     out = {}
@@ -125,7 +129,7 @@ def load_texts(src, folder, codes, req, html_keys=(), lists=None):
             continue
         t = json.loads(read(p))
         errs = [f'eksik: {k}' for k in req if k not in t]
-        extra = set(t) - set(req) - {'_note'}
+        extra = set(t) - set(req) - {'_note'} - set(OPTIONAL.get(folder, ()))
         if extra:
             errs.append(f'bilinmeyen anahtar: {sorted(extra)}')
         for k, v in t.items():
@@ -296,6 +300,11 @@ class Vize:
         return (f'\n<section class="sec"><div class="wrap prose"><h2>{e(self.L["hub_h2"])}</h2><p>{e(self.L["hub_p"])}</p>'
                 f'{self.chips("")}</div></section>')
 
+    def fact_alt(self, v, x):
+        """Özet kutusunda, ortalama yuvarlanmıyorsa gereken not (yalnız sonuç değişiyorsa)."""
+        n, m = self.n(v, 40, x), self.n(v, 40, x, 0, self.alt)
+        return f'<br><small>{self.B.e(self.L["fact_alt"].format(m=show(m)))}</small>' if 'fact_alt' in self.L and m != n else ''
+
     def build(self, v, codes, tpl):
         B, L, t, e, code = self.B, self.L, self.t, self.B.e, self.code
         c = B.Ctx(code, self.X.T, self.X.built, self.X.legal_built, 2)
@@ -303,9 +312,11 @@ class Vize:
         lead_n = self.n(v, 40, f[0])
         if not 0 < lead_n <= 100:
             sys.exit(f'vize/{code}.json: giriş cümlesi için vize {v}, %40, hedef {f[0]} sonucu 1–100 arasında olmalı')
+        lead_m = self.n(v, 40, f[0], 0, self.alt)
+        lead = L['lead_round' if 'lead_round' in L and lead_m != lead_n else 'lead'].format(v=v, t=f[0], a=show(lead_n), b=show(lead_m))
         title, desc, name = L['title'].format(v=v), L['desc'].format(v=v), L['name'].format(v=v)
         facts = ''.join(
-            f'<li data-check="fact" data-mid="{v}" data-w="40" data-t="{x}" data-round="{self.rk}"><b dir="ltr">{e(show(self.n(v, 40, x)))}</b><span>{e(L["fact_label"].format(tt=self.tt(x)))}</span></li>' for x in f)
+            f'<li data-check="fact" data-mid="{v}" data-w="40" data-t="{x}" data-round="{self.rk}"><b dir="ltr">{e(show(self.n(v, 40, x)))}</b><span>{e(L["fact_label"].format(tt=self.tt(x)))}{self.fact_alt(v, x)}</span></li>' for x in f)
         t1, fl1 = self.table(v, 0)
         t2, fl2 = self.table(v, FLOOR)
         leg1 = [L['legend_round']] + ([L['legend_no']] if 'na' in fl1 else []) + ([L['legend_done']] if 'ok' in fl1 else [])
@@ -326,7 +337,7 @@ class Vize:
 <section class="thero"><div class="wrap">
 <p class="crumbs"><a href="{c.home}">{e(t["brand"])}</a> {ARR} <a href="../">{e(t["fin_name"])}</a> {ARR} {e(name)}</p>
 <h1>{L["h1_html"].format(v=v)}</h1>
-<p class="lead">{e(L["lead"].format(v=v, t=f[0], a=show(lead_n)))}</p>
+<p class="lead">{e(lead)}</p>
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap prose">
 <p class="fcap">{e(L["facts_cap"].format(v=v))}</p><ul class="facts">{facts}</ul>
@@ -361,7 +372,7 @@ class Vize:
                 {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
             B.faq_ld(faq, url),
         ]
-        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{t["fin_slug"]}/{self.slug(v)}/index.html')
+        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{t["fin_slug"]}/{self.slug(v)}/index.html', listed=B.listed(codes))
 
 
 # ---------------------------------------------------------------- 2) Not dönüşüm sayfaları
@@ -930,7 +941,7 @@ class Extra:
         for v in VS:
             for c in codes:
                 self.vize[c].build(v, codes, self.tpl)
-            self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', codes))
+            self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', self.B.listed(codes)))
         self.count['vize'] = len(VS) * len(codes)
         self.count['dönüşüm'] = self.don.build(self.tpl)
         self.count['üniversite'] = self.uni.build(self.tpl)

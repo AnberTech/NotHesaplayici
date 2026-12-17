@@ -10,6 +10,7 @@ Kullanım (depo kökünden):  python3 _src/build.py
 Jekyll "_" ile başlayan klasörleri yayınlamaz; _src sitede görünmez.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -231,15 +232,25 @@ def lang_menu(code, built, url_of, t, base):
 KART = json.loads(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kart.json'), encoding='utf-8').read())   # ana sayfanın paylaşım kartı: {dil: [kısa başlık, kısa açıklama]}; görseller og-<dil>.jpg (üretim: anbertech.app_Local/kartlar/uret_diller.py)
 
 
+# Sayı sayfaları ("vize 45, final kaç?") yalnız bu dillerde arama motorlarına listelenir. Diğer dillerdekiler yayında kalır ama
+# noindex taşır, site haritasına ve hreflang'e girmez. Bir dili yeniden açmak için buraya eklemek yeterli; None = hepsi açık.
+LISTED = None
+
+
+def listed(codes):
+    return [c for c in codes if LISTED is None or c in LISTED]
+
+
 def head_meta(code, title, desc, url, built, url_of, base, kart=None):
     kb, ka = kart or (title, desc)
-    alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{e(url_of(c))}">\n' for c in built)
     xdef = 'en' if 'en' in built else 'tr'
+    alts = ''.join(f'<link rel="alternate" hreflang="{c}" href="{e(url_of(c))}">\n' for c in built)
+    alts = alts + f'<link rel="alternate" hreflang="x-default" href="{e(url_of(xdef))}">\n' if built else '<meta name="robots" content="noindex,follow">\n'
     img = SITE + f'assets/img/og-{code.lower()}.jpg'
     return (f'<title>{e(title)}</title>\n'
             f'<meta name="description" content="{e(desc)}">\n'
             f'<link rel="canonical" href="{e(url)}">\n'
-            f'{alts}<link rel="alternate" hreflang="x-default" href="{e(url_of(xdef))}">\n'
+            f'{alts}'
             f'<link rel="icon" type="image/png" sizes="64x64" href="{base}assets/img/favicon.png?v=4">\n'
             f'<link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">\n'
             f'<meta name="apple-itunes-app" content="app-id={APP_ID}">\n'
@@ -381,10 +392,10 @@ class Ctx:
         self.support, self.privacy = lang_up + 'support.html', lang_up + 'privacy.html'
 
 
-def page(tpl, c, built, title, desc, url, url_of, main, graph, name, scale=None, custom=None):
+def page(tpl, c, built, title, desc, url, url_of, main, graph, name, scale=None, custom=None, listed=None):
     t = c.t
     ctx = {'lang': c.code, 'dir': LANG[c.code][1], 'base': c.base,
-           'head_meta': head_meta(c.code, title, desc, url, built, url_of, c.base, KART[c.code] if name == 'index.html' else None),
+           'head_meta': head_meta(c.code, title, desc, url, built if listed is None else listed if c.code in listed else [], url_of, c.base, KART[c.code] if name == 'index.html' else None),
            'header': header(c.code, t, c.base, c.home, c.support, c.privacy, lang_menu(c.code, built, url_of, t, c.base)),
            'main': main, 'footer': footer(t, c.home, c.tools, c.support, c.privacy),
            'nh_data': nh_data(c.code, t, scale, custom), 'jsonld': jsonld(graph) if graph else ''}
@@ -444,7 +455,7 @@ def build_home(code, T, built, legal_built, tpl):
         {'@type': 'MobileApplication', '@id': SITE + '#app', 'name': t['brand'],
          'alternateName': sorted({T[x]['brand'] for x in built} - {t['brand']}),
          'url': url, 'description': t['meta_desc'], 'applicationCategory': 'EducationalApplication',
-         'operatingSystem': 'iOS 17.6+, iPadOS 17.6+', 'downloadUrl': app_store_url(code), 'installUrl': app_store_url(code),
+         'operatingSystem': 'iOS 17.6+, iPadOS 17.6+, Android', 'downloadUrl': [app_store_url(code), play_url(code)], 'installUrl': [app_store_url(code), play_url(code)],
          'image': SITE + 'assets/img/icon-512.png', 'screenshot': [SITE + f'assets/img/ss/{sl}_{k}.jpg' for k in kinds],
          'featureList': [h for h, _ in t['cards']], 'inLanguage': [x for x, *_ in LANGS], 'isAccessibleForFree': True,
          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock', 'url': app_store_url(code)},
@@ -514,16 +525,30 @@ def build_docs(code, T, L, legal_built, tpl):
         page(tpl, c, legal_built, title, desc, url_of(code), url_of, main, graph, name)
 
 
+def lastmods(urls):
+    """Adres -> sayfanın içeriğinin gerçekten değiştiği gün (_src/lastmod.json). Yeniden derlemek tarihi değiştirmez."""
+    p = os.path.join(SRC, 'lastmod.json')
+    old = json.loads(read(p)) if os.path.exists(p) else {}
+    today, new = datetime.date.today().isoformat(), {}
+    for u in urls:
+        k = u[len(SITE):]
+        f = os.path.join(ROOT, k + 'index.html' if not k or k.endswith('/') else k)
+        h = hashlib.sha1(re.sub(r'\?v=[\w.]+|© \d{4}|<meta property="og:(?:title|description|image)[^>]*>\n?', '', read(f)).encode('utf-8')).hexdigest()[:16]
+        new[k] = [h, old[k][1] if k in old and old[k][0] == h else today]
+    write(p, '{\n' + ',\n'.join(f'{json.dumps(k, ensure_ascii=False)}: {json.dumps(v)}' for k, v in sorted(new.items())) + '\n}\n')
+    return {u: new[u[len(SITE):]][1] for u in urls}
+
+
 def build_sitemap(built, T, legal_built, extra=()):
-    today = datetime.date.today().isoformat()
     groups = [(home_url, '1.0', built)] + [(lambda c, x=x: tool_url(c, T, x), '0.9', built) for x in TOOLS] + \
              [(lambda c: doc_url(c, 'support.html'), '0.3', legal_built), (lambda c: doc_url(c, 'privacy.html'), '0.3', legal_built)] + \
              list(extra)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    lm = lastmods([url_of(c) for url_of, _, codes in groups for c in codes])
     for url_of, prio, codes in groups:
         for c in codes:
-            out.append(f'  <url><loc>{e(url_of(c))}</loc><lastmod>{today}</lastmod><priority>{prio}</priority>')
+            out.append(f'  <url><loc>{e(url_of(c))}</loc><lastmod>{lm[url_of(c)]}</lastmod><priority>{prio}</priority>')
             out += [f'    <xhtml:link rel="alternate" hreflang="{c2}" href="{e(url_of(c2))}" />' for c2 in codes]
             out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{e(url_of("en" if "en" in codes else "tr"))}" />')
             out.append('  </url>')

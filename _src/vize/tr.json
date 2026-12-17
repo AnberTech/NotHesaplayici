@@ -1,5 +1,5 @@
 {
-  "_note": "\"Vize X, final kaç?\" sayfalarının metinleri (X = 0, 5 … 100). Yer tutucular: {v} vize notu, {w} vize ağırlığı, {fw} final ağırlığı, {t} hedef ortalama, {tt} hedef ve varsa harfi (ör. 60 (DD)), {tl} harf, {n} gereken final, {m} diğer yuvarlama kuralıyla gereken final, {n0} barajsız gereken final, {s} hazır cümleler (s_ok / s_no / s_done), {a} özet sayı, {c} {th} {r} {x} örnek hesabın ara değerleri, {avg} {letter} ortalama ve harf. Sayıları build üretir; metne elle sayı yazma. Bu dil AA–FF ölçeğini ve 'en yakına yuvarlama'yı kullanır: legend_round ve faq_round_* buna göre yazıldı. Yalnızca *_html anahtarlarında <b>, <em>, <br> kullanılabilir.",
+  "_note": "\"Vize X, final kaç?\" sayfalarının metinleri (X = 0, 5 … 100). Yer tutucular: {v} vize notu, {w} vize ağırlığı, {fw} final ağırlığı, {t} hedef ortalama, {tt} hedef ve varsa harfi (ör. 60 (DD)), {tl} harf, {n} gereken final, {m} diğer yuvarlama kuralıyla gereken final, {n0} barajsız gereken final, {s} hazır cümleler (s_ok / s_no / s_done), {a} özet sayı, {c} {th} {r} {x} örnek hesabın ara değerleri, {avg} {letter} ortalama ve harf. Sayıları build üretir; metne elle sayı yazma. Bu dil AA–FF ölçeğini ve 'en yakına yuvarlama'yı kullanır: legend_round ve faq_round_* buna göre yazıldı. Yalnızca *_html anahtarlarında <b>, <em>, <br> kullanılabilir. lead_round ve fact_alt, yuvarlama olmayınca sonuç değişiyorsa kullanılır; {b} ve {m} yuvarlamasız sonuçtur.",
   "dec": ",",
   "slug": "vize-{v}-final-kac",
   "name": "Vize {v}",
@@ -45,11 +45,11 @@
   "w_no": "Vize %{w} ise finalden 100 alsan bile ulaşamazsın.",
   "w_done": "Vize %{w} ise vize notunla zaten garantiledin.",
   "faq_pass_q": "Vizeden {v} aldım, dersi geçmek için finalden kaç almalıyım?",
-  "faq_pass_a": "Vize ağırlığına ve dersin geçme notuna göre değişir. Vize %40, final %60 ise: {s} Diğer ağırlıklar ve hedefler bu sayfadaki tabloda.",
+  "faq_pass_a": "Vize ağırlığına, dersin geçme notuna ve ortalamanın yuvarlanıp yuvarlanmadığına göre değişir. Vize %40, final %60 ise ve ortalama en yakın tam sayıya yuvarlanıyorsa: {s} Yuvarlama yoksa gereken not bir iki puan artabilir. Diğer ağırlıklar ve hedefler bu sayfadaki tabloda.",
   "faq_w30_q": "Vize {v}, vize %30 ve final %70 ise finalden kaç gerekir?",
-  "faq_w30_a": "Final daha çok etkilediği için vize notunun payı küçülür. Bu durumda: {s}",
+  "faq_w30_a": "Final daha çok etkilediği için vize notunun payı küçülür. Ortalama en yakın tam sayıya yuvarlanıyorsa: {s}",
   "faq_top_q": "Vize {v} ile {tl} alabilir miyim?",
-  "faq_top_a": "{tl} için ders ortalamasının en az {t} olması gerektiği varsayılırsa: {s} Harf notu aralıkları üniversiteye göre değişir.",
+  "faq_top_a": "{tl} için ders ortalamasının en az {t} olması gerektiği ve ortalamanın en yakın tam sayıya yuvarlandığı varsayılırsa: {s} Harf notu aralıkları üniversiteye göre değişir.",
   "faq_top_a_no": "{tl} için ders ortalamasının en az {t} olması gerektiği varsayılırsa hayır: vize ağırlığı %30, %40 ya da %50 olsun, finalden 100 alsan bile bu ortalamaya ulaşamazsın. Harf notu aralıkları üniversiteye göre değişir.",
   "faq_floor_q": "Vize {v} iken final barajı 50 ise ne değişir?",
   "faq_floor_a_some": "Ortalama hesabı daha azını istese bile finalden en az 50 alman gerekir. Örnek: vize %{w} ve hedef {tt} iken ortalama için {n0} yeterdi, barajla {n} gerekir.",
@@ -57,5 +57,7 @@
   "faq_floor_a_none": "Vize {v} ile tablodaki ulaşılabilir bütün hedefler zaten finalden 50 veya daha fazlasını gerektiriyor; baraj sonucu değiştirmiyor.",
   "faq_round_q": "Üniversitem ortalamayı yuvarlamıyorsa sonuç değişir mi?",
   "faq_round_a_diff": "Evet, gereken not bir iki puan artabilir. Bu sayfadaki büyük sayılar ortalamanın en yakın tam sayıya yuvarlandığı varsayımıyla hesaplandı (49,5 → 50). Yuvarlama yoksa, örneğin vize %{w} ve hedef {tt} için gereken final {n} yerine {m} olur; tablodaki küçük sayılar bu durumu gösterir.",
-  "faq_round_a_same": "Gereken not bir iki puan artabilir; değişen yerler tabloda küçük sayıyla gösterildi. Emin değilsen üniversitenin sınav yönetmeliğine bak."
+  "faq_round_a_same": "Gereken not bir iki puan artabilir; değişen yerler tabloda küçük sayıyla gösterildi. Emin değilsen üniversitenin sınav yönetmeliğine bak.",
+  "lead_round": "Vizeden {v} aldıysan, vizenin %40 ve finalin %60 etkilediği bir derste {t} ortalama için finalden en az {a} alman gerekir. Bu, üniversiten ortalamayı en yakın tam sayıya yuvarlıyorsa geçerli; yuvarlamıyorsa en az {b} gerekir. Diğer ağırlıklar ve hedef notlar aşağıdaki tabloda hazır.",
+  "fact_alt": "Yuvarlama yoksa {m}"
 }

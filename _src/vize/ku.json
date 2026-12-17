@@ -45,7 +45,7 @@
   "w_no": "Heke vîze %{w} be, tu ji finalê 100 bistînî jî nikarî bigihîjî wê armancê.",
   "w_done": "Heke vîze %{w} be, te bi nota xwe ya vîzeyê jixwe misoger kiriye.",
   "faq_pass_q": "Min ji vîzeyê {v} stand, ji bo ku ez dersê derbas bikim divê ez ji finalê çend bistînim?",
-  "faq_pass_a": "Li gorî giraniya vîzeyê û nota derbasbûna dersê diguhere. Heke vîze %40 û final %60 be: {s} Giraniyên din û armanc di tabloya vê rûpelê de ne.",
+  "faq_pass_a": "Li gorî giraniya vîzeyê, nota derbasbûna dersê û giroverkirina navînîyê diguhere. Heke vîze %40 û final %60 be û navînî ber bi hejmara temam a herî nêzîk ve were giroverkirin: {s} Giraniyên din û armanc di tabloya vê rûpelê de ne.",
   "faq_w30_q": "Heke vîze {v} be û giraniya vîzeyê %30, ya finalê %70 be, ji finalê çend pêwîst e?",
   "faq_w30_a": "Ji ber ku bandora finalê zêdetir e, para nota vîzeyê biçûktir dibe. Di vê rewşê de: {s}",
   "faq_top_q": "Gelo ez dikarim bi vîzeya {v} nota {tl} bistînim?",
@@ -57,5 +57,7 @@
   "faq_floor_a_none": "Bi vîzeya {v} hemû armancên pêkan ên di tabloyê de jixwe ji finalê 50 an zêdetir dixwazin; baraj encamê naguherîne.",
   "faq_round_q": "Heke zanîngeha min navînîyê girover neke, encam diguhere?",
   "faq_round_a_diff": "Erê, nota pêwîst dikare pûanek an du pûanan zêde bibe. Hejmarên mezin ên li ser vê rûpelê bi wê texmînê hatine hesabkirin ku navînî ber bi hejmara temam a herî nêzîk ve tê giroverkirin (49,5 → 50). Heke giroverkirin tune be, mînak ji bo vîzeya %{w} û armanca {tt}, final a pêwîst li şûna {n} dibe {m}; hejmarên biçûk ên di tabloyê de vê rewşê nîşan didin.",
-  "faq_round_a_same": "Nota pêwîst dikare pûanek an du pûanan zêde bibe; cihên ku diguherin di tabloyê de bi hejmara biçûk hatine nîşandan. Heke tu ne piştrast bî, li rêziknameya imtîhanan a zanîngeha xwe binêre."
+  "faq_round_a_same": "Nota pêwîst dikare pûanek an du pûanan zêde bibe; cihên ku diguherin di tabloyê de bi hejmara biçûk hatine nîşandan. Heke tu ne piştrast bî, li rêziknameya imtîhanan a zanîngeha xwe binêre.",
+  "lead_round": "Heke te ji vîzeyê {v} standibe, di dersekê de ku giraniya vîzeyê %40 û ya finalê %60 e, ji bo navînîya {t} divê tu ji finalê herî kêm {a} bistînî. Ev ji bo rewşa ku navînî ber bi hejmara temam a herî nêzîk ve tê giroverkirin derbasdar e; heke giroverkirin tune be, herî kêm {b} pêwîst e. Giraniyên din û notên armancê di tabloya jêrîn de amade ne.",
+  "fact_alt": "Bê giroverkirin {m}"
 }
