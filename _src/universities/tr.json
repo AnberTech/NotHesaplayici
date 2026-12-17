@@ -45,6 +45,7 @@
     ],
     "title": "{short} Not Ortalaması Hesaplama – {name} Harf Notları",
     "desc": "{name} ({short}) için vize–final ortalaması ve GANO hesaplama: harf notu aralıkları, katsayılar, geçme notu ve final barajı. Bilgiler üniversitenin yönetmeliğinden, kaynak bağlantısıyla.",
+    "desc_tail": "Vize–final ve GANO hesaplayıcısı, harf notu tablosu.",
     "h1_html": "{name} <em>not ortalaması hesaplama</em>",
     "card": "{city} · harf notları, geçme notu, final barajı",
     "facts_h2": "{short} not sistemi özeti",

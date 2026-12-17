@@ -117,7 +117,7 @@ def show(n):
 # ---------------------------------------------------------------- metin dosyaları
 
 # Yalnız bazı dillerde bulunan anahtarlar (ortalamayı yuvarlayan ölçek kullanan diller: tr, ku)
-OPTIONAL = {'vize': ['lead_round', 'fact_alt']}
+OPTIONAL = {'vize': ['lead_round', 'fact_alt', 'ab_round']}
 
 
 def load_texts(src, folder, codes, req, html_keys=(), lists=None):
@@ -314,7 +314,9 @@ class Vize:
             sys.exit(f'vize/{code}.json: giriş cümlesi için vize {v}, %40, hedef {f[0]} sonucu 1–100 arasında olmalı')
         lead_m = self.n(v, 40, f[0], 0, self.alt)
         lead = L['lead_round' if 'lead_round' in L and lead_m != lead_n else 'lead'].format(v=v, t=f[0], a=show(lead_n), b=show(lead_m))
-        title, desc, name = L['title'].format(v=v), L['desc'].format(v=v), L['name'].format(v=v)
+        # açıklamada cevap: {t} hedef ortalama, {ab} gereken not (yuvarlama sonucu değiştiriyorsa iki değer)
+        ab = L['ab_round'].format(a=show(lead_n), b=show(lead_m)) if 'ab_round' in L and lead_m != lead_n else show(lead_n)
+        title, desc, name = L['title'].format(v=v), L['desc'].format(v=v, t=f[0], ab=ab), L['name'].format(v=v)
         facts = ''.join(
             f'<li data-check="fact" data-mid="{v}" data-w="40" data-t="{x}" data-round="{self.rk}"><b dir="ltr">{e(show(self.n(v, 40, x)))}</b><span>{e(L["fact_label"].format(tt=self.tt(x)))}{self.fact_alt(v, x)}</span></li>' for x in f)
         t1, fl1 = self.table(v, 0)
@@ -671,7 +673,7 @@ class Donusum:
 # ---------------------------------------------------------------- 3) Üniversite sayfaları
 
 UNI_TEXT_REQ = ['dec', 'months', 'hub_path', 'slug_suffix', 'hub_name', 'hub_card', 'hub_title', 'hub_desc', 'hub_h1_html', 'hub_lead',
-                'hub_list_h2', 'hub_how_h2', 'hub_how_html', 'hub_missing_h2', 'hub_missing_html', 'hub_faq', 'title', 'desc', 'h1_html',
+                'hub_list_h2', 'hub_how_h2', 'hub_how_html', 'hub_missing_h2', 'hub_missing_html', 'hub_faq', 'title', 'desc', 'desc_tail', 'h1_html',
                 'card', 'facts_h2', 'fact_system', 'fact_weights', 'fact_floor', 'fact_pass', 'fact_gpa', 'fact_round', 'calc_h2', 'calc_p', 'calc_p0',
                 'calc_note', 'scale_h2', 'th_letter', 'th_range', 'th_coef', 'th_status', 'st_gecer', 'st_kosullu', 'st_basarisiz',
                 'need_h2', 'need_p', 'need_p0', 'need_note', 'need_note0', 'round_none', 'round_near', 'th_mid', 'notes_h2', 'sources_h2', 'checked', 'disclaimer',
@@ -792,6 +794,15 @@ class Uni:
         f = {'short': u['short'], 'name': u['name'], 'city': u['city']}
         sc = u['scale']
         title, desc = L['title'].format(**f), L['desc'].format(**f)
+        # arama sonucundaki açıklama üniversitenin kendi kuralıyla başlar: girişten 165 karaktere sığan cümleler
+        own = ''
+        for s in re.split(r'(?<=\.) (?=[A-ZÇĞİÖŞÜ])', u['lead']):
+            if len(own) + len(s) > 165:
+                break
+            own = (own + ' ' + s).strip()
+        desc = own + (' ' + L['desc_tail'] if len(own) + len(L['desc_tail']) < 165 else '') if own else desc
+        if u['short'] == u['name']:   # kısa adı olmayanlarda ad başlıkta iki kez geçmesin
+            title = title.replace(f'– {u["name"]} ', '– ')
         facts = ''.join(f'<div><dt>{e(L["fact_" + k])}</dt><dd>{e(u[k])}</dd></div>' for k in UNI_FACTS if u.get(k))
         key = sc.get('builtin') or UNI_KEY
         custom = None if sc.get('builtin') else {'key': UNI_KEY, 'scale': [[r[0], r[1], r[2]] for r in sc['rows']], 'round': sc['round'],

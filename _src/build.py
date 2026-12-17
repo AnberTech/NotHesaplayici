@@ -379,7 +379,7 @@ def jsonld(graph):
 
 
 def org():
-    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/', 'email': EMAIL}
+    return {'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': 'https://anbertech.app/', 'email': EMAIL, 'sameAs': ['https://apps.apple.com/developer/id1811127694', 'https://play.google.com/store/apps/dev?id=8544528764901482268', 'https://github.com/AnberTech', 'https://alternativeto.net/user/anbertech/']}
 
 
 def nh_data(code, t, scale=None, custom=None):
@@ -467,7 +467,7 @@ def build_home(code, T, built, legal_built, tpl):
         org(),
         {'@type': 'WebSite', '@id': SITE + '#website', 'name': T['en']['brand'] if 'en' in T else t['brand'], 'url': SITE,
          'publisher': {'@id': ORG}, 'inLanguage': built},
-        {'@type': 'MobileApplication', '@id': SITE + '#app', 'name': t['brand'],
+        {'@type': 'MobileApplication', '@id': SITE + '#app', 'name': t['brand'], 'sameAs': ['https://alternativeto.net/software/not-hesaplay-c/about/'],
          'alternateName': sorted({T[x]['brand'] for x in built} - {t['brand']}),
          'url': url, 'description': t['meta_desc'], 'applicationCategory': 'EducationalApplication',
          'operatingSystem': 'iOS 17.6+, iPadOS 17.6+, Android', 'downloadUrl': [app_store_url(code), play_url(code)], 'installUrl': [app_store_url(code), play_url(code)],

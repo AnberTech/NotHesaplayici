@@ -4,8 +4,8 @@
   "slug": "vize-{v}-final-kac",
   "name": "Vize {v}",
   "chip": "Vize {v}",
-  "title": "Vize {v} Final Kaç Olmalı? Gereken Final Notu | Not Hesaplayıcı",
-  "desc": "Vizeden {v} aldıysan finalden kaç alman gerekir? Vize %30, %40, %50 ve %60 ağırlıkları ile 45'ten AA'ya her hedef için gereken final notu tablosu; final barajlı ve barajsız.",
+  "title": "Vize {v} Final Kaç Olmalı? Finalden Kaç Almalıyım?",
+  "desc": "Vizen {v} ise %40–%60 ağırlıkta {t} ortalama için finalden {ab} gerekir. Diğer ağırlıklar, AA'ya kadar her harf ve final barajı için hazır tablo.",
   "h1_html": "Vize {v}, <em>finalden kaç almalıyım?</em>",
   "lead": "Vizeden {v} aldıysan, vizenin %40 ve finalin %60 etkilediği bir derste {t} ortalama için finalden en az {a} alman gerekir. Diğer ağırlıklar ve hedef notlar aşağıdaki tabloda hazır.",
   "facts_cap": "Vize {v} · vize %40, final %60",
@@ -58,6 +58,7 @@
   "faq_round_q": "Üniversitem ortalamayı yuvarlamıyorsa sonuç değişir mi?",
   "faq_round_a_diff": "Evet, gereken not bir iki puan artabilir. Bu sayfadaki büyük sayılar ortalamanın en yakın tam sayıya yuvarlandığı varsayımıyla hesaplandı (49,5 → 50). Yuvarlama yoksa, örneğin vize %{w} ve hedef {tt} için gereken final {n} yerine {m} olur; tablodaki küçük sayılar bu durumu gösterir.",
   "faq_round_a_same": "Gereken not bir iki puan artabilir; değişen yerler tabloda küçük sayıyla gösterildi. Emin değilsen üniversitenin sınav yönetmeliğine bak.",
+  "ab_round": "en az {a} (okulun yuvarlamıyorsa {b})",
   "lead_round": "Vizeden {v} aldıysan, vizenin %40 ve finalin %60 etkilediği bir derste {t} ortalama için finalden en az {a} alman gerekir. Bu, üniversiten ortalamayı en yakın tam sayıya yuvarlıyorsa geçerli; yuvarlamıyorsa en az {b} gerekir. Diğer ağırlıklar ve hedef notlar aşağıdaki tabloda hazır.",
   "fact_alt": "Yuvarlama yoksa {m}"
 }
