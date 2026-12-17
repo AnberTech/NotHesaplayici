@@ -17,6 +17,7 @@ python3 _src/build.py
 | `og.html` | Paylaşım görseli `assets/img/og.jpg` için kaynak |
 | `../assets/app.js` | Tema, dil menüsü ve üç hesaplayıcı (gereken final, ortalama, GANO) |
 | `extra_pages.py` | Ek sayfa grupları: "vize X, final kaç?" tabloları, not dönüşüm sayfaları, üniversite sayfaları. `build.py` çağırır |
+| `universities/gpa_<dil>.json` | en, ko, ru üniversite not ortalaması sayfaları (`extra_pages.py` → `UniGpa`). Yalnız okulun kendi sayfasından doğrulanan puanlar; kaynak ve `checked` tarihi zorunlu |
 | `vize/<dil>.json` | "Vize X, final kaç?" sayfalarının metinleri (X = 0, 5 … 100). Dosyası olan dilde 21 sayfa üretilir |
 | `donusum/<dil>.json` | Not dönüşüm sayfalarının metinleri (YÖK 4'lük → 100'lük tablosu, harf notu karşılıkları) |
 | `donusum/yok_4_100.json` | YÖK'ün resmî dönüşüm tablosu (301 değer), kaynak bağlantıları ve son kontrol tarihi |

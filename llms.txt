@@ -155,6 +155,31 @@ One page per university: midterm/final weights, letter-grade ranges and grade po
 - Sakarya Üniversitesi (SAÜ): https://nothesaplayici.anbertech.app/universite/sakarya-universitesi-not-ortalamasi-hesaplama/
 - Orta Doğu Teknik Üniversitesi (ODTÜ): https://nothesaplayici.anbertech.app/universite/orta-dogu-teknik-universitesi-not-ortalamasi-hesaplama/
 
+## University GPA calculators (United States, South Korea, Russia)
+
+Each page uses the grade points published by the university itself and links to that source.
+
+- Arizona State University: https://nothesaplayici.anbertech.app/en/universities/asu-gpa-calculator/
+- University of California, Berkeley: https://nothesaplayici.anbertech.app/en/universities/uc-berkeley-gpa-calculator/
+- University of California, Los Angeles: https://nothesaplayici.anbertech.app/en/universities/ucla-gpa-calculator/
+- University of California San Diego: https://nothesaplayici.anbertech.app/en/universities/uc-san-diego-gpa-calculator/
+- University of California, Irvine: https://nothesaplayici.anbertech.app/en/universities/uc-irvine-gpa-calculator/
+- University of Florida: https://nothesaplayici.anbertech.app/en/universities/uf-gpa-calculator/
+- The University of Texas at Austin: https://nothesaplayici.anbertech.app/en/universities/ut-austin-gpa-calculator/
+- The Pennsylvania State University: https://nothesaplayici.anbertech.app/en/universities/penn-state-gpa-calculator/
+- University of Illinois Urbana-Champaign: https://nothesaplayici.anbertech.app/en/universities/illinois-gpa-calculator/
+- Boston University: https://nothesaplayici.anbertech.app/en/universities/boston-university-gpa-calculator/
+- 서울대학교: https://nothesaplayici.anbertech.app/ko/universities/snu-gpa-calculator/
+- 연세대학교: https://nothesaplayici.anbertech.app/ko/universities/yonsei-gpa-calculator/
+- 한국과학기술원(KAIST): https://nothesaplayici.anbertech.app/ko/universities/kaist-gpa-calculator/
+- 고려대학교: https://nothesaplayici.anbertech.app/ko/universities/korea-university-gpa-calculator/
+- 아주대학교: https://nothesaplayici.anbertech.app/ko/universities/ajou-gpa-calculator/
+- 명지대학교: https://nothesaplayici.anbertech.app/ko/universities/myongji-gpa-calculator/
+- 영남대학교: https://nothesaplayici.anbertech.app/ko/universities/yeungnam-gpa-calculator/
+- НИУ «Высшая школа экономики»: https://nothesaplayici.anbertech.app/ru/universities/hse-sredniy-ball/
+- Санкт-Петербургский политехнический университет Петра Великого: https://nothesaplayici.anbertech.app/ru/universities/spbpu-sredniy-ball/
+- Южно-Уральский государственный университет: https://nothesaplayici.anbertech.app/ru/universities/susu-sredniy-ball/
+
 ## The app
 
 - App Store: https://apps.apple.com/app/id6745179531 (free; no ads, no in-app purchases, no account, works offline)

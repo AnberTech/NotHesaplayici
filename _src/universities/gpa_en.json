@@ -1,0 +1,307 @@
+{
+ "_note": "Üniversite not ortalaması sayfaları (extra_pages.py: UniGpa). rows: [harf, puan, en az, en çok, anlam]; son üçü isteğe bağlı. KURAL: yalnız üniversitenin kendi sayfasından/belgesinden doğrulanan bilgi yazılır, kaynak eklenir.",
+ "texts": {
+  "hub_path": "universities",
+  "slug_suffix": "-gpa-calculator",
+  "hub_name": "Universities",
+  "hub_card": "GPA calculators with the official grade points of each university.",
+  "hub_title": "GPA Calculators by University – Official Grade Points",
+  "hub_desc": "GPA calculators that use each university's own grade points: ASU, UC Berkeley, UCLA, UF, UT Austin, Penn State, Illinois and more. Sources linked.",
+  "hub_h1_html": "GPA calculators <em>by university</em>",
+  "hub_lead": "An A- is worth 3.7 at some universities and 3.67 at others, and an A+ can be 4.0, 4.33 or not exist at all. Each page below uses the university's own published grade points.",
+  "hub_list_h2": "Choose your university",
+  "hub_missing_h2": "Your university isn't listed?",
+  "hub_missing": "Use the general GPA calculator, or set your own grade points in the Grade Calculator app. We only add a university once we have read its official grading page.",
+  "title": "{short} GPA Calculator – Official {short} Grade Points",
+  "h1_html": "{short} <em>GPA calculator</em>",
+  "card": "{name}",
+  "desc_tail": "Free calculator, no sign-up.",
+  "calc_h2": "Calculate your {short} GPA",
+  "calc_p": "Enter the credits and grade of each course. The result updates as you type.",
+  "scale_h2": "{short} grade points",
+  "th_letter": "Grade",
+  "th_points": "Grade points",
+  "th_range": "Score",
+  "th_extra": "Meaning",
+  "how_h2": "How {short} GPA is calculated",
+  "how": "Multiply the grade points of each course by its credits, add the results and divide by the total graded credits.",
+  "ex": "Example: {list}. Total {tot} points ÷ {cr} credits = {gpa}.",
+  "ex_i": "a {c}-credit course with {g} ({c} × {p})",
+  "notes_h2": "Good to know",
+  "sources_h2": "Sources",
+  "checked": "Checked against the official page on {date}.",
+  "disclaimer": "This page is not affiliated with {name}. Your official GPA is the one on your transcript.",
+  "others_h2": "Other universities",
+  "all_link": "All universities",
+  "q_scale": "What are the grade points at {short}?",
+  "q_how": "How do I calculate my {short} GPA?",
+  "dec": ".",
+  "date": "{m} {d}, {y}",
+  "month": "December"
+ },
+ "universities": [
+  {
+   "slug": "asu",
+   "name": "Arizona State University",
+   "short": "ASU",
+   "rows": [
+    ["A+", 4.33],
+    ["A", 4.0],
+    ["A-", 3.67],
+    ["B+", 3.33],
+    ["B", 3.0],
+    ["B-", 2.67],
+    ["C+", 2.33],
+    ["C", 2.0],
+    ["D", 1.0],
+    ["E", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At Arizona State University an A+ is worth 4.33 points, an A 4.00 and an A- 3.67, but the cumulative GPA is capped at 4.00. The failing grade is E, not F.",
+   "notes": ["The scale has no C-, D+ or D-.", "Grades such as W, X and Y are not included in the GPA.", "ASU rounds GPAs to the nearest hundredth.", "With several A+ grades this calculator can show more than 4.00; your cumulative ASU GPA still stops at 4.00."],
+   "sources": [
+    ["Grades, ASU University Registrar", "https://registrar.asu.edu/grades"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "uc-berkeley",
+   "name": "University of California, Berkeley",
+   "short": "UC Berkeley",
+   "rows": [
+    ["A+", 4.0],
+    ["A", 4.0],
+    ["A-", 3.7],
+    ["B+", 3.3],
+    ["B", 3.0],
+    ["B-", 2.7],
+    ["C+", 2.3],
+    ["C", 2.0],
+    ["C-", 1.7],
+    ["D+", 1.3],
+    ["D", 1.0],
+    ["D-", 0.7],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At UC Berkeley an A+ and an A are both worth 4.0 points per unit, an A- is 3.7 and a B+ is 3.3. An F adds 0 points, but its units still count in the GPA.",
+   "notes": ["P, NP, S, U and I grades are not included in the GPA.", "For undergraduates, a Pass (P) means C- or better."],
+   "sources": [
+    ["Grades & Grading, Berkeley Office of the Registrar", "https://registrar.berkeley.edu/academic-records/grades-grading/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "ucla",
+   "name": "University of California, Los Angeles",
+   "short": "UCLA",
+   "rows": [
+    ["A+", 4.0],
+    ["A", 4.0],
+    ["A-", 3.7],
+    ["B+", 3.3],
+    ["B", 3.0],
+    ["B-", 2.7],
+    ["C+", 2.3],
+    ["C", 2.0],
+    ["C-", 1.7],
+    ["D+", 1.3],
+    ["D", 1.0],
+    ["D-", 0.7],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At UCLA an A+ and an A are both worth 4.0 points, an A- is 3.7 and a B+ is 3.3. Your GPA is total grade points divided by total attempted units.",
+   "notes": ["UCLA runs on quarters, so you get a GPA for each quarter as well as a cumulative GPA.", "An F adds 0 points, but its units stay in the calculation."],
+   "sources": [
+    ["Grading System, UCLA International Center", "https://internationalcenter.ucla.edu/resources/grading-system"],
+    ["Grading & Repeats, UCLA College Academic Counseling", "https://caac.ucla.edu/policies/grading-repeats/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "uc-san-diego",
+   "name": "University of California San Diego",
+   "short": "UC San Diego",
+   "rows": [
+    ["A+", 4.0],
+    ["A", 4.0],
+    ["A-", 3.7],
+    ["B+", 3.3],
+    ["B", 3.0],
+    ["B-", 2.7],
+    ["C+", 2.3],
+    ["C", 2.0],
+    ["C-", 1.7],
+    ["D", 1.0],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At UC San Diego an A+ and an A are both worth 4.0 points, an A- is 3.7 and a D is 1.0. Unlike Berkeley and UCLA, there is no D+ or D-.",
+   "notes": [
+    "A Pass (P) means C- or better; Not Pass (NP) means below C-."
+   ],
+   "sources": [
+    ["Understanding Grades, UC San Diego Undergraduate Academic Advising", "https://advising.ucsd.edu/students/academic-standing/grades.html"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "uc-irvine",
+   "name": "University of California, Irvine",
+   "short": "UC Irvine",
+   "rows": [
+    ["A+", 4.0],
+    ["A", 4.0],
+    ["A-", 3.7],
+    ["B+", 3.3],
+    ["B", 3.0],
+    ["B-", 2.7],
+    ["C+", 2.3],
+    ["C", 2.0],
+    ["C-", 1.7],
+    ["D+", 1.3],
+    ["D", 1.0],
+    ["D-", 0.7],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At UC Irvine an A+ and an A are both worth 4.0 points per unit, an A- is 3.7 and a D- is 0.7. An F adds 0 points, but its units count as attempted.",
+   "notes": ["UC Irvine works on the quarter system.", "The A+ grade was introduced in fall 1989."],
+   "sources": [
+    ["Transcript notations, UCI University Registrar", "https://www.reg.uci.edu/services/transcripts/notations.html"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "uf",
+   "name": "University of Florida",
+   "short": "UF",
+   "rows": [
+    ["A", 4.0],
+    ["A-", 3.67],
+    ["B+", 3.33],
+    ["B", 3.0],
+    ["B-", 2.67],
+    ["C+", 2.33],
+    ["C", 2.0],
+    ["C-", 1.67],
+    ["D+", 1.33],
+    ["D", 1.0],
+    ["D-", 0.67],
+    ["E", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At the University of Florida the highest grade is an A, worth 4.0 points; there is no A+. An A- is 3.67, a B+ is 3.33 and the failing grade is E.",
+   "notes": ["WF, I and NG grades also count as 0 points in the GPA.", "S and U grades are not used in the GPA.", "If you repeat a UF course, every attempt is counted in the GPA, but the credits are awarded only once."],
+   "sources": [
+    ["Grades and Grading Policies, UF Undergraduate Catalog", "https://catalog.ufl.edu/UGRD/academic-regulations/grades-grading-policies/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "ut-austin",
+   "name": "The University of Texas at Austin",
+   "short": "UT Austin",
+   "rows": [
+    ["A", 4.0],
+    ["A-", 3.67],
+    ["B+", 3.33],
+    ["B", 3.0],
+    ["B-", 2.67],
+    ["C+", 2.33],
+    ["C", 2.0],
+    ["C-", 1.67],
+    ["D+", 1.33],
+    ["D", 1.0],
+    ["D-", 0.67],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At UT Austin the highest grade is an A, worth 4.00 points; there is no A+. An A- is 3.67, and undergraduates need at least a D- (0.67) to get credit for a course.",
+   "notes": ["Symbols such as CR, NC, Q and W are not included in the GPA.", "Departments may require a higher grade for a course to count toward a degree."],
+   "sources": [
+    ["Grades, Texas One Stop", "https://onestop.utexas.edu/student-records/grades/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "penn-state",
+   "name": "The Pennsylvania State University",
+   "short": "Penn State",
+   "rows": [
+    ["A", 4.0],
+    ["A-", 3.67],
+    ["B+", 3.33],
+    ["B", 3.0],
+    ["B-", 2.67],
+    ["C+", 2.33],
+    ["C", 2.0],
+    ["D", 1.0],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At Penn State an A is worth 4.00 points, an A- 3.67 and a C+ 2.33. There is no A+, C-, D+ or D-, so the grade below a C (2.00) is a D (1.00).",
+   "notes": [
+    "This is the undergraduate scale."
+   ],
+   "sources": [
+    ["Grades (47-00, 48-00 and 49-00), Penn State University Faculty Senate", "https://senate.psu.edu/students/policies-and-rules-for-undergraduate-students/47-00-48-00-and-49-00-grades/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "illinois",
+   "name": "University of Illinois Urbana-Champaign",
+   "short": "UIUC",
+   "rows": [
+    ["A+", 4.0],
+    ["A", 4.0],
+    ["A-", 3.67],
+    ["B+", 3.33],
+    ["B", 3.0],
+    ["B-", 2.67],
+    ["C+", 2.33],
+    ["C", 2.0],
+    ["C-", 1.67],
+    ["D+", 1.33],
+    ["D", 1.0],
+    ["D-", 0.67],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At the University of Illinois Urbana-Champaign an A+ and an A are both worth 4.00 points, an A- is 3.67 and a B+ is 3.33.",
+   "notes": [
+    "Courses taken as an audit (AU) do not count toward the GPA."
+   ],
+   "sources": [
+    ["Explanation of Grades, Illinois Office of the Registrar", "https://www.registrar.illinois.edu/courses-grades/explanation-of-grades/"]
+   ],
+   "checked": "2026-12-17"
+  },
+  {
+   "slug": "boston-university",
+   "name": "Boston University",
+   "short": "BU",
+   "rows": [
+    ["A", 4.0],
+    ["A-", 3.7],
+    ["B+", 3.3],
+    ["B", 3.0],
+    ["B-", 2.7],
+    ["C+", 2.3],
+    ["C", 2.0],
+    ["C-", 1.7],
+    ["D", 1.0],
+    ["F", 0.0]
+   ],
+   "demo": ["A-", "B", "A"],
+   "lead": "At Boston University an A is worth 4.0 honor points, an A- 3.7 and a C- 1.7. There is no A+, D+ or D-.",
+   "notes": ["AU, P, W, CR and NC grades are not used in the GPA.", "If you repeat a course, the grades and credits of all attempts are calculated in the GPA.", "Most BU courses are four credits."],
+   "sources": [
+    ["Grades & GPA, Boston University Office of the University Registrar", "https://www.bu.edu/reg/academics/grades-gpa/"]
+   ],
+   "checked": "2026-12-17"
+  }
+ ]
+}

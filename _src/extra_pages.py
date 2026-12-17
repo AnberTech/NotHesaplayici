@@ -909,6 +909,127 @@ class Uni:
         return len(self.U) + 1
 
 
+class UniGpa:
+    """Üniversiteye özel not ortalaması sayfaları (en, ko, ru): /<dil>/universities/ ve /<dil>/universities/<slug><ek>/
+    Yalnız harf → puan tablosu ve ortalama; vize/final kuralı içermez. Veri: _src/universities/gpa_<dil>.json"""
+
+    def __init__(self, X, code):
+        self.X, self.B, self.code = X, X.B, code
+        d = json.loads(read(os.path.join(X.B.SRC, 'universities', f'gpa_{code}.json')))
+        self.L, self.U = d['texts'], d['universities']
+        errs, seen = [], set()
+        for u in self.U:
+            who, pts = f'gpa_{code}.json {u.get("slug", "?")}', [r[1] for r in u['rows']]
+            if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', u['slug']) or u['slug'] in seen:
+                errs.append(f'{who}: slug hatalı ya da tekrar')
+            seen.add(u['slug'])
+            if pts != sorted(pts, reverse=True) or len({r[0] for r in u['rows']}) != len(pts):
+                errs.append(f'{who}: rows puana göre azalan sırada ve harfler tekil olmalı')
+            if len(u['demo']) != 3 or any(x not in [r[0] for r in u['rows']] for x in u['demo']):
+                errs.append(f'{who}: demo tablodaki 3 harften oluşmalı')
+            if not u['sources'] or not all(x[1].startswith('https://') for x in u['sources']):
+                errs.append(f'{who}: kaynak gerekli')
+        if errs:
+            sys.exit('\n  '.join(errs))
+
+    def hub_url(self):
+        return self.B.home_url(self.code) + self.L['hub_path'] + '/'
+
+    def dir(self, u):
+        return u['slug'] + self.L['slug_suffix']
+
+    def url(self, u):
+        return self.hub_url() + self.dir(u) + '/'
+
+    def num(self, x):
+        s = f'{x:.2f}'.rstrip('0')
+        return (s + '0' if s.endswith('.') else s).replace('.', self.L['dec'])
+
+    def fmt(self, u):
+        return {'short': u['short'], 'name': u['name'], 'max': self.num(u['rows'][0][1])}
+
+    def card(self, rel):
+        e = self.B.e
+        return (f'<a class="tool" href="{rel}{self.L["hub_path"]}/"><b>{e(self.L["hub_name"])}</b><span>{e(self.L["hub_card"])}</span>'
+                f'<i aria-hidden="true">→</i></a>')
+
+    def table(self, u):
+        e, L = self.B.e, self.L
+        rng, ext = len(u['rows'][0]) > 2 and u['rows'][0][2] is not None, len(u['rows'][0]) > 4
+        head = [L['th_letter']] + ([L['th_range']] if rng else []) + [L['th_points']] + ([L['th_extra']] if ext else [])
+        trs = ''.join(f'<tr><th scope="row" dir="ltr">{e(r[0])}</th>' + (f'<td dir="ltr">{r[2]}–{r[3]}</td>' if rng else '')
+                      + f'<td dir="ltr">{self.num(r[1])}</td>' + (f'<td>{e(r[4])}</td>' if ext else '') + '</tr>' for r in u['rows'])
+        return ('<div class="tscroll"><table class="mtable"><thead><tr>' + ''.join(f'<th scope="col">{e(x)}</th>' for x in head)
+                + f'</tr></thead><tbody>{trs}</tbody></table></div>')
+
+    def example(self, u):
+        L, p = self.L, {r[0]: r[1] for r in u['rows']}
+        it = list(zip((4, 3, 3), u['demo']))      # app.js: demoRows ile aynı krediler
+        tot = sum(c * p[g] for c, g in it)
+        return L['ex'].format(list=', '.join(L['ex_i'].format(c=c, g=g, p=self.num(p[g])) for c, g in it), tot=self.num(tot), cr=10, gpa=self.num(tot / 10 + 1e-9))
+
+    def shell(self, title, desc, url, name, crumb, h1, lead, body, faq, depth, graph_page, scale=None, custom=None):
+        B, e, L, code = self.B, self.B.e, self.L, self.code
+        t = self.X.T[code]
+        c = B.Ctx(code, self.X.T, self.X.built, self.X.legal_built, depth)
+        main = f'''<main id="main">
+<section class="thero"><div class="wrap">
+<p class="crumbs"><a href="{c.home}">{e(t["brand"])}</a> {ARR} {crumb}</p>
+<h1>{html_ok(h1, "h1_html")}</h1>
+<p class="lead">{e(lead)}</p>
+</div></section>
+{body}
+<section class="sec"><div class="wrap"><div class="tcta reveal"><img src="{c.base}assets/img/logo.png" alt="" width="96" height="96">
+<div><h2>{e(t["tool_cta_title"])}</h2><p>{e(t["tool_cta_text"])}</p>{B.stores(code, t, c.base, "unigpa")}</div></div></div></section>
+{B.faq_html(t["faq_h2"], faq) if faq else ""}
+</main>'''
+        crumbs = [{'@type': 'ListItem', 'position': 1, 'name': t['brand'], 'item': B.home_url(code)},
+                  {'@type': 'ListItem', 'position': 2, 'name': L['hub_name'], 'item': self.hub_url()}]
+        if url != self.hub_url():
+            crumbs.append({'@type': 'ListItem', 'position': 3, 'name': crumb.rsplit('> ', 1)[-1], 'item': url})
+        graph = [B.org(), {'@id': url + '#page', 'url': url, 'name': title, 'description': desc, 'inLanguage': code, 'isPartOf': {'@id': B.SITE + '#website'},
+                           'publisher': {'@id': B.ORG}, **graph_page}, {'@type': 'BreadcrumbList', 'itemListElement': crumbs}] + ([B.faq_ld(faq, url)] if faq else [])
+        B.page(self.X.tpl, c, [code], title, desc, url, lambda x: url, main, graph, name, scale, custom)
+
+    def build_uni(self, u):
+        B, e, L = self.B, self.B.e, self.L
+        t, f, n = self.X.T[self.code], self.fmt(u), len(u['rows'])
+        # tek not sistemi: seçim kutusu gizli, hesap app.js'teki ortalama hesabı
+        calc = re.sub(r'<div class="fields">.*?</div>', f'<select data-k="scale" hidden><option value="{UNI_KEY}">{e(u["short"])}</option></select>', B.calc_gpa(t), count=1, flags=re.S)
+        custom = {'key': UNI_KEY, 'scale': [[r[0], n - 1 - i, r[1]] for i, r in enumerate(u['rows'])], 'round': 'none', 'pass': u['rows'][-2][0], 'demo': u['demo']}
+        ex, (y, mo, d) = self.example(u), u['checked'].split('-')
+        others = ''.join(f'<a href="../{self.dir(o)}/"{CUR if o is u else ""}>{e(o["short"])}</a>' for o in self.U)
+        lst = ', '.join(f'{r[0]} = {self.num(r[1])}' + (f' ({r[2]}–{r[3]})' if len(r) > 2 and r[2] is not None else f' ({r[4]})' if len(r) > 4 else '') for r in u['rows'])
+        body = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="head"><h2>{e(L["calc_h2"].format(**f))}</h2><p>{e(L["calc_p"])}</p></div>
+<div class="demo calc">{calc}</div></div></section>
+<section class="sec"><div class="wrap prose">
+<h2>{e(L["scale_h2"].format(**f))}</h2>{self.table(u)}
+<h2>{e(L["how_h2"].format(**f))}</h2><p>{e(L["how"])}</p><p>{e(ex)}</p>
+<h2>{e(L["notes_h2"])}</h2><ul class="plain">{"".join(f"<li>{e(x)}</li>" for x in u["notes"])}</ul>
+<h2>{e(L["sources_h2"])}</h2><ul class="plain src">{"".join(f'<li>{e(a)} <a href="{e(h)}" target="_blank" rel="noopener noreferrer">{e(host(h))}</a></li>' for a, h in u["sources"])}</ul>
+<p class="tnote">{e(L["checked"].format(date=L["date"].format(y=y, m=L["month"], d=int(d))))}<br>{e(L["disclaimer"].format(**f))}</p>
+<h2>{e(L["others_h2"])}</h2><div class="nums">{others}<a href="../">{e(L["all_link"])}</a></div>
+</div></section>'''
+        desc = u['lead'] if len(u['lead']) > 130 else u['lead'] + ' ' + L['desc_tail']
+        self.shell(L['title'].format(**f), desc, self.url(u), f'{L["hub_path"]}/{self.dir(u)}/index.html', f'<a href="../">{e(L["hub_name"])}</a> {ARR} {e(u["short"])}',
+                   L['h1_html'].format(**{k: e(v) for k, v in f.items()}), u['lead'], body,
+                   [[L['q_scale'].format(**f), lst + '.'], [L['q_how'].format(**f), L['how'] + ' ' + ex]], 2,
+                   {'@type': 'WebPage', 'about': {'@type': 'CollegeOrUniversity', 'name': u['name']}, 'citation': [x[1] for x in u['sources']]}, UNI_KEY, custom)
+
+    def build(self):
+        e, L, t = self.B.e, self.L, self.X.T[self.code]
+        cards = ''.join(f'<a class="tool" href="{self.dir(u)}/"><b>{e(u["short"])}</b><span>{e(L["card"].format(**self.fmt(u)))}</span><i aria-hidden="true">→</i></a>' for u in self.U)
+        body = f'''<section class="sec" style="padding-top:20px"><div class="wrap"><div class="head"><h2>{e(L["hub_list_h2"])}</h2></div><div class="tools">{cards}</div></div></section>
+<section class="sec"><div class="wrap prose"><h2>{e(L["hub_missing_h2"])}</h2><p>{e(L["hub_missing"])} <a href="../{t["gpa_slug"]}/">{e(t["gpa_name"])}</a></p></div></section>'''
+        self.shell(L['hub_title'], L['hub_desc'], self.hub_url(), f'{L["hub_path"]}/index.html', e(L['hub_name']), L['hub_h1_html'], L['hub_lead'], body, None, 1,
+                   {'@type': 'CollectionPage', 'hasPart': [{'@type': 'WebPage', 'name': u['name'], 'url': self.url(u)} for u in self.U]})
+        self.X.groups.append((lambda c: self.hub_url(), '0.8', [self.code]))
+        for u in self.U:
+            self.build_uni(u)
+            self.X.groups.append((lambda c, u=u: self.url(u), '0.8', [self.code]))
+        return len(self.U) + 1
+
+
 # ---------------------------------------------------------------- hepsi
 
 class Extra:
@@ -919,6 +1040,7 @@ class Extra:
         self.vize = {c: Vize(self, c) for c in self.V}
         self.don = Donusum(self)
         self.uni = Uni(self)
+        self.unigpa = {c: UniGpa(self, c) for c in built if os.path.exists(os.path.join(B.SRC, 'universities', f'gpa_{c}.json'))}
         self.groups = []       # sitemap: (url_of, öncelik, diller)
         self.count = {}
 
@@ -940,6 +1062,8 @@ class Extra:
         return f'{up}{U.L["hub_path"]}/' if U.on and U.U and code == U.code else None
 
     def uni_card(self, code, rel):
+        if code in self.unigpa:
+            return self.unigpa[code].card(rel)
         U = self.uni
         if not (U.on and U.U and code == U.code):
             return ''
@@ -955,7 +1079,7 @@ class Extra:
             self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', self.B.listed(codes)))
         self.count['vize'] = len(VS) * len(codes)
         self.count['dönüşüm'] = self.don.build(self.tpl)
-        self.count['üniversite'] = self.uni.build(self.tpl)
+        self.count['üniversite'] = self.uni.build(self.tpl) + sum(g.build() for g in self.unigpa.values())
 
     def llms(self):
         """llms.txt'ye eklenen bölümün satırları."""
@@ -988,5 +1112,10 @@ class Extra:
                       'links to the source documents and the date they were last checked. Facts that could not be verified are left out.', '',
                       f'- Index: {U.hub_url()}']
             lines += [f'- {u["name"]} ({u["short"]}): {U.url(u)}' for u in U.U]
+            lines.append('')
+        if self.unigpa:
+            lines += ['## University GPA calculators (United States, South Korea, Russia)', '',
+                      'Each page uses the grade points published by the university itself and links to that source.', '']
+            lines += [f'- {u["name"]}: {g.url(u)}' for g in self.unigpa.values() for u in g.U]
             lines.append('')
         return lines
