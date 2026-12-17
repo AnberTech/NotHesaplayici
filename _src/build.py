@@ -660,6 +660,10 @@ def main():
     if not {'tr', 'en'} <= set(legal_built):
         sys.exit('legal/tr.json ve legal/en.json gerekli')
     tpl = read(os.path.join(SRC, 'page.html'))
+    # css/js sürüm etiketi içerikten gelir: dosya değişince tarayıcılar eskisini kullanmaz
+    for f in ('style.css', 'app.js'):
+        v = hashlib.sha1(read(os.path.join(ROOT, 'assets', f)).encode('utf-8')).hexdigest()[:8]
+        tpl = re.sub(re.escape(f) + r'\?v=\w+', f + '?v=' + v, tpl)
     extra = extra_pages.Extra(sys.modules[__name__], T, built, legal_built, tpl)
     for c in built:
         build_home(c, T, built, legal_built, tpl)

@@ -61,3 +61,11 @@ sips -s format jpeg -s formatOptions 86 /tmp/og.png --out assets/img/og.jpg
 ```
 
 **2026-12-16:** Paylaşım görselleri artık her dilde ayrı: `assets/img/og-<dil>.jpg`. Üretim ve metinler `~/Encephala/anbertech.app_Local/kartlar/uret_diller.py`; kart başlığı ve açıklaması `_src/kart.json` (Google başlığından ayrı). `og.html` eski karttır.
+
+## Aramaya açık diller (LISTED)
+
+`build.py` içindeki `LISTED`, sayı sayfalarının (vize X / takım sayısı) hangi dillerde aramaya açık olduğunu söyler; şimdi yalnız `tr` ve `en`. Diğer diller yayında kalır ama `noindex` alır, site haritasına ve hreflang'a girmez (17.12.2026). Hepsini geri açmak için `LISTED = None`.
+
+## Ağırlıklı ortalama (satır eklenen)
+
+Metinleri `wavg.json` içinde olan dillerin ortalama sayfasında (şimdi yalnız `en`) satır eklenen hesaplayıcı görünür; vize/final sürümü altında kalır. Yeni dil için `wavg.json`'a o dilin metnini eklemek yeterlidir.
