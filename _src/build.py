@@ -347,6 +347,21 @@ def calc_gpa(t, extra=None):
             f'<div><small>{e(t["out_credits"])}</small><b dir="ltr" data-o="credits">0</b></div></div></div>')
 
 
+def calc_wavg(t, w):
+    """Satır eklenen ağırlıklı ortalama (metinler _src/wavg.json)."""
+    msg = json.dumps({k: w[k] for k in ('left', 'done', 'no', 'over', 'demo')}, ensure_ascii=False, separators=(',', ':'))
+    return (f'<div data-calc="wavg" data-t="{e(msg)}"><div class="row rowh" aria-hidden="true"><span>{e(w["th_name"])}</span><span>{e(w["th_grade"])}</span><span>{e(w["th_weight"])}</span><span></span></div>'
+            f'<div data-o="rows"></div><template><div class="row wr"><input class="cn" placeholder="{e(w["ph"])}" aria-label="{e(w["th_name"])}">'
+            f'<input class="wg" type="number" inputmode="decimal" min="0" step="any" aria-label="{e(w["th_grade"])}">'
+            f'<input class="ww" type="number" inputmode="decimal" min="0" step="any" aria-label="{e(w["th_weight"])}">'
+            f'<button class="x" type="button" aria-label="{e(w["remove"])}">×</button></div></template>'
+            f'<button class="ghost" type="button" data-act="addw">{e(w["add"])}</button>'
+            f'<div class="fields" style="margin-top:16px">{scale_select(t)}<label>{e(t["f_target"])}<select data-k="target"></select></label></div>'
+            f'<div class="out"><div><small>{e(w["out_avg"])}</small><b dir="ltr" data-o="avg">0</b></div>'
+            f'<div><small>{e(w["out_letter"])}</small><b dir="ltr" data-o="letter">—</b></div></div>'
+            f'<p class="note" data-o="msg" aria-live="polite"></p><p class="scale-note">{e(w["hint"])}</p></div>')
+
+
 def faq_html(h2, items):
     qa = ''.join(f'<details class="reveal"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
     return f'<section class="sec"><div class="wrap faq"><h2>{e(h2)}</h2>{qa}</div></section>'
@@ -471,6 +486,12 @@ def build_tool(code, tool, T, built, legal_built, tpl, more=''):
     c = Ctx(code, T, built, legal_built, 1)
     t, b = c.t, c.base
     calc = {'fin': lambda: calc_need(t, True), 'avg': lambda: calc_avg(t, True), 'gpa': lambda: calc_gpa(t)}[tool]()
+    w = json.loads(read(os.path.join(SRC, 'wavg.json'))).get(code) if tool == 'avg' else None
+    brief = ''
+    if w:
+        brief = (f'<section class="sec"><div class="wrap"><div class="head"><h2>{e(w["old_h2"])}</h2><p>{e(w["old_p"])}</p></div>'
+                 f'<div class="demo calc">{calc}</div></div></section>\n')
+        calc = calc_wavg(t, w)
     prose = ''.join(f'<h2>{e(h)}</h2><p>{p}</p>' for h, p in t[f'{tool}_body'])
     others = ''.join(f'<a class="tool" href="{h}"><b>{TOOL_ICONS[x]} {e(n)}</b><span>{e(t[f"{x}_card"])}</span><i aria-hidden="true">→</i></a>'
                      for x, (n, h) in zip(TOOLS, c.tools) if x != tool)
@@ -482,7 +503,7 @@ def build_tool(code, tool, T, built, legal_built, tpl, more=''):
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="demo calc">{calc}</div>
 <p class="scale-note">{e(t["scale_note"])}</p></div></section>
-<section class="sec"><div class="wrap prose">{prose}</div></section>{more}
+{brief}<section class="sec"><div class="wrap prose">{prose}</div></section>{more}
 <section class="sec"><div class="wrap"><div class="tcta reveal"><img src="{b}assets/img/logo.png" alt="" width="96" height="96">
 <div><h2>{e(t["tool_cta_title"])}</h2><p>{e(t["tool_cta_text"])}</p>{stores(code, t, b, tool)}</div></div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><h2>{e(t["other_tools"])}</h2></div><div class="tools">{others}</div></div></section>

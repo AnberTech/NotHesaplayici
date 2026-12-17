@@ -1,0 +1,21 @@
+{
+  "_note": "Satır eklenen ağırlıklı ortalama hesaplayıcısı (data-calc=wavg). Yalnız burada metni olan dillerin ortalama sayfasında görünür; eski vize/final hesaplayıcısı altında kalır.",
+  "en": {
+    "th_name": "Assignment or exam",
+    "th_grade": "Grade (%)",
+    "th_weight": "Weight (%)",
+    "ph": "Name (optional)",
+    "add": "+ Add row",
+    "remove": "Remove row",
+    "out_avg": "Weighted average",
+    "out_letter": "Letter grade",
+    "hint": "Leave a grade empty if you don't have it yet: the average uses only the grades you have, and you'll see what you need on the rest.",
+    "left": "Graded so far: {w}% of the course. To finish with {t} you need an average of {n}% on the remaining {r}%.",
+    "done": "You have already secured {t}, even with 0% on the remaining {r}% (graded so far: {w}%).",
+    "no": "{t} is out of reach: it would take {n}% on the remaining {r}%.",
+    "over": "Your weights add up to {s}%, so each one is counted as its share of that total.",
+    "demo": [["Homework", 92, 20], ["Quizzes", 85, 15], ["Midterm", 78, 25], ["Final exam", "", 40]],
+    "old_h2": "Only a midterm and a final?",
+    "old_p": "Use the short version: enter the midterm and its weight, and the final gets whatever is left."
+  }
+}

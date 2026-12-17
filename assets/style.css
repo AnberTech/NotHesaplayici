@@ -53,6 +53,7 @@ input[type=range]{padding:0;margin-top:18px;accent-color:var(--a)}
 .out small{display:block;color:var(--mut);font-size:13px}.out b{font-size:40px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
 .note{text-align:center;color:var(--mut);min-height:1.5em}
 .row{display:grid;grid-template-columns:1fr 80px 90px 36px;gap:8px;margin-bottom:8px}
+.row input{min-width:0}.rowh{color:var(--mut);font-size:13px;margin-bottom:4px}
 .x{border:0;background:rgba(255,80,80,.18);color:#ff6b6b;border-radius:10px;font-size:20px;cursor:pointer}
 .ghost,.btn{display:inline-block;border:1px dashed var(--bd);background:none;color:var(--a);padding:10px 16px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .btn{border:0;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;margin-top:12px}

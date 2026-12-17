@@ -87,11 +87,31 @@ var calcs={
     var pts={},tot=0,k=0;SCALES[scaleKey(box)].forEach(function(g){pts[g[0]]=g[2]});
     $$('.row',box).forEach(function(r){var c=parseFloat(String($('.cc',r).value).replace(',','.'))||0,g=$('.cg',r).value;if(c>0&&g in pts){tot+=c*pts[g];k+=c}});
     out(box,'gpa',fmt(k?tot/k:0,2));out(box,'credits',fmt(k,0));
+  },
+  /* satırlı ağırlıklı ortalama: notu boş satır "henüz yok" sayılır; kalan ağırlık için gereken ortalama yazılır */
+  wavg:function(box){
+    var M=JSON.parse(box.dataset.t),sc=SCALES[scaleKey(box)],R=RND[rkey(box)],tot=0,w=0,all=0,msg='';
+    $$('.wr',box).forEach(function(r){var x=val($('.ww',r)),g=val($('.wg',r));if(!(x>0))return;all+=x;if(g!==null){tot+=g*x;w+=x}});
+    var a=w?tot/w:0,over=all>100+1e-9,rest=100-w;
+    out(box,'avg',w?fmt(a,2):'—');out(box,'letter',w?letter(sc,R.f(a)):'—');
+    if(over)msg=M.over.replace('{s}',brief(all));
+    else if(w&&rest>1e-9){
+      var n=(R.esik(targetMin(box,sc))*100-tot)/rest;
+      msg=(n<=0?M.done:n>100?M.no:M.left).replace('{n}',fmt(Math.ceil(n*10-1e-7)/10,1)).replace('{w}',brief(w)).replace('{r}',brief(rest)).replace('{t}',$('[data-k=target]',box).value)}
+    out(box,'msg',msg);
   }
 };
+function val(el){var v=parseFloat(String(el.value).replace(',','.'));return isNaN(v)?null:Math.max(0,v)}
+function brief(x){return fmt(x,Math.abs(x-Math.round(x))>1e-9?1:0)}
+function addW(box,name,g,w){
+  var t=$('template',box).content.cloneNode(true),r=$('.row',t);
+  $('.cn',r).value=name;$('.wg',r).value=g;$('.ww',r).value=w;
+  $('.x',r).onclick=function(){r.remove();run(box)};$('[data-o=rows]',box).appendChild(r);
+}
 function targetMin(box,sc){var t=$('[data-k=target]',box);if(!t)return 50;for(var i=0;i<sc.length;i++)if(sc[i][0]===t.value)return sc[i][1];return 50}
 function fillTargets(box,key){var t=$('[data-k=target]',box);if(!t)return;t.innerHTML='';
-  SCALES[key].forEach(function(g){if(g[1]<=0)return;var o=D.createElement('option');o.value=g[0];o.textContent=g[0]+' (≥ '+fmt(g[1],0)+')';t.appendChild(o)});t.value=PASS[key]}
+  SCALES[key].forEach(function(g){if(g[1]<=0)return;var o=D.createElement('option');o.value=g[0];o.textContent=g[0]+' (≥ '+fmt(g[1],0)+')';t.appendChild(o)});t.value=PASS[key];
+  if(box.dataset.calc==='wavg')SCALES[key].forEach(function(g){if(g[2]>=3)t.value=g[0]})}
 function run(box){var f=calcs[box.dataset.calc];if(f)f(box)}
 
 function fillLetters(sel,sc,val){sel.innerHTML='';sc.forEach(function(g){var o=D.createElement('option');o.textContent=g[0];sel.appendChild(o)});sel.value=val||sc[Math.min(4,sc.length-1)][0]}
@@ -116,6 +136,8 @@ function setScale(key){
 
 $$('[data-calc]').forEach(function(box){
   if(box.dataset.calc==='gpa')$('[data-act=add]',box).onclick=function(){addRow(box,'',3);run(box)};
+  if(box.dataset.calc==='wavg'){JSON.parse(box.dataset.t).demo.forEach(function(x){addW(box,x[0],x[1],x[2])});
+    $('[data-act=addw]',box).onclick=function(){addW(box,'','','');run(box)}}
   box.addEventListener('input',function(e){
     var k=e.target.dataset.k;if(k==='scale'||k==='round')return;
     if(k==='finalr'){var f=$('[data-k=final]',box);if(f)f.value=e.target.value}
@@ -125,7 +147,7 @@ $$('[data-calc]').forEach(function(box){
 /* adresle doldurma: ?mid=55&midw=40&target=CC&scale=aa (yapay zekâ asistanları hazır sonuç linki verebilsin diye) */
 var Q={};try{new URLSearchParams(location.search).forEach(function(v,k){Q[k]=v})}catch(e){}
 setScale(SCALES[Q.scale]?Q.scale:(SCALES[NH.scale]?NH.scale:'us'));
-var first=$('[data-calc]');
+var first=$('[data-calc]:not([data-calc=wavg])');
 if(first&&Object.keys(Q).length){
   ['mid','midw','hw','hww','final','minf'].forEach(function(k){var el=$('[data-k='+k+']',first);if(el&&Q[k]!=null&&!isNaN(parseFloat(Q[k])))el.value=Math.max(0,Math.min(100,parseFloat(Q[k])))});
   var tg=$('[data-k=target]',first);if(tg&&Q.target){var want=Q.target.replace(/-/g,'−').toUpperCase().replace('−','−');[].forEach.call(tg.options,function(o){if(o.value.toUpperCase()===want)tg.value=o.value})}
