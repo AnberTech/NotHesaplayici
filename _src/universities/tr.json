@@ -633,6 +633,560 @@
           "url": "https://webupload.gazi.edu.tr/upload/46/2025/11/17/045b1e51-b40f-4fde-b7d2-d94d441f1e78-21-ekim-2025-sali-resmi-gazete.pdf"
         }
       ]
+    },
+    {
+      "slug": "hacettepe-universitesi",
+      "name": "Hacettepe Üniversitesi",
+      "short": "Hacettepe",
+      "city": "Ankara",
+      "checked": "2026-12-17",
+      "lead": "Hacettepe Üniversitesi'nde A1–F3 harf sistemi kullanılır: D (50–54) ve üzeri notlar geçer nottur. Genel sınavdan (final) geçmek için gereken en az notu dersin öğretim elemanı duyurur; bu not 50'nin altında olamaz.",
+      "system": "Ders başarı notu, yarıyıl içi başarı (ara sınav, ödev, uygulama) ile genel sınavın birlikte değerlendirilmesiyle bulunur; puanlar 100 üzerinden hesaplanıp aşağıdaki tabloya göre harfe çevrilir. (Yönetmelik m. 23/1-2, m. 24)",
+      "weights": "Genel sınavın (final) ders başarı notuna etkisi en az %40, en çok %60'tır; kalan kısım yarıyıl içi başarıdan gelir. Oranı dersin öğretim elemanı yarıyıl başında duyurur. (Yönetmelik m. 23/1)",
+      "floor": "Var: başarılı sayılmak için genel sınavdan alınması gereken en az notu dersin öğretim elemanı yarıyıl başında duyurur ve bu not 100 üzerinden 50'den aşağı olamaz. (Yönetmelik m. 23/1)",
+      "pass": "A1, A2, A3, B1, B2, B3, C1, C2, C3 ve D notlarından birini alan öğrenci dersi başarmış sayılır; D'nin alt sınırı 50 puandır. F1, F2 ve F3 başarısızdır. (Yönetmelik m. 24/1-2)",
+      "gpa": "Akademik ortalama, her dersin kredisi ile not katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur; bölme işlemi virgülden sonra iki basamak yürütülür. Genel ortalamada derslerden alınan son notlar esas alınır. (Yönetmelik m. 25/2-3)",
+      "round": "Yönetmeliğin not maddelerinde ders puanının yuvarlanmasına ilişkin hüküm yok; hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin. (Yönetmelik m. 23–24)",
+      "scale": {
+        "title": "Hacettepe Üniversitesi not tablosu (Yönetmelik m. 24)",
+        "label": "Hacettepe (A1–F3)",
+        "round": "none",
+        "pass": "D",
+        "demo": [
+          "B1",
+          "B2",
+          "A2"
+        ],
+        "rows": [
+          [
+            "A1",
+            95,
+            4.0,
+            "gecer"
+          ],
+          [
+            "A2",
+            90,
+            3.75,
+            "gecer"
+          ],
+          [
+            "A3",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "B1",
+            80,
+            3.25,
+            "gecer"
+          ],
+          [
+            "B2",
+            75,
+            3.0,
+            "gecer"
+          ],
+          [
+            "B3",
+            70,
+            2.75,
+            "gecer"
+          ],
+          [
+            "C1",
+            65,
+            2.5,
+            "gecer"
+          ],
+          [
+            "C2",
+            60,
+            2.25,
+            "gecer"
+          ],
+          [
+            "C3",
+            55,
+            2.0,
+            "gecer"
+          ],
+          [
+            "D",
+            50,
+            1.75,
+            "gecer"
+          ],
+          [
+            "F3",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Ayrıca F1 devamsızlık nedeniyle sınava girme hakkı olmadığını, F2 sınava girilmediğini gösterir; ikisinin de katsayısı 0,00'dır. Konservatuvar dersleri için Senato farklı geçme notu belirleyebilir. (Yönetmelik m. 24/1, m. 24/4)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 50
+      },
+      "need": {
+        "targets": [
+          "D",
+          "C3",
+          "C2",
+          "C1",
+          "B3",
+          "B2",
+          "B1",
+          "A3",
+          "A2",
+          "A1"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yarıyıl içi pay derse göre %40–%60 arasında değişir, dersinin duyurduğu oranı yaz.",
+        "Final barajı 50 olarak girilmiştir; dersin öğretim elemanı daha yüksek bir sınır duyurduysa onu yaz. (Yönetmelik m. 23/1)",
+        "F2 ya da F3 alan öğrenci bütünleme sınavına girebilir; bütünleme sonucu yarıyıl içi başarıyla birlikte değerlendirilir. (Yönetmelik m. 23/3, m. 24/3)"
+      ],
+      "sources": [
+        {
+          "title": "Hacettepe Üniversitesi eğitim-öğretim ve sınav yönetmeliği (Resmî Gazete, 30 Temmuz 2025, sayı 32971)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2025/07/20250730-19.htm"
+        }
+      ]
+    },
+    {
+      "slug": "ankara-universitesi",
+      "name": "Ankara Üniversitesi",
+      "short": "Ankara Üniversitesi",
+      "city": "Ankara",
+      "checked": "2026-12-17",
+      "lead": "Ankara Üniversitesi'nde dersten geçmek için iki koşul birlikte aranır: finalden en az 50 almak ve ders başarı notunun en az 60 olması. Dönem içi notun payı %40, finalin payı %60'tır.",
+      "system": "Sınavlar mutlak ya da bağıl ölçütlere göre değerlendirilir. Ders başarı notu, dönem içi not ile final ya da bütünleme notunun birlikte değerlendirilmesiyle bulunur ve aşağıdaki tabloyla harfe çevrilir. (Yönetmelik m. 35/2, m. 35/4, m. 35/7)",
+      "weights": "Dönem içi notun (ara sınav ve diğer etkinlikler) %40'ı ile final ya da bütünleme notunun %60'ı alınır. (Yönetmelik m. 35/3)",
+      "floor": "Var: final, bütünleme ya da tek ders sınavından 49,99 ve altı alan öğrenci başarısız sayılır ve F2 alır. (Yönetmelik m. 37/2)",
+      "pass": "Finalden en az 50,00 almak koşuluyla ders başarı notu en az 60,00 olan öğrenci başarılıdır; yani C3 ve üzeri geçer, F1–F4 başarısızdır. Diploma için genel ortalamanın (GABNO) en az 2,00 olması gerekir. (Yönetmelik m. 37/1, m. 37/4, m. 41/1)",
+      "gpa": "Ortalama, her dersin AKTS kredisi ile not katsayısının çarpımları toplanıp toplam AKTS'ye bölünerek bulunur ve virgülden sonra iki hane olacak şekilde yuvarlanır. F1'in katsayısı 1,50'dir ve başarısız olsa da ortalamaya bu katsayıyla girer. (Yönetmelik m. 35/7, m. 36)",
+      "round": "Yönetmelikte ders başarı notunun yuvarlanmasına ilişkin hüküm yok; geçme sınırları 50,00 ve 60,00 olarak iki ondalıkla yazılmıştır. Hesaplayıcı bu yüzden yuvarlamasız açılır. (Yönetmelik m. 37)",
+      "scale": {
+        "title": "Ankara Üniversitesi harf notu tablosu (Yönetmelik m. 35/7)",
+        "label": "Ankara Üni. (A–F2)",
+        "round": "none",
+        "pass": "C3",
+        "demo": [
+          "B1",
+          "B2",
+          "A"
+        ],
+        "rows": [
+          [
+            "A",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "B1",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "B2",
+            80,
+            3.25,
+            "gecer"
+          ],
+          [
+            "B3",
+            75,
+            3.0,
+            "gecer"
+          ],
+          [
+            "C1",
+            70,
+            2.75,
+            "gecer"
+          ],
+          [
+            "C2",
+            65,
+            2.5,
+            "gecer"
+          ],
+          [
+            "C3",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "F1",
+            50,
+            1.5,
+            "basarisiz"
+          ],
+          [
+            "F2",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Ayrıca F3 final sınavına girilmediğini, F4 devamsızlık nedeniyle sınav hakkı olmadığını gösterir; ikisinin de katsayısı 0,00'dır. (Yönetmelik m. 35/7)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 50
+      },
+      "need": {
+        "targets": [
+          "C3",
+          "C2",
+          "C1",
+          "B3",
+          "B2",
+          "B1",
+          "A"
+        ]
+      },
+      "notes": [
+        "F1, F2 ya da F3 alan öğrenci bütünleme sınavına girebilir; bütünleme notu finalin yerine %60 ağırlıkla hesaba girer. (Yönetmelik m. 29/1, m. 35/3)",
+        "Finalden 50'nin altında alınırsa ders başarı notu 60'ı geçse bile harf notu F2 olur. (Yönetmelik m. 37/2)"
+      ],
+      "sources": [
+        {
+          "title": "Ankara Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (Resmî Gazete, 8 Ağustos 2017, sayı 30148; metindeki son değişiklik: Resmî Gazete, 28 Mart 2026, sayı 33207)",
+          "url": "https://oidb.ankara.edu.tr/wp-content/uploads/sites/91/2026/04/Yonetmelik-Son-Hali-RG-Mart-2026.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "sakarya-universitesi",
+      "name": "Sakarya Üniversitesi",
+      "short": "SAÜ",
+      "city": "Sakarya",
+      "checked": "2026-12-17",
+      "lead": "Sakarya Üniversitesi'nde DD (50) ve üzeri notlar geçer nottur. Derslerin çoğunda bağıl değerlendirme uygulanır; finalden ya da toplam başarı puanından 40'ın altında kalan öğrenci dersi geçemez.",
+      "system": "Esnek Bağıl Değerlendirme Sistemi (EBDS) kullanılır: harf notu, sınıfın puan dağılımına göre belirlenir. Bitirme çalışması, tasarım/proje, staj ve iş yeri uygulaması derslerinde ve üç ders sınavlarında EBDS kullanılmaz, aşağıdaki tablo doğrudan uygulanır. Değerlendirmeye giren öğrenci sayısı 10'dan azsa da bu tablo kullanılır; ders koordinatörü gerekli görürse bağıl değerlendirme yapabilir. (Ölçme ve Değerlendirme Yönergesi m. 11/1, m. 11/6, m. 11/9)",
+      "weights": "Yıl içi çalışmaların da finalin de başarı notuna katkısı en az %40'tır; yani her biri %40–%60 arasındadır. Oranı ders koordinatörü eğitim-öğretim yılı başlamadan belirler. (Ölçme ve Değerlendirme Yönergesi m. 7–8)",
+      "floor": "Var: finalden 40'ın altında alan öğrencinin notu en fazla FD olur ve dersten kalır. Toplam başarı puanı 40'ın altında kalan öğrenci FF alır. (Ölçme ve Değerlendirme Yönergesi m. 11/5, m. 11/10)",
+      "pass": "AA, BA, BB, CB, CC, DC ve DD alan öğrenci dersi başarmıştır; FD ve FF başarısızdır. Mezuniyet için genel not ortalamasının en az 2,00 olması gerekir. (Yönetmelik Uygulama Esasları m. 19/1, m. 35/2)",
+      "gpa": "Not ortalaması, her dersin AKTS değeri ile harf notu katsayısının çarpımları toplanıp toplam AKTS'ye bölünerek bulunur; sonuç virgülden sonra iki hane gösterilir, üçüncü hane 5 ve üzeriyse yukarı yuvarlanır. (Yönetmelik Uygulama Esasları m. 20/1-2)",
+      "round": "Başarı puanı tam sayıya yuvarlanmaz: virgülden sonra iki haneye yuvarlanır ve harf notu bu iki haneli puana göre verilir. Hesaplayıcı bu yüzden yuvarlamasız açılır. (Ölçme ve Değerlendirme Yönergesi m. 12/3)",
+      "scale": {
+        "title": "Sakarya Üniversitesi harfli başarı notları tablosu (Ölçme ve Değerlendirme Yönergesi, Tablo 1)",
+        "label": "SAÜ (Tablo 1)",
+        "round": "none",
+        "pass": "DD",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            80,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            75,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            65,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            58,
+            1.5,
+            "gecer"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "gecer"
+          ],
+          [
+            "FD",
+            40,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Bağıl değerlendirilen derslerde harf notu sınıfın dağılımına göre değişir. Ayrıca DZ (devamsız) ve GR (sınava girmedi) notları ortalamada FF gibi işlem görür. (Yönetmelik Uygulama Esasları m. 19/1)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 40
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; dersinin ilan edilen oranını yaz.",
+        "Tıp ve Diş Hekimliği Fakülteleri ile hazırlık sınıflarında ölçme ve değerlendirme kendi yönergelerine göre yapılır. (Yönetmelik Uygulama Esasları m. 19/4)"
+      ],
+      "sources": [
+        {
+          "title": "Sakarya Üniversitesi Ölçme ve Değerlendirme Yönergesi (Senato kararı 12.09.2025, 721/12)",
+          "url": "https://eee.sakarya.edu.tr/sites/eee.sakarya.edu.tr/file/_Yeni_Hali__Olcme_ve_Degerlendirme_Yonergesi041.pdf"
+        },
+        {
+          "title": "Sakarya Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği Uygulama Esasları (Senato kararı 10.01.2025, 700/12)",
+          "url": "https://bsm.sakarya.edu.tr/sites/bsm.sakarya.edu.tr/file/SAU_On_Lisans_ve_Lisans_Egitim-Ogretim_ve_Sinav_Yonetmeligi_Uygulama_Esaslari.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "orta-dogu-teknik-universitesi",
+      "name": "Orta Doğu Teknik Üniversitesi",
+      "short": "ODTÜ",
+      "city": "Ankara",
+      "checked": "2026-12-17",
+      "lead": "ODTÜ'de DD (60–64) ve üzeri notlar geçer nottur; CC'nin alt sınırı 70'tir. Sınav ağırlıklarını ve finale girme koşulunu her dersin öğretim elemanı ders izlencesinde açıklar. Bu sayfa 2026-2027'de yürürlüğe giren yeni yönetmeliğe göredir.",
+      "system": "Harf notunu dersi veren öğretim elemanı takdir eder; ara sınav, yarıyıl sonu sınavı ve yarıyıl içi çalışmalar ile derse devam göz önünde bulundurulur. (Lisans Eğitim Öğretim Yönetmeliği m. 26/2-3)",
+      "weights": "Yönetmelik sabit bir oran vermez: ara sınav, ödev ve uygulamaların harf notuna katkısını öğretim elemanı belirler ve yarıyıl başında ders izlencesinde açıklar. (Lisans Eğitim Öğretim Yönetmeliği m. 25/3)",
+      "floor": "Yönetmelikte final için genel bir alt sınır yok. Ancak öğretim elemanı finale girme koşulu koyabilir; bu koşulu sağlamadığı için finale giremeyen öğrenci NA alır ve NA ortalamada FF gibi işlem görür. (Lisans Eğitim Öğretim Yönetmeliği m. 25/3, m. 26/5)",
+      "pass": "DD ve üzeri notlarla ders tamamlanır; FD, FF ve NA alınan dersin tekrarlanması gerekir. Mezuniyet için bütün derslerin en az DD ya da S ile tamamlanması ve genel not ortalamasının en az 2,00 olması gerekir. (Lisans Eğitim Öğretim Yönetmeliği m. 28/1, m. 33/1)",
+      "gpa": "Not ortalaması, her dersin kredisi ile harf notu katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur; sonuç virgülden sonra iki haneye yuvarlanır (üçüncü hane 5 ve üzeriyse yukarı). Tekrarlanan derste son not geçerlidir. (Lisans Eğitim Öğretim Yönetmeliği m. 28/4, m. 29)",
+      "round": "Yönetmeliğin not maddesinde ders puanının yuvarlanmasına ilişkin hüküm yok; hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin. (Lisans Eğitim Öğretim Yönetmeliği m. 26)",
+      "scale": {
+        "title": "ODTÜ harf notu tablosu (Lisans Eğitim Öğretim Yönetmeliği m. 26/5)",
+        "label": "ODTÜ (AA–FF)",
+        "round": "none",
+        "pass": "DD",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            80,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            75,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            70,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            65,
+            1.5,
+            "gecer"
+          ],
+          [
+            "DD",
+            60,
+            1.0,
+            "gecer"
+          ],
+          [
+            "FD",
+            50,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Ayrıca NA (katsayı 0,00), kredisiz derslerde S (başarılı) ve U (başarısız), EX (muaf), I (eksik) ve W (dersten çekilme) notları vardır. (Lisans Eğitim Öğretim Yönetmeliği m. 26/5)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 0
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; birden çok ara sınavın ya da ödevin varsa izlencedeki toplam yarıyıl içi payı yaz.",
+        "Genel not ortalaması iki yarıyıl üst üste 2,00'ın altında kalan öğrenci sınamalı sayılır. (Lisans Eğitim Öğretim Yönetmeliği m. 32/1)"
+      ],
+      "sources": [
+        {
+          "title": "Orta Doğu Teknik Üniversitesi Lisans Eğitim Öğretim Yönetmeliği (Resmî Gazete, 21 Haziran 2026, sayı 33287; 2026-2027 eğitim-öğretim yılı başında yürürlüğe girdi)",
+          "url": "https://www.lexpera.com.tr/mevzuat/yonetmelikler/orta-dogu-teknik-universitesi-lisans-egitim-ogretim-yonetmeligi-3"
+        }
+      ]
+    },
+    {
+      "slug": "recep-tayyip-erdogan-universitesi",
+      "name": "Recep Tayyip Erdoğan Üniversitesi",
+      "short": "RTEÜ",
+      "city": "Rize",
+      "checked": "2026-12-17",
+      "lead": "Recep Tayyip Erdoğan Üniversitesi'nde CC (60–65) ve üzeri notlar geçer nottur; DC (50–59), o yarıyılın ortalaması en az 2,00 ise geçer. Vizenin payı %40, finalin payı %60'tır ve finalden en az 50 almak gerekir.",
+      "system": "Mutlak değerlendirme kullanılır: puanlar 100 üzerinden hesaplanır ve aşağıdaki sabit tabloyla harfe çevrilir. (Yönetmelik m. 30/1-3)",
+      "weights": "Ara sınavların toplam katkısı %40, yarıyıl ya da yıl sonu sınavının (final) katkısı %60'tır. (Yönetmelik m. 25/2, m. 26/2)",
+      "floor": "Var: finale girmeyen ya da finalden 100 üzerinden en az 50 alamayan öğrenciye FF verilir. (Yönetmelik m. 26/2)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC, o yarıyılın not ortalaması (YANO) en az 2,00 ise başarılı sayılır, altındaysa başarısızdır. DD, FD ve FF başarısızdır. Mezuniyet için genel ortalamanın (GANO) en az 2,00 olması gerekir. (Yönetmelik m. 30/4, m. 37/1)",
+      "gpa": "Not ortalaması, her dersin kredisi ile harf notu katsayısının çarpımları toplanıp toplam krediye bölünerek bulunur ve virgülden sonra iki haneye yuvarlanır (üçüncü hane 5 ve üzeriyse yukarı). (Yönetmelik m. 31/2)",
+      "round": "Yönetmeliğin not maddesinde ders puanının yuvarlanmasına ilişkin hüküm yok; hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin. (Yönetmelik m. 30)",
+      "scale": {
+        "title": "Recep Tayyip Erdoğan Üniversitesi harf notu tablosu (Yönetmelik m. 30/3)",
+        "label": "RTEÜ (AA–FF)",
+        "round": "none",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            81,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            73,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            66,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            50,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            40,
+            1.0,
+            "basarisiz"
+          ],
+          [
+            "FD",
+            30,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "DC'nin koşullu geçmesi Tıp ve Diş Hekimliği Fakültelerinde uygulanmaz. Ayrıca D (devamsız) notu ortalamada FF gibi işlem görür. (Yönetmelik m. 30/3, m. 31/3)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 50
+      },
+      "need": {
+        "targets": [
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Başarısız olunan derslerden ve ortalamayla geçilen DC notlu derslerden bütünleme sınavına girilebilir; bütünleme notu final notunun yerine geçer. (Yönetmelik m. 27/1, m. 27/3)",
+        "Tek ders sınavında başarılı olmak için 100 üzerinden en az 60 almak gerekir; yarıyıl içi notlar hesaba katılmaz. (Yönetmelik m. 28/3)"
+      ],
+      "sources": [
+        {
+          "title": "Recep Tayyip Erdoğan Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 14 Aralık 2025, sayı 33107; metindeki son değişiklik: Resmî Gazete, 24 Kasım 2026, sayı 33440)",
+          "url": "https://www.lexpera.com.tr/mevzuat/yonetmelikler/recep-tayyip-erdogan-universitesi-on-lisans-ve-lisans-egitim-ogretim-ve-sinav-yonetmeligi-1"
+        }
+      ]
     }
   ]
 }
