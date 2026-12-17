@@ -113,7 +113,7 @@
   "avg_title": "Vize Final Ortalama Hesaplama – Ders Ortalaması ve Harf Notu | Not Hesaplayıcı",
   "avg_desc": "Vize, final ve ödev notlarını ağırlıklarıyla gir; ders ortalamanı ve harf notunu (AA–FF, A1–F1) anında hesapla. Ücretsiz, kayıtsız, tarayıcında çalışır.",
   "avg_h1_html": "Vize final <em>ortalama hesaplama</em>",
-  "avg_sub": "Vize, final ve ödev notlarını ağırlıklarıyla gir; ortalamanı ve harf notunu anında gör.",
+  "avg_sub": "Ortalama = vize × vize ağırlığı + final × final ağırlığı. Vize %40, final %60 ise 62 ve 75 ile ortalama 69,8 olur. Notlarını gir, harf notunu anında gör.",
   "avg_card": "Vize, final ve ödev notlarından ders ortalamanı ve harf notunu hesapla.",
   "avg_body": [
     ["Ders ortalaması nasıl hesaplanır?", "Her sınavın notu kendi ağırlığıyla çarpılır ve sonuçlar toplanır: <b>ortalama = vize × vize ağırlığı + ödev × ödev ağırlığı + final × final ağırlığı</b>. Ağırlıkların toplamı %100 olmalıdır; bu yüzden final ağırlığı, vize ve ödev ağırlıklarından kalan kısımdır."],
@@ -132,7 +132,7 @@
   "gpa_title": "GANO / AGNO Hesaplama – Dönem ve Genel Not Ortalaması | Not Hesaplayıcı",
   "gpa_desc": "Derslerinin kredisini ve harf notunu gir, 4'lük sistemde GANO (AGNO) ve dönem ortalamanı anında hesapla. AA–FF ve A1–F1 skalaları, ücretsiz ve kayıtsız.",
   "gpa_h1_html": "GANO <em>hesaplama</em>",
-  "gpa_sub": "Derslerinin kredisini ve harf notunu gir, 4 üzerinden genel not ortalamanı anında gör.",
+  "gpa_sub": "GANO, her dersin katsayısını kredisiyle çarpıp toplayarak ve toplam krediye bölerek bulunur. Derslerini gir, 4 üzerinden ortalamanı anında gör.",
   "gpa_card": "Kredi ve harf notlarından 4'lük sistemde GANO ve dönem ortalamanı hesapla.",
   "gpa_body": [
     ["GANO nasıl hesaplanır?", "Her dersin harf notu katsayısı o dersin kredisiyle (ya da AKTS'siyle) çarpılır. Bu çarpımlar toplanır ve toplam krediye bölünür: <b>GANO = Σ (katsayı × kredi) ÷ Σ kredi</b>. Dönem ortalaması (YANO) aynı hesabın yalnızca o dönemin dersleriyle yapılmış halidir."],
