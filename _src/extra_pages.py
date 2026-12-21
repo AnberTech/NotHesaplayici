@@ -117,7 +117,7 @@ def show(n):
 # ---------------------------------------------------------------- metin dosyaları
 
 # Yalnız bazı dillerde bulunan anahtarlar (ortalamayı yuvarlayan ölçek kullanan diller: tr, ku)
-OPTIONAL = {'vize': ['lead_round', 'fact_alt', 'ab_round']}
+OPTIONAL = {'vize': ['lead_round', 'fact_alt', 'ab_round'], 'butunleme': ['lead_round', 'fact_alt', 'ab_round']}
 
 
 def load_texts(src, folder, codes, req, html_keys=(), lists=None):
@@ -177,13 +177,19 @@ VIZE_REQ = ['dec', 'slug', 'name', 'chip', 'title', 'desc', 'h1_html', 'lead', '
             's_ok', 's_no', 's_done', 'w_ok', 'w_no', 'w_done', 'faq_pass_q', 'faq_pass_a', 'faq_w30_q', 'faq_w30_a', 'faq_top_q', 'faq_top_a', 'faq_top_a_no',
             'faq_floor_q', 'faq_floor_a_some', 'faq_floor_a_zero', 'faq_floor_a_none',
             'faq_round_q', 'faq_round_a_diff', 'faq_round_a_same']
+# Bütünleme sayfaları (yalnız TR): vize metinleri + ana sayfa (hub_*) + hesaplayıcı etiketleri (c_* → i18n anahtarının yerine)
+BUT_CALC = ['tab_need', 'f_final_w', 'f_min_final', 'out_need', 'msg_impossible', 'msg_already', 'msg_baraj', 'th_need']
+BUT_REQ = VIZE_REQ + ['hub_path', 'hub_name', 'hub_title', 'hub_desc', 'hub_h1_html', 'hub_lead', 'hub_card', 'hub_how_h2', 'hub_how_html',
+                      'hub_faq_q1', 'hub_faq_a1', 'hub_faq_q2', 'hub_faq_a2', 'hub_faq_q3', 'hub_faq_a3'] + ['c_' + k for k in BUT_CALC]
 
 
 class Vize:
     """Bir dil için "vize X" sayfalarının hesapları ve HTML'i."""
 
-    def __init__(self, X, code):
-        self.X, self.B, self.code, self.L = X, X.B, code, X.V[code]
+    kind = 'vize'
+
+    def __init__(self, X, code, L=None):
+        self.X, self.B, self.code, self.L = X, X.B, code, X.V[code] if L is None else L
         self.t = X.T[code]
         self.sk = self.B.LANG[code][5]
         if self.sk not in VIZE_CFG:
@@ -203,8 +209,21 @@ class Vize:
     def slug(self, v):
         return self.L['slug'].format(v=v)
 
+    def dir(self):
+        return self.t['fin_slug']
+
+    def tv(self):
+        """Sayfadaki hesaplayıcının ve ortak bölümlerin metinleri."""
+        return self.t
+
+    def parent(self):
+        return self.t['fin_name'], self.B.tool_url(self.code, self.X.T, 'fin')
+
+    def group(self):
+        return self.X.vize
+
     def url(self, v):
-        return self.B.tool_url(self.code, self.X.T, 'fin') + self.slug(v) + '/'
+        return self.B.home_url(self.code) + self.dir() + '/' + self.slug(v) + '/'
 
     def tt(self, t):
         return f'{t} ({self.letters[t]})' if t in self.letters else str(t)
@@ -306,8 +325,10 @@ class Vize:
         return f'<br><small>{self.B.e(self.L["fact_alt"].format(m=show(m)))}</small>' if 'fact_alt' in self.L and m != n else ''
 
     def build(self, v, codes, tpl):
-        B, L, t, e, code = self.B, self.L, self.t, self.B.e, self.code
+        B, L, t, e, code = self.B, self.L, self.tv(), self.B.e, self.code
         c = B.Ctx(code, self.X.T, self.X.built, self.X.legal_built, 2)
+        c.t = t
+        pname, purl = self.parent()
         f = self.cfg['facts']
         lead_n = self.n(v, 40, f[0])
         if not 0 < lead_n <= 100:
@@ -334,10 +355,10 @@ class Vize:
         others = ''.join(f'<a class="tool" href="{h}"><b>{B.TOOL_ICONS[x]} {e(n)}</b><span>{e(t[f"{x}_card"])}</span>'
                          f'<i aria-hidden="true">→</i></a>' for x, (n, h) in zip(B.TOOLS, c.tools))
         faq = self.faq(v)
-        pos = f'vize-{v}'
+        pos = f'{self.kind}-{v}'
         main = f'''<main id="main">
 <section class="thero"><div class="wrap">
-<p class="crumbs"><a href="{c.home}">{e(t["brand"])}</a> {ARR} <a href="../">{e(t["fin_name"])}</a> {ARR} {e(name)}</p>
+<p class="crumbs"><a href="{c.home}">{e(t["brand"])}</a> {ARR} <a href="../">{e(pname)}</a> {ARR} {e(name)}</p>
 <h1>{L["h1_html"].format(v=v)}</h1>
 <p class="lead">{e(lead)}</p>
 </div></section>
@@ -362,7 +383,7 @@ class Vize:
 <section class="sec"><div class="wrap"><div class="head"><h2>{e(t["other_tools"])}</h2></div><div class="tools">{others}</div></div></section>
 {B.faq_html(t["faq_h2"], faq)}
 </main>'''
-        url_of = lambda x: self.X.vize[x].url(v)
+        url_of = lambda x: self.group()[x].url(v)
         url = url_of(code)
         graph = [
             B.org(),
@@ -370,11 +391,77 @@ class Vize:
              'isPartOf': {'@id': B.SITE + '#website'}, 'publisher': {'@id': B.ORG}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': t['brand'], 'item': B.home_url(code)},
-                {'@type': 'ListItem', 'position': 2, 'name': t['fin_name'], 'item': B.tool_url(code, self.X.T, 'fin')},
+                {'@type': 'ListItem', 'position': 2, 'name': pname, 'item': purl},
                 {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
             B.faq_ld(faq, url),
         ]
-        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{t["fin_slug"]}/{self.slug(v)}/index.html', listed=B.listed(codes))
+        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{self.dir()}/{self.slug(v)}/index.html', listed=B.listed(codes))
+
+
+class But(Vize):
+    """Bir dil için "vize X, bütünlemeden kaç?" sayfaları ve /butunleme-notu-hesaplama/ ana sayfası.
+    Hesap vize sayfalarıyla aynıdır: bütünleme notu finalin yerine geçer."""
+    kind = 'but'
+
+    def __init__(self, X, code):
+        super().__init__(X, code, X.BUTL[code])
+        self._tv = dict(self.t, **{k: self.L['c_' + k] for k in BUT_CALC})
+
+    def dir(self):
+        return self.L['hub_path']
+
+    def tv(self):
+        return self._tv
+
+    def parent(self):
+        return self.L['hub_name'], self.hub_url()
+
+    def group(self):
+        return self.X.but
+
+    def hub_url(self):
+        return self.B.home_url(self.code) + self.dir() + '/'
+
+    def card(self, rel):
+        e = self.B.e
+        return (f'<a class="tool" href="{rel}{self.dir()}/"><b>{self.B.TOOL_ICONS["fin"]} {e(self.L["hub_name"])}</b>'
+                f'<span>{e(self.L["hub_card"])}</span><i aria-hidden="true">→</i></a>')
+
+    def build_hub(self, codes, tpl):
+        B, L, t, e, code = self.B, self.L, self.tv(), self.B.e, self.code
+        c = B.Ctx(code, self.X.T, self.X.built, self.X.legal_built, 1)
+        c.t = t
+        others = ''.join(f'<a class="tool" href="{h}"><b>{B.TOOL_ICONS[x]} {e(n)}</b><span>{e(t[f"{x}_card"])}</span>'
+                         f'<i aria-hidden="true">→</i></a>' for x, (n, h) in zip(B.TOOLS, c.tools))
+        faq = [[L[f'hub_faq_q{i}'], L[f'hub_faq_a{i}']] for i in (1, 2, 3)]
+        main = f'''<main id="main">
+<section class="thero"><div class="wrap">
+<p class="crumbs"><a href="{c.home}">{e(t["brand"])}</a> {ARR} {e(L["hub_name"])}</p>
+<h1>{L["hub_h1_html"]}</h1>
+<p class="lead">{e(L["hub_lead"])}</p>
+</div></section>
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="demo calc">{B.calc_need(t, True)}</div>
+<p class="scale-note">{e(t["scale_note"])}</p></div></section>
+<section class="sec"><div class="wrap prose"><h2>{e(L["hub_h2"])}</h2><p>{e(L["hub_p"])}</p>{self.chips("")}</div></section>
+<section class="sec"><div class="wrap prose"><h2>{e(L["hub_how_h2"])}</h2><p>{L["hub_how_html"]}</p></div></section>
+<section class="sec"><div class="wrap"><div class="tcta reveal"><img src="{c.base}assets/img/logo.png" alt="" width="96" height="96">
+<div><h2>{e(t["tool_cta_title"])}</h2><p>{e(t["tool_cta_text"])}</p>{B.stores(code, t, c.base, "but")}</div></div></div></section>
+<section class="sec"><div class="wrap"><div class="head"><h2>{e(t["other_tools"])}</h2></div><div class="tools">{others}</div></div></section>
+{B.faq_html(t["faq_h2"], faq)}
+</main>'''
+        url_of = lambda x: self.X.but[x].hub_url()
+        url = url_of(code)
+        graph = [
+            B.org(),
+            {'@type': 'WebApplication', '@id': url + '#app', 'name': L['hub_name'], 'url': url, 'description': L['hub_desc'], 'inLanguage': code,
+             'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+             'isPartOf': {'@id': B.SITE + '#website'}, 'publisher': {'@id': B.ORG}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': t['brand'], 'item': B.home_url(code)},
+                {'@type': 'ListItem', 'position': 2, 'name': L['hub_name'], 'item': url}]},
+            B.faq_ld(faq, url),
+        ]
+        B.page(tpl, c, codes, L['hub_title'], L['hub_desc'], url, url_of, main, graph, f'{self.dir()}/index.html', listed=B.listed(codes))
 
 
 # ---------------------------------------------------------------- 2) Not dönüşüm sayfaları
@@ -1050,6 +1137,8 @@ class Extra:
         self.SCALES, self.ROUND, self.PASS = load_rules(B.ROOT)
         self.V = load_texts(B.SRC, 'vize', built, VIZE_REQ)
         self.vize = {c: Vize(self, c) for c in self.V}
+        self.BUTL = load_texts(B.SRC, 'butunleme', built, BUT_REQ)
+        self.but = {c: But(self, c) for c in self.BUTL}
         self.don = Donusum(self)
         self.uni = Uni(self)
         self.unigpa = {c: UniGpa(self, c) for c in built if os.path.exists(os.path.join(B.SRC, 'universities', f'gpa_{c}.json'))}
@@ -1059,7 +1148,11 @@ class Extra:
     def more(self, code, tool):
         """Mevcut hesaplayıcı sayfasına eklenecek iç bağlantı bölümü (yoksa boş)."""
         if tool == 'fin' and code in self.vize:
-            return self.vize[code].hub()
+            out = self.vize[code].hub()
+            if code in self.but:
+                e = self.B.e
+                out += (f'\n<section class="sec"><div class="wrap"><div class="tools">{self.but[code].card("../")}</div></div></section>')
+            return out
         if tool == 'gpa' and code in self.don.L:
             cards = self.don.cards(code, '../') + self.uni_card(code, '../')
             if cards:
@@ -1090,6 +1183,16 @@ class Extra:
                 self.vize[c].build(v, codes, self.tpl)
             self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', self.B.listed(codes)))
         self.count['vize'] = len(VS) * len(codes)
+        codes = [c for c in self.built if c in self.but]
+        if codes:
+            for c in codes:
+                self.but[c].build_hub(codes, self.tpl)
+            self.groups.append((lambda c: self.but[c].hub_url(), '0.8', self.B.listed(codes)))
+            for v in VS:
+                for c in codes:
+                    self.but[c].build(v, codes, self.tpl)
+                self.groups.append((lambda c, v=v: self.but[c].url(v), '0.6', self.B.listed(codes)))
+            self.count['bütünleme'] = (len(VS) + 1) * len(codes)
         self.count['dönüşüm'] = self.don.build(self.tpl)
         self.count['üniversite'] = self.uni.build(self.tpl) + sum(g.build() for g in self.unigpa.values())
 
@@ -1104,6 +1207,13 @@ class Extra:
             for c in self.vize:
                 v = self.vize[c]
                 lines.append(f'- {B.LANG[c][2]}: {B.tool_url(c, self.T, "fin")}{v.L["slug"]}/ (replace {{v}} with the midterm grade, e.g. {v.url(40)})')
+            lines.append('')
+        if self.but:
+            lines += ['## Make-up exam (bütünleme) pages, in Turkish', '',
+                      'In most Turkish universities the make-up exam grade replaces the final exam grade. Same tables as above, '
+                      'for the make-up exam. The calculator page accepts the same URL parameters as the final grade calculator.', '']
+            for c, b in self.but.items():
+                lines.append(f'- {B.LANG[c][2]}: {b.hub_url()} and {b.hub_url()}{b.L["slug"]}/ (e.g. {b.url(40)})')
             lines.append('')
         D = self.don
         if D.L:

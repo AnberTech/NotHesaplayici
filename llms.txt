@@ -101,6 +101,12 @@ Static pages, one per midterm grade (0, 5, 10 … 100). Each lists the final exa
 - Русский: https://nothesaplayici.anbertech.app/ru/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/ru/final-grade-calculator/midterm-40-final-needed/)
 - 简体中文: https://nothesaplayici.anbertech.app/zh-hans/final-grade-calculator/midterm-{v}-final-needed/ (replace {v} with the midterm grade, e.g. https://nothesaplayici.anbertech.app/zh-hans/final-grade-calculator/midterm-40-final-needed/)
 
+## Make-up exam (bütünleme) pages, in Turkish
+
+In most Turkish universities the make-up exam grade replaces the final exam grade. Same tables as above, for the make-up exam. The calculator page accepts the same URL parameters as the final grade calculator.
+
+- Türkçe: https://nothesaplayici.anbertech.app/butunleme-notu-hesaplama/ and https://nothesaplayici.anbertech.app/butunleme-notu-hesaplama/vize-{v}-butunleme-kac/ (e.g. https://nothesaplayici.anbertech.app/butunleme-notu-hesaplama/vize-40-butunleme-kac/)
+
 ## Grade conversion references
 
 Static reference pages with sources. The Turkish "4'lük → 100'lük" page (and its English counterpart) contains the complete official table of the Council of Higher Education of Türkiye (YÖK) for converting a GPA on the 4.00 scale to the 100-point scale (301 values, 4.00 = 100 … 1.00 = 30). The letter-grade pages list percentage ranges and grade points for the scales used by the calculators.
