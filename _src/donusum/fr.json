@@ -146,7 +146,7 @@
       "name": "Tableau des notes en lettres",
       "card": "Plages de pourcentages et points pour chaque note en lettre, selon les barèmes américain et turc.",
       "title": "Notes en lettres : pourcentages et points GPA",
-      "desc": "Notes en lettres, pourcentages et points sur 4,0 : barèmes américain A+/A− … F et turc AA–FF du Calculateur de notes. Les seuils varient selon l’établissement.",
+      "desc": "Notes en lettres, pourcentages et points sur 4,0 : barèmes américain A+/A− … F et turc AA–FF. Les seuils varient selon l’établissement.",
       "h1_html": "<em>Tableau</em> des notes en lettres",
       "lead": "Plages de pourcentages et points pour chaque note en lettre dans les barèmes du Calculateur de notes. Les établissements fixent leurs propres seuils : utilisez ces tableaux comme référence et vérifiez vos règles de notation.",
       "blocks": [
