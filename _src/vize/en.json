@@ -5,7 +5,7 @@
   "name": "Midterm {v}",
   "chip": "Midterm {v}",
   "title": "Midterm {v}: What Do I Need on the Final? | Grade Calculator",
-  "desc": "With {v} on a midterm worth 40%, you need {ab} on the final for a course grade of {t}. See every target (70, 80, 90 …) for 30%, 40%, 50% and 60% midterm weights.",
+  "desc": "With {v} on a midterm worth 40%, you need {ab} on the final for a course grade of {t}. See every target for 30–60% midterm weights.",
   "h1_html": "Midterm {v}: <em>what do I need on the final?</em>",
   "lead": "With {v} on the midterm, in a course where the midterm counts 40% and the final 60%, you need at least {a} on the final for a course grade of {t}. Other weights and targets are ready in the table below.",
   "facts_cap": "Midterm {v} · midterm 40%, final 60%",

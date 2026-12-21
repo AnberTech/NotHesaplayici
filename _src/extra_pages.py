@@ -316,7 +316,7 @@ class Vize:
         lead = L['lead_round' if 'lead_round' in L and lead_m != lead_n else 'lead'].format(v=v, t=f[0], a=show(lead_n), b=show(lead_m))
         # açıklamada cevap: {t} hedef ortalama, {ab} gereken not (yuvarlama sonucu değiştiriyorsa iki değer)
         ab = L['ab_round'].format(a=show(lead_n), b=show(lead_m)) if 'ab_round' in L and lead_m != lead_n else show(lead_n)
-        title, desc, name = L['title'].format(v=v), L['desc'].format(v=v, t=f[0], ab=ab), L['name'].format(v=v)
+        title, desc, name = L['title'].format(v=v), L['desc'].format(v=v, t=f[0], ab=ab, a=show(lead_n)), L['name'].format(v=v)
         facts = ''.join(
             f'<li data-check="fact" data-mid="{v}" data-w="40" data-t="{x}" data-round="{self.rk}"><b dir="ltr">{e(show(self.n(v, 40, x)))}</b><span>{e(L["fact_label"].format(tt=self.tt(x)))}{self.fact_alt(v, x)}</span></li>' for x in f)
         t1, fl1 = self.table(v, 0)
@@ -797,12 +797,14 @@ class Uni:
         # arama sonucundaki açıklama üniversitenin kendi kuralıyla başlar: girişten 165 karaktere sığan cümleler
         own = ''
         for s in re.split(r'(?<=\.) (?=[A-ZÇĞİÖŞÜ])', u['lead']):
-            if len(own) + len(s) > 165:
+            if len(own) + len(s) > 155:
                 break
             own = (own + ' ' + s).strip()
-        desc = own + (' ' + L['desc_tail'] if len(own) + len(L['desc_tail']) < 165 else '') if own else desc
-        if u['short'] == u['name']:   # kısa adı olmayanlarda ad başlıkta iki kez geçmesin
-            title = title.replace(f'– {u["name"]} ', '– ')
+        desc = own + (' ' + L['desc_tail'] if len(own) + len(L["desc_tail"]) < 155 else '') if own else desc
+        if u.get('title'):            # okula özel başlık (arama sorgusuyla birebir)
+            title = u['title']
+        elif u['short'] == u['name'] or len(title) > 60:   # ad iki kez geçmesin; arama sonucunda kesilmesin
+            title = title.split(' – ')[0]
         facts = ''.join(f'<div><dt>{e(L["fact_" + k])}</dt><dd>{e(u[k])}</dd></div>' for k in UNI_FACTS if u.get(k))
         key = sc.get('builtin') or UNI_KEY
         custom = None if sc.get('builtin') else {'key': UNI_KEY, 'scale': [[r[0], r[1], r[2]] for r in sc['rows']], 'round': sc['round'],
@@ -1011,7 +1013,17 @@ class UniGpa:
 <h2>{e(L["others_h2"])}</h2><div class="nums">{others}<a href="../">{e(L["all_link"])}</a></div>
 </div></section>'''
         desc = u['lead'] if len(u['lead']) > 130 else u['lead'] + ' ' + L['desc_tail']
-        self.shell(L['title'].format(**f), desc, self.url(u), f'{L["hub_path"]}/{self.dir(u)}/index.html', f'<a href="../">{e(L["hub_name"])}</a> {ARR} {e(u["short"])}',
+        if len(desc) > 155:   # arama sonucunda kesilmesin: 155 karaktere sığan cümleler
+            own = ''
+            for x in re.split(r'(?<=\.) (?=[A-Z])', u['lead']):
+                if len(own) + len(x) + 1 > 155:
+                    break
+                own = (own + ' ' + x).strip()
+            desc = own or u['lead'][:152].rsplit(' ', 1)[0] + ' …'
+        title = L['title'].format(**f)
+        if len(title) > 60:
+            title = title.split(' – ')[0]
+        self.shell(title, desc, self.url(u), f'{L["hub_path"]}/{self.dir(u)}/index.html', f'<a href="../">{e(L["hub_name"])}</a> {ARR} {e(u["short"])}',
                    L['h1_html'].format(**{k: e(v) for k, v in f.items()}), u['lead'], body,
                    [[L['q_scale'].format(**f), lst + '.'], [L['q_how'].format(**f), L['how'] + ' ' + ex]], 2,
                    {'@type': 'WebPage', 'about': {'@type': 'CollegeOrUniversity', 'name': u['name']}, 'citation': [x[1] for x in u['sources']]}, UNI_KEY, custom)

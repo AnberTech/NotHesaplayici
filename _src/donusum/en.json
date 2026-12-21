@@ -23,7 +23,7 @@
       "name": "4.0 GPA to Percentage",
       "card": "The common US letter-grade chart and Turkey's official 4.00-to-100 conversion table.",
       "title": "4.0 GPA to Percentage: Conversion Chart and Table | Grade Calculator",
-      "desc": "Convert a 4.0-scale GPA to a percentage: the common US letter-grade chart (A = [range:us:A], B = [range:us:B] …) and Turkey's official YÖK table (4.00 = [yok:4.00], 3.00 = [yok:3.00]), with sources.",
+      "desc": "Convert a 4.0 GPA to a percentage with the US letter-grade chart and Turkey's official YÖK table (4.00 = [yok:4.00], 3.00 = [yok:3.00]).",
       "h1_html": "4.0 GPA <em>to percentage</em>",
       "lead": "There is no single official formula: every country, and often every school, converts differently. This page gives two references people ask for most: the common US letter-grade chart and Turkey's official conversion table.",
       "blocks": [
@@ -145,8 +145,8 @@
       "path": "{gpa_slug}/letter-grade-chart",
       "name": "Letter Grade Chart",
       "card": "Percentage ranges and grade points for every letter grade, US and Turkish scales.",
-      "title": "Letter Grade Chart: Percentage Ranges and GPA Points | Grade Calculator",
-      "desc": "Letter grades with their percentage ranges and 4.0 grade points: the US A+/A− … F scale and the Turkish AA–FF scale used in the Grade Calculator app. Cut-offs vary between schools.",
+      "title": "Letter Grade Chart: Percentages and 4.0 GPA Points",
+      "desc": "Letter grades with their percentage ranges and 4.0 grade points: the US A+/A− … F scale and the Turkish AA–FF scale. Cut-offs vary between schools.",
       "h1_html": "Letter grade <em>chart</em>",
       "lead": "Percentage ranges and grade points for each letter grade on the scales used in the Grade Calculator app. Schools set their own cut-offs; use these as a reference and check your own grading policy.",
       "blocks": [

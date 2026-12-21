@@ -409,6 +409,8 @@ class Ctx:
 
 def page(tpl, c, built, title, desc, url, url_of, main, graph, name, scale=None, custom=None, listed=None):
     t = c.t
+    if len(title) > 60 and ' | ' in title:   # arama sonucunda kesilmesin: önce marka eki gider (Google site adını ayrıca gösterir)
+        title = title.rsplit(' | ', 1)[0]
     ctx = {'lang': c.code, 'dir': LANG[c.code][1], 'base': c.base,
            'head_meta': head_meta(c.code, title, desc, url, built if listed is None else listed if c.code in listed else [], url_of, c.base, KART[c.code] if name == 'index.html' else None),
            'header': header(c.code, t, c.base, c.home, c.support, c.privacy, lang_menu(c.code, built, url_of, t, c.base)),
