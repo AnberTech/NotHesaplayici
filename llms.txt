@@ -160,6 +160,16 @@ One page per university: midterm/final weights, letter-grade ranges and grade po
 - Ankara Üniversitesi (Ankara Üniversitesi): https://nothesaplayici.anbertech.app/universite/ankara-universitesi-not-ortalamasi-hesaplama/
 - Sakarya Üniversitesi (SAÜ): https://nothesaplayici.anbertech.app/universite/sakarya-universitesi-not-ortalamasi-hesaplama/
 - Orta Doğu Teknik Üniversitesi (ODTÜ): https://nothesaplayici.anbertech.app/universite/orta-dogu-teknik-universitesi-not-ortalamasi-hesaplama/
+- İstanbul Üniversitesi (İÜ): https://nothesaplayici.anbertech.app/universite/istanbul-universitesi-not-ortalamasi-hesaplama/
+- İstanbul Üniversitesi-Cerrahpaşa (İÜC): https://nothesaplayici.anbertech.app/universite/istanbul-universitesi-cerrahpasa-not-ortalamasi-hesaplama/
+- Atatürk Üniversitesi (ATAÜ): https://nothesaplayici.anbertech.app/universite/ataturk-universitesi-not-ortalamasi-hesaplama/
+- Ege Üniversitesi (EÜ): https://nothesaplayici.anbertech.app/universite/ege-universitesi-not-ortalamasi-hesaplama/
+- Dokuz Eylül Üniversitesi (DEÜ): https://nothesaplayici.anbertech.app/universite/dokuz-eylul-universitesi-not-ortalamasi-hesaplama/
+- Selçuk Üniversitesi (SÜ): https://nothesaplayici.anbertech.app/universite/selcuk-universitesi-not-ortalamasi-hesaplama/
+- Akdeniz Üniversitesi (Akdeniz): https://nothesaplayici.anbertech.app/universite/akdeniz-universitesi-not-ortalamasi-hesaplama/
+- Çukurova Üniversitesi (ÇÜ): https://nothesaplayici.anbertech.app/universite/cukurova-universitesi-not-ortalamasi-hesaplama/
+- Karadeniz Teknik Üniversitesi (KTÜ): https://nothesaplayici.anbertech.app/universite/karadeniz-teknik-universitesi-not-ortalamasi-hesaplama/
+- Kocaeli Üniversitesi (KOÜ): https://nothesaplayici.anbertech.app/universite/kocaeli-universitesi-not-ortalamasi-hesaplama/
 
 ## University GPA calculators (United States, South Korea, Russia)
 

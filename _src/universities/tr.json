@@ -1084,6 +1084,1089 @@
           "url": "https://www.lexpera.com.tr/mevzuat/yonetmelikler/orta-dogu-teknik-universitesi-lisans-egitim-ogretim-yonetmeligi-3"
         }
       ]
+    },
+    {
+      "slug": "istanbul-universitesi",
+      "name": "İstanbul Üniversitesi",
+      "short": "İÜ",
+      "city": "İstanbul",
+      "checked": "2026-12-22",
+      "lead": "İstanbul Üniversitesi'nde final (bitirme ya da bütünleme) sınavından 100 üzerinden en az 40 almayan öğrenci dersten başarısız sayılır. Mutlak değerlendirmede CC için 60, koşullu DD için 50 gerekir; final notun %50–70'ini oluşturur.",
+      "system": "Her birim, bağıl ya da mutlak değerlendirme sisteminden birini kendi kurul kararıyla seçer. Mutlak sistemde harf notu yönetmelikteki sabit aralıklara göre, bağıl sistemde ise ham başarı notlarının ortalaması ve dağılımına göre belirlenir; bağıl sistemin esaslarını Senato belirler. Aşağıdaki tablo mutlak sistem içindir. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/1-3, m. 21/7)",
+      "weights": "Yarıyıl/yıl sonu sınavının (bitirme ya da bütünleme) ders notuna katkısı en az %50, en fazla %70'tir; kesin oranı ilgili birim kurulu belirler. Buna göre ara sınav ve diğer dönem içi çalışmaların payı %30–50 arasında kalır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 20/2, m. 20/4)",
+      "floor": "Var: bitirme ya da bütünleme sınavına girmeyen veya bu sınavdan 100 üzerinden en az 40 alamayan öğrenci, ortalaması ne olursa olsun başarısız sayılır. Bu sınırı birim kurulu yükseltebilir. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/4)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC ve DD koşullu başarılıdır; mezuniyette bu notların başarılı kabul edilmesi için AGNO'nun en az 2.00 olması gerekir. FF başarısız, FD devamsızlık nedeniyle başarısızdır. Mezuniyet için AGNO en az 2.00 olmalıdır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/8, m. 31/1-c)",
+      "gpa": "AGNO, alınan tüm derslerin başarı notları ile AKTS'lerinin çarpımları toplanıp toplam AKTS'ye bölünerek bulunur ve virgülden sonra iki haneye yuvarlanır. G ve M notlu dersler AGNO'ya katılmaz. 2025-2026'dan önce kayıtlı öğrencilerde AGNO ders kredisiyle hesaplanır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 22/1, geçici m. 1)",
+      "round": "Mutlak değerlendirme sisteminde küsuratlı ham başarı notu en yakın tam sayıya tamamlanır; bağıl sistemde virgülden sonra iki basamağa yuvarlanır. Bu sayfadaki hesaplayıcı mutlak tabloya göre en yakın tam sayıya yuvarlayarak açılır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 20/2)",
+      "scale": {
+        "title": "İstanbul Üniversitesi mutlak değerlendirme tablosu (Yönetmelik m. 21/7)",
+        "label": "İÜ (mutlak)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            80,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            73,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            66,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            55,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo mutlak değerlendirme içindir; bağıl değerlendirilen derslerde harf sınırları sınıfın not dağılımına göre değişir. Ayrıca FD (devamsızlıktan başarısız), G (geçer) ve M (muaf) notları vardır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/2, m. 21/7)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 40
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik %30–50 arasında bir pay bırakır, dersinin kesin oranını birim kurulu kararından kontrol et.",
+        "Bütünleme sınavına bitirme sınavına girmeyenler ile FF, DD ya da DC alanlar girebilir; bütünlemede alınan not bitirmedekinden düşükse bitirme sonucu geçerli kalır. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 24/2-b, m. 26/2)",
+        "Açık ve Uzaktan Eğitim Fakültesi öğrencileri bu yönetmeliğe değil, kendi yönetmeliğine tabidir. (Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 2/2)"
+      ],
+      "sources": [
+        {
+          "title": "İstanbul Üniversitesi Ön Lisans ve Lisans Eğitim ve Öğretim Yönetmeliği (Resmî Gazete, 28 Eylül 2025, sayı 33031; mevzuat.gov.tr)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=42625&MevzuatTur=8&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "slug": "istanbul-universitesi-cerrahpasa",
+      "name": "İstanbul Üniversitesi-Cerrahpaşa",
+      "short": "İÜC",
+      "title": "Cerrahpaşa Not Hesaplama ve Harf Notları – İÜC",
+      "city": "İstanbul",
+      "checked": "2026-12-22",
+      "lead": "İÜ-Cerrahpaşa'da mutlak değerlendirmede CC (60–65) ve üzeri başarılı, DC ve DD koşullu başarılıdır. Final ya da bütünlemede 100 üzerinden en az 40 alamayan öğrenci dersten başarısız sayılır.",
+      "system": "Başarı notu bağıl ya da mutlak değerlendirme sistemiyle belirlenir; hangisinin kullanılacağına her eğitim-öğretim yılı başlamadan önce ilgili birim kurulu karar verir. Aşağıdaki tablo mutlak değerlendirme içindir; bağıl sistemde harf notu sınıfın not ortalaması ve dağılımına göre verilir. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/1-2, 21/7)",
+      "weights": "Yönetmelik sabit bir oran vermez: yarıyıl/yıl sonu (bitirme ya da bütünleme) sınavının başarı notuna katkısı en az %50, en fazla %70'tir; kesin oranı ilgili birim kurulu belirler. Yarıyıl içi çalışmaların türü ve katkısı ders kayıtlarından en az bir hafta önce duyurulur. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 20/2-3, 20/5)",
+      "floor": "Var: yarıyıl/yıl sonu sınavına girmeyen ya da bu sınavda 100 üzerinden en az 40 alamayan öğrenci, ortalaması ne olursa olsun başarısız sayılır. Bu sınırı ilgili birim kurulu yükseltebilir. Bütünlemeye, finale giremeyenler ile FF, DD ya da DC alanlar girebilir. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/4, 24/1-b, 26/2)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC ve DD koşullu başarılıdır; mezuniyette bu notların başarılı sayılması için AGNO'nun en az 2,00 olması gerekir. FF başarısız, FD devamsızlıktan başarısızdır. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/8, 31/1)",
+      "gpa": "Ağırlıklı not ortalaması, derslerin başarı notları ile kredilerinin çarpımları toplanıp toplam krediye bölünerek bulunur ve virgülden sonra iki haneye yuvarlanır. G ile değerlendirilen dersler ve muaf (M) dersler ortalamaya katılmaz. Tekrarlanan derste son alınan not geçerlidir. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 22/1, 23/2-3, 26/2)",
+      "round": "Mutlak değerlendirme sisteminde küsuratlı notlar en yakın tam sayıya yuvarlanır; bağıl değerlendirme sisteminde ise not virgülden sonra iki basamağa yuvarlanır. Bu sayfadaki hesaplayıcı bu yüzden en yakın tam sayıya yuvarlayarak açılır. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 20/3)",
+      "scale": {
+        "title": "İstanbul Üniversitesi-Cerrahpaşa mutlak değerlendirme tablosu (Yönetmelik m. 21/7)",
+        "label": "İÜC (mutlak)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            80,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            73,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            66,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            55,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo mutlak değerlendirme içindir; birimi bağıl sistemi seçmişse harf sınırları sınıfa göre değişir. FD (devamsızlıktan başarısız, 0,00), G (geçer) ve M (muaf) notları da vardır. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 21/1, 21/7-8)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 40
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir (final %60); yönetmelik final katkısını %50–%70 arasında tuttuğu için birim kurulunun dersine verdiği oranı yaz. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 20/5)",
+        "AGNO'su 2,00'ın altında olan öğrenci, koşullu başarılı dersleri olsa da mezun olamaz; mezuniyet için gereken AGNO'yu sağlamak üzere DD ya da DC notlu derslerden üç ders sınavına girilebilir. (Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği m. 24/1-ç, 31/1)"
+      ],
+      "sources": [
+        {
+          "title": "İstanbul Üniversitesi-Cerrahpaşa Önlisans ve Lisans Eğitim ve Öğretim Yönetmeliği (Resmî Gazete, 20 Ağustos 2018, sayı 30515)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2018/08/20180820-1.htm"
+        },
+        {
+          "title": "Aynı yönetmeliğin mevzuat.gov.tr'deki güncel metni (değişiklik kaydı yok, 22.12.2026'da kontrol edildi)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24795&MevzuatTur=8&MevzuatTertip=5"
+        }
+      ]
+    },
+    {
+      "slug": "ataturk-universitesi",
+      "name": "Atatürk Üniversitesi",
+      "short": "ATAÜ",
+      "city": "Erzurum",
+      "checked": "2026-12-22",
+      "lead": "Atatürk Üniversitesi'nde sabit tabloya göre CC için 60, DD için 50 puan gerekir; 50'nin altı FF'dir. DC ve DD, mezuniyet aşamasında AGNO 2,00 ve üzerindeyse başarılı sayılır.",
+      "system": "Tıp ve diş hekimliği diploması veren birimler dışında bağıl değerlendirme uygulanır. Bağıl sistemde değerlendirmeye giren öğrenci sayısı 30'un altındaysa, sınıf ortalaması 80 ve üzerindeyse ya da standart sapma 8 ve altındaysa harf notu sabit aralıklı Tablo I'e göre; diğer durumlarda T-skoruna göre (Tablo II) verilir. Mutlak sistemde de Tablo I kullanılır. Aşağıdaki tablo Tablo I'dir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 27/1; Başarı Değerlendirme Sistemleri Uygulama Esasları m. 5/1-d, e, m. 6/2)",
+      "weights": "Ara sınav ve dönem içi çalışmaların ham nota etkisi %30–%70, yarıyıl/yıl sonu (ya da bütünleme) sınavının etkisi de %30–%70 aralığında olabilir; kesin oranlar birimlerin uygulama esaslarında belirlenir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 20/3, m. 26/2)",
+      "floor": "Yönetmelikte tüm birimler için sabit bir final barajı yok. Birimler, en fazla 60 olmak üzere bir yarıyıl/yıl sonu sınav limiti (YSSL) koyup koymamaya kendi uygulama esaslarında karar verir. Bağıl sistemde ayrıca ham başarı notu, birimin 40–50 arasında belirlediği alt limitin (HBAL) altında kalan öğrenci FF alır. (Başarı Değerlendirme Sistemleri Uygulama Esasları m. 5/1-a, ç, m. 6/1)",
+      "pass": "AA, BA, BB, CB ve CC alan öğrenci dersi başarmış sayılır. Mezuniyet durumuna gelen öğrencinin AGNO'su 2,00 ve üzerindeyse DC ve DD aldığı dersler de başarılı sayılır; mezuniyet öncesi dönemlerde bu notlar katsayılarıyla AGNO'ya katılır. FF başarısızdır. Diploma için AGNO en az 2,00 olmalıdır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 27/4-b, m. 41/1)",
+      "gpa": "AGNO, kayıt yaptırılan her dersin AKTS değeri ile başarı notu katsayısının çarpımları toplanıp toplam AKTS'ye bölünerek bulunur ve virgülden sonra iki haneye yuvarlanır. M ve G notlu dersler AGNO'ya katılmaz; Z (devamsız) AGNO'da FF sayılır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 27/4-b-6, 7, m. 28/1)",
+      "round": "Yönetmelikte başarı puanının yuvarlanmasına ilişkin hüküm yok; bu sayfadaki hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin.",
+      "scale": {
+        "title": "Atatürk Üniversitesi sabit aralıklı değerlendirme tablosu, Tablo I (Başarı Değerlendirme Sistemleri Uygulama Esasları)",
+        "label": "ATAÜ (Tablo I)",
+        "round": "none",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            81,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            74,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            67,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            53,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            50,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Bağıl değerlendirilen derslerde Tablo I uygulanmadan önce ham başarı notu sınıf ortalamasına göre bir katsayıyla çarpılır (ortalama 80 ve üzerindeyse 1; 40–80 arasında 1 + (80 − ortalama)/200; 40'ın altındaysa 1,20). 30 ve daha kalabalık, ortalaması 80'in altında ve standart sapması 8'in üzerinde olan sınıflarda ise T-skoru tablosu (Tablo II) kullanılır. Ham başarı notu 100 olana doğrudan AA verilir. Ayrıca M (muaf), G (geçer) ve Z (devamsız) notları vardır. (Başarı Değerlendirme Sistemleri Uygulama Esasları m. 5/1-e, f, ğ; Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 27/4-a)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 0
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik %30–70 arasında bir pay bırakır, dersinin oranını biriminin uygulama esaslarından kontrol et.",
+        "Hesaplayıcı tabloyu ham notunla açar; bağıl değerlendirilen derslerde ham notun sınıf ortalamasına göre artırılabileceğini ya da Tablo II'nin kullanılabileceğini unutma. (Başarı Değerlendirme Sistemleri Uygulama Esasları m. 5/1-e, ğ)",
+        "Bütünleme sınavına finale girmeyenler ile FF, DD ya da DC alanlar girebilir; bütünleme notu final notunun yerine geçer. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 20/6-ç)"
+      ],
+      "sources": [
+        {
+          "title": "Atatürk Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 17 Temmuz 2017, sayı 30126; son değişiklik 26 Eylül 2026, sayı 33382; mevzuat.gov.tr güncel metin)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=23757&MevzuatTur=8&MevzuatTertip=5"
+        },
+        {
+          "title": "Atatürk Üniversitesi Başarı Değerlendirme Sistemleri Uygulama Esasları (Senato, 15 Mart 2024)",
+          "url": "https://birimler.atauni.edu.tr/ogrenci-isleri-daire-baskanligi/wp-content/uploads/sites/18/2020/07/Ataturk-Universitesi-Basari-Degerlendirme-Sistemleri-Uygulama-Esaslari_15032024.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "ege-universitesi",
+      "name": "Ege Üniversitesi",
+      "short": "EÜ",
+      "city": "İzmir",
+      "checked": "2026-12-22",
+      "lead": "Ege Üniversitesi'nde CC (60–66) ve üzeri notlar başarılıdır; DC ve DD başarısızdır. Doğrudan değerlendirmede başarılı harf alabilmek için finalden en az 45 almak gerekir.",
+      "system": "Yarıyıl/yıl sonu değerlendirmesinde dersin öğretim elemanının kararına göre doğrudan değerlendirme (DDS) ya da bağıl değerlendirme (BDS) kullanılır; aşağıdaki tablo DDS içindir. Sınavların değerlendirilmesine ilişkin esasları Senato belirler. (Eğitim ve Öğretim Yönetmeliği m. 8/2; Ölçme ve Değerlendirme Esasları Yönergesi m. 20/1, m. 20/3)",
+      "weights": "Ara sınav ve diğer yarıyıl içi çalışmaların katkısı %40–70, final (ya da bütünleme) notunun katkısı %30–60 aralığında olmak zorundadır; kesin oranı dersin öğretim elemanı belirler ve dönem başında duyurur. (Ölçme ve Değerlendirme Esasları Yönergesi m. 5/1)",
+      "floor": "Doğrudan değerlendirmede başarılı harf notu alabilmek için finalden 100 üzerinden en az 45 almak gerekir; ham başarı puanı 60 ve üzeri olup bu baraja takılan öğrenci DC alır. Bağıl değerlendirmede finalden 45'in ya da ham başarı puanı 40'ın altında kalan öğrenci FD alır. (Ölçme ve Değerlendirme Esasları Yönergesi m. 20/4, m. 31, m. 32)",
+      "pass": "AA, BA, BB, CB ve CC başarılı; DC, DD, FD ve FF başarısız notlardır. DC, DD, FD ya da FF alınan dersler öncelikle tekrar alınır. Mezuniyet için ağırlıklı genel not ortalamasının (AGNO) en az 2,00 olması gerekir. (Ölçme ve Değerlendirme Esasları Yönergesi m. 20/3, m. 23/3; Eğitim ve Öğretim Yönetmeliği m. 10/1)",
+      "gpa": "AGNO, alınan tüm derslerin harf notu katsayıları AKTS kredileriyle çarpılıp toplanarak toplam AKTS'ye bölünür ve virgülden sonra iki basamak verilir. Tekrar edilen derste alınan en son harf notu geçerlidir. (Ölçme ve Değerlendirme Esasları Yönergesi m. 7/1, m. 23/6)",
+      "round": "Ham başarı puanı en yakın tam sayıya yuvarlanır: ondalık kısmı 0,50 ve üzeriyse bir üst, 0,50'den küçükse bir alt tam sayıya. (Ölçme ve Değerlendirme Esasları Yönergesi m. 6/1)",
+      "scale": {
+        "title": "Ege Üniversitesi doğrudan değerlendirme tablosu (Ölçme ve Değerlendirme Esasları Yönergesi m. 20/3, Tablo 2)",
+        "label": "Ege (DDS)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            81,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            74,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            67,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            53,
+            1.5,
+            "basarisiz"
+          ],
+          [
+            "DD",
+            46,
+            1.0,
+            "basarisiz"
+          ],
+          [
+            "FD",
+            0,
+            0.5,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo doğrudan değerlendirme içindir; bağıl değerlendirilen derslerde (30 ve üzeri öğrenci, sınıf düzeyi “mükemmel” değilse) harf sınırları sınıfın ortalamasına göre değişir. FF (0,00) devamsız öğrenciye verilir. (Ölçme ve Değerlendirme Esasları Yönergesi m. 20/3, m. 33)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 45
+      },
+      "need": {
+        "targets": [
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönerge %40–70 arasında bir oran ister, dersinin duyurulan oranını yaz. (Ölçme ve Değerlendirme Esasları Yönergesi m. 5/1)",
+        "Bütünleme sınavı, final sınavına giremeyen, girip başarılı olamayan ya da not yükseltmek isteyen öğrencilere açılır. (Ölçme ve Değerlendirme Esasları Yönergesi m. 16/1)"
+      ],
+      "sources": [
+        {
+          "title": "Ege Üniversitesi Eğitim ve Öğretim Yönetmeliği (Resmî Gazete, 22 Ağustos 2011, sayı 28033; değişiklikler: 12/7/2016-29768, 23/6/2017-30105, 2/3/2018-30348; mevzuat.gov.tr güncel metin)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15214&MevzuatTur=8&MevzuatTertip=5"
+        },
+        {
+          "title": "Ege Üniversitesi Ölçme ve Değerlendirme Esasları Yönergesi (Senato, 23.08.2011-28/2; son değişiklik 07.03.2024-4/4; Öğrenci İşleri Daire Başkanlığı sitesi)",
+          "url": "https://oidb.ege.edu.tr/files/oidb/icerik/olcme_degerlendirme_2024.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "dokuz-eylul-universitesi",
+      "name": "Dokuz Eylül Üniversitesi",
+      "short": "DEÜ",
+      "city": "İzmir",
+      "checked": "2026-12-22",
+      "lead": "Dokuz Eylül Üniversitesi'nde bağıl sistemde DD (60–64) ve üzeri her not dersi geçirir; FD ve FF başarısızdır. Mezuniyet için genel not ortalaması en az 2,00 olmalıdır.",
+      "system": "Üniversitede mutlak ve bağıl değerlendirme sistemi uygulanır; hangi birimde hangisinin uygulanacağını Senato belirler. Bağıl sistemde başarı notunu, notların dağılımı ve sınıf ortalamasını göz önünde bulundurarak dersin öğretim elemanı verir; aşağıdaki tablo yönetmelikteki bağıl sistem tablosudur. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 9/4, m. 26/1)",
+      "weights": "Yönetmelik vize ve final için sabit oran vermez; yarıyıl içi notu ile yarıyıl sonu ya da bütünleme notunun katkı oranları ilgili birimin uygulama esaslarında belirlenir. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 27/1-a)",
+      "floor": "Bağıl sistemde final için yönetmelikte ayrı bir alt sınır yok. Mutlak sistemi uygulayan birimlerde dersi geçmek için yarıyıl sonu ya da bütünleme sınavından en az 50 ve başarı notunun da en az 50 olması gerekir. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 26/1, m. 26/4)",
+      "pass": "Bağıl sistemde AA, BA, BB, CB, CC, DC ve DD notlarından birini alan öğrenci dersi başarmış sayılır; FD ve FF başarısızdır. Mezuniyet için genel not ortalamasının 4,00 üzerinden en az 2,00 olması gerekir. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 26/2, m. 33/3)",
+      "gpa": "Genel not ortalaması (GNO), alınan derslerin kredileri bağıl sistemde harf notu katsayılarıyla çarpılıp toplanarak toplam krediye bölünür; virgülden sonra iki basamak yürütülür, üçüncü basamak 5 ya da büyükse yukarı yuvarlanır. Tekrarlanan derste son başarı notu dikkate alınır. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 9/7, m. 9/8)",
+      "round": "Başarı notu, yarıyıl içi notu ile yarıyıl sonu ya da bütünleme notunun belirlenen oranlarda katkısıyla hesaplanıp en yakın tam sayıya çevrilir. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 27/1-a)",
+      "scale": {
+        "title": "Dokuz Eylül Üniversitesi bağıl değerlendirme sistemi not tablosu (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 26/1)",
+        "label": "DEÜ (bağıl)",
+        "round": "near",
+        "pass": "DD",
+        "demo": [
+          "BB",
+          "CC",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            85,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            80,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            75,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            70,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            65,
+            1.5,
+            "gecer"
+          ],
+          [
+            "DD",
+            60,
+            1.0,
+            "gecer"
+          ],
+          [
+            "FD",
+            50,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Bağıl sistemde harf notunu öğretim elemanı sınıfın not dağılımına göre verir; tablodaki puan aralıkları yol göstericidir. Mutlak sistemi uygulayan birimlerde tablo farklıdır: 85–100 AA, 70–84 BB, 60–69 CC, 50–59 DD, 49 ve aşağısı FF. Ayrıca D (devamsız), E (eksik), B/Y (ortalamaya katılmayan derslerde başarılı/yetersiz) ve M (muaf) notları vardır. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 26/1, m. 26/3, m. 26/4)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 0
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik oran belirlemediği için biriminin uygulama esaslarındaki oranı yaz.",
+        "Bağıl sistemi uygulayan birimlerde ikinci ve sonraki yarıyılların sonunda genel not ortalaması 1,80'in altında kalan öğrenci daha önce almadığı derslere kaydolamaz. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 9/5)",
+        "Bütünleme sınavı yapılıp yapılmayacağı Senato kararıyla belirlenir ve akademik takvimde gösterilir. (Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği m. 19/4)"
+      ],
+      "sources": [
+        {
+          "title": "Dokuz Eylül Üniversitesi Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 12 Ağustos 2011, sayı 28023; 12 değişiklikle, son değişiklik 7/10/2026-33393; mevzuat.gov.tr güncel metin)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=15189&MevzuatTur=8&MevzuatTertip=5"
+        },
+        {
+          "title": "Dokuz Eylül Üniversitesi Ön Lisans ve Lisans Öğretim ve Sınav Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (Resmî Gazete, 7 Ekim 2026, sayı 33393)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261007-3.htm"
+        }
+      ]
+    },
+    {
+      "slug": "selcuk-universitesi",
+      "name": "Selçuk Üniversitesi",
+      "short": "SÜ",
+      "city": "Konya",
+      "checked": "2026-12-22",
+      "lead": "Selçuk Üniversitesi'nde CC (60–65) ve üzeri notlar başarılıdır; DC (50–59) ancak o yarıyılın ortalaması 2,50 ve üzerindeyse geçer. 49 ve altı FF'dir.",
+      "system": "Birimlerde mutlak değerlendirme sistemi uygulanır. Ham başarı notu, yarıyıl içi etkinlik puanı ile final ya da bütünleme puanının katkı yüzdeleriyle çarpılıp toplanmasıyla bulunur. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 13/1; Ölçme ve Değerlendirme Esasları Yönergesi m. 7/1, m. 8/1)",
+      "weights": "Yarıyıllık programlarda yarıyıl içi etkinliklerin katkısı %40, final ya da bütünlemenin katkısı %60'tır; yıllık programlarda bu oranlar %30 ve %70'tir. Ara sınavın yarıyıl içi puanına katkısı %20'den az olamaz. (Ölçme ve Değerlendirme Esasları Yönergesi m. 7/2, m. 7/6)",
+      "floor": "Yönetmelikte ve yönergede final ya da bütünleme için ayrı bir alt sınır yok. Final ya da bütünlemeye girmeyen öğrencinin yarıyıl içi puanı değerlendirilmez ve FF alır. ({SO} m. 12/1)",
+      "pass": "AA, BA, BB, CB ve CC başarılıdır. DC şartlı geçer: o yarıyıldaki ağırlıklı not ortalaması (YANO) 2,50 ve üzerindeyse başarılı, değilse ders tekrar edilir; bu değerlendirme final ve bütünleme sonrasında yapılır. FF ve F başarısızdır. Mezuniyet için ağırlıklı not ortalamasının en az 2,00 olması gerekir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 13/3, m. 15, m. 22/1)",
+      "gpa": "Bir dersin kredisi ile notunun katsayısı çarpılarak ağırlıklı not bulunur; genel ortalama (GANO), alınan tüm derslerin ağırlıklı notları toplamının kredi toplamına bölünmesidir. Tekrar edilen derste son harf notu esas alınır. Ortalamalarda virgülden sonra iki hane tutulur, üçüncü hane 5 ve üzeriyse yukarı yuvarlanır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 14)",
+      "round": "Mutlak değerlendirmede küsuratlı ham başarı notu en yakın tam sayıya yuvarlanır (0,01–0,49 alt, 0,50–0,99 üst tam sayıya). (Ölçme ve Değerlendirme Esasları Yönergesi m. 14/1)",
+      "scale": {
+        "title": "Selçuk Üniversitesi mutlak değerlendirme tablosu (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 13/2)",
+        "label": "Selçuk (mutlak)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            80,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            73,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            66,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            50,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tabloda DD ve FD notu yoktur; 50–59 arası DC, 49 ve altı FF'dir. Ayrıca F (devamsız başarısız), G/K (kredisiz derslerde geçer/kalır) ve M (muaf) notları vardır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 13/2-3)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 0
+      },
+      "need": {
+        "targets": [
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıdaki %40 vize ağırlığı yarıyıllık programlar içindir; yıllık programlarda yarıyıl içi katkısı %30'dur. (Ölçme ve Değerlendirme Esasları Yönergesi m. 7/6)",
+        "Bütünleme sınavına final sınavına girme hakkı olup girmeyenler, girip yeterli başarıyı sağlayamayanlar ve DC ve altı not alanlar girebilir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 11/1-c)"
+      ],
+      "sources": [
+        {
+          "title": "Selçuk Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 7 Mayıs 2023, sayı 32183; değişiklikler: 16/7/2023-32250, 24/7/2025-32965; mevzuat.gov.tr güncel metin)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40298&MevzuatTur=8&MevzuatTertip=5"
+        },
+        {
+          "title": "Selçuk Üniversitesi Ön Lisans ve Lisans Programları Ölçme ve Değerlendirme Esasları Yönergesi (Senato, son değişiklik 26/10/2023, karar 2023-130; üniversitenin sitesi)",
+          "url": "https://webadmin.selcuk.edu.tr/uploads/Contents/main/icerik/2448/%c3%96n%20Li%cc%87sans%20Ve%20Li%cc%87sans%20Programlari%20%c3%96l%c3%a7me%20Ve%20De%c4%9ferlendi%cc%87rme%20Esaslari%20Y%c3%b6nergesi%cc%87_14.11.2023_638355676883242220.pdf"
+        },
+        {
+          "title": "Selçuk Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (Resmî Gazete, 24 Temmuz 2025, sayı 32965)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2025/07/20250724-15.htm"
+        }
+      ]
+    },
+    {
+      "slug": "akdeniz-universitesi",
+      "name": "Akdeniz Üniversitesi",
+      "short": "Akdeniz",
+      "city": "Antalya",
+      "checked": "2026-12-22",
+      "lead": "Akdeniz Üniversitesi'nde mutlak tabloda CC için 60, DD için 46 puan gerekir; finalden ya da bütünlemeden 35'in altında alan öğrenci doğrudan FF alır. DC ve DD, mezuniyette GANO yeterliyse (DC için 2,25, DD için 2,50) başarılı sayılır.",
+      "system": "Başarı notu, Senato esaslarına göre bağıl (BDS) ya da mutlak (MDS) değerlendirmeyle harf notuna çevrilir; her ders şubesinin sistemi kayıt yenilemeden önce öğretim elemanınca ilan edilir. Bağıl sistem seçilse bile değerlendirmeye giren öğrenci 15 ya da daha azsa mutlak sistem uygulanır; sınıf ortalaması 60 ve üzerindeyse ya da standart sapma 0 ise otomatik olarak mutlak, ortalama 40'ın altındaysa otomatik olarak bağıl sistem kullanılır. Bağıl sistemde çıkan not mutlak sistemdekinden düşükse mutlak sistemdeki not verilir. Aşağıdaki tablo mutlak değerlendirme tablosudur. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/4; Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi m. 20/1-c, d, e, m. 21)",
+      "weights": "Yıl/yarıyıl sonu sınavının (finalin) başarı notuna katkısını öğretim elemanı en az %40, en çok %60 olarak belirler; kalan pay ara sınav ve diğer yarıyıl içi çalışmalardan gelir. Yarıyıl içi ölçme araçlarından hiçbirinin payı finalin payından fazla olamaz. Bütünleme (yıl/yarıyıl sonu ikinci sınavı) finalin yerine değerlendirilir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/1-a, c)",
+      "floor": "Final ya da bütünleme notu 35'in (YSSL) altında kalan veya başarı notu 35'in (BNL) altında kalan öğrenci doğrudan FF alır. Finale girmeyen öğrenci dersten başarısız sayılır, ancak bütünlemeye girebilir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/2, m. 32/3; Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi m. 20/1-a, b)",
+      "pass": "AA, BA, BB, CB ve CC başarılı; DC ve DD koşullu başarılı notlardır. Mezuniyet aşamasında GANO'su 2,25 ve üzerinde olan öğrencinin DC notları, 2,50 ve üzerinde olanın DD notları başarılı sayılır. FD, FF, SG (sınava girmedi), D (devamsız) ve UK (uygulamadan kalma) başarısız notlardır. GANO'su 2,00'ın altına düşen öğrenciye akademik yetersizlik uyarısı yapılır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/5-a, b, m. 34/2, m. 35/1)",
+      "gpa": "GANO, harf notu katsayıları ile derslerin AKTS kredilerinin çarpımları toplanıp aynı derslerin AKTS toplamına bölünerek bulunur ve virgülden sonra iki haneye yuvarlanır (üçüncü hane 5 ve üzeriyse ikinci hane bir artırılır). Tekrarlanan derslerde en son not geçerlidir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 34/1-a, b, c, m. 36/4)",
+      "round": "Başarı notu tam sayıya yuvarlanır: virgülden sonraki ilk hane 5 ya da daha büyükse yukarı, küçükse aşağı. Bu sayfadaki hesaplayıcı da bu kuralla (en yakın) açılır. (Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi m. 19/1-a, b)",
+      "scale": {
+        "title": "Akdeniz Üniversitesi mutlak değerlendirme tablosu (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/4; Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi m. 21)",
+        "label": "Akdeniz (mutlak)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            88,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            81,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            74,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            67,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            53,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            46,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FD",
+            35,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo mutlak değerlendirme içindir. Bağıl değerlendirilen derslerde harf notu T-puanına göre verilir; ancak bağıl sistemde çıkan not mutlak sistemdekinden düşükse mutlak sistemdeki not verilir. Ayrıca SG, D ve UK notları 0,00 katsayıyla başarısızdır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/4; Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi m. 20/1-e, m. 22/7)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 35
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 (final %60) girilmiştir; yönetmelik final payını %40–%60 arasında bırakır, dersinin oranını öğrenci bilgi sisteminden kontrol et. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 32/1-a)",
+        "Bütünlemeye finalde başarısız olanlar, finale girmeyenler ve notunu yükseltmek isteyenler girebilir. Bütünlemeye başvurup sınava girme şartını sağlayan öğrencinin bütünlemeden aldığı not son not olur; sınava girmezse başarısız sayılır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 30/2-f)"
+      ],
+      "sources": [
+        {
+          "title": "Akdeniz Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 18 Eylül 2019, sayı 30892; değişiklikler 15 Aralık 2019, sayı 30979 ve 16 Ağustos 2024, sayı 32634; mevzuat.gov.tr güncel metin)",
+          "url": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=33792&MevzuatTur=8&MevzuatTertip=5"
+        },
+        {
+          "title": "Akdeniz Üniversitesi Ders İşlemleri, Sınav ve Başarı Değerlendirme Yönergesi (Senato, 11 Ocak 2017; son değişiklik 24 Eylül 2021, 21/02 sayılı karar; üniversitenin sitesi)",
+          "url": "https://webis.akdeniz.edu.tr/file/getfile?guid=ac09ae0a-0469-45e4-b5d2-d8a8d7a2ab11"
+        }
+      ]
+    },
+    {
+      "slug": "cukurova-universitesi",
+      "name": "Çukurova Üniversitesi",
+      "short": "ÇÜ",
+      "city": "Adana",
+      "checked": "2026-12-22",
+      "lead": "Çukurova Üniversitesi'nde ham not, dönem içi notunun %40'ı ile finalin %60'ıdır; finalden ya da bütünlemeden 30'un altında alan doğrudan FF alır. Mutlak tabloda CC için 57, DD için 40 puan gerekir.",
+      "system": "Başarı notu Üniversitenin bağıl değerlendirme sistemine göre verilir. Bağıl değerlendirmeye alınacak öğrenci sayısı 20'den az ya da standart sapma 8'in altındaysa sabit aralıklı mutlak tablo (Tablo 1) kullanılır; staj, bitirme tezi gibi bağıl değerlendirmeye uygun olmayan derslerde ve uzaktan öğretim programlarında da mutlak sistem uygulanır. Diğer durumlarda harf aralıkları sınıf ortalaması ve standart sapmaya göre hesaplanır (Tablo 2). Aşağıdaki tablo Tablo 1'dir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 26/1-c; Bağıl Değerlendirme Yönergesi m. 6/1, m. 13, m. 15/4, m. 15/11)",
+      "weights": "Örgün öğretimde ham başarı notu, dönem içi notunun (ara sınav/sınavlar ile ödev, proje gibi çalışmalar) %40'ı ile yarıyıl/yıl sonu sınav notunun %60'ının toplamıdır. Uzaktan öğretimle verilen derslerde bu oranlar %20 ve %80'dir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 26/1-a, b; Bağıl Değerlendirme Yönergesi m. 11/1)",
+      "floor": "Ara sınav notuna bakılmaksızın, finalden ya da bütünlemeden 100 üzerinden en az 30 alınması gerekir (Ceyhan Veteriner Fakültesinde en az 50); altında kalan FF, sınava girmeyen FG alır. Birim kurulu bu sınırı yükseltebilir. Bağıl değerlendirmede ham başarı notu 35'in altında kalan öğrenci de doğrudan FF alır. (Bağıl Değerlendirme Yönergesi m. 10/1, m. 15/1)",
+      "pass": "AA, BA, BB, CB ve CC alan öğrenci dersi başarmış sayılır. DC ve DD koşullu başarılıdır: mezun olma aşamasında GNO 2,00'a ulaşılmışsa başarılı sayılır. FF, FG (finale girmedi), DZ (devamsız) ve UB (uygulamada başarısız) başarısızdır. Mezuniyet için GNO en az 2,00 olmalıdır. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 26/1-c, g, m. 35/1)",
+      "gpa": "DNO ve GNO, harf notu katsayıları ile derslerin AKTS kredilerinin çarpımları toplanıp aynı derslerin AKTS toplamına bölünerek bulunur; virgülden sonra iki haneye yuvarlanır (üçüncü hane 5 ve üzeriyse ikinci hane bir artırılır). Not yükseltmek için tekrarlanan derste en son not geçerlidir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 27/2, m. 30/1)",
+      "round": "Mutlak değerlendirmede ondalıklı ham başarı notu, virgülden sonraki sayı 5 ya da daha büyükse bir üst tam sayıya yuvarlanır. Bu sayfadaki hesaplayıcı da bu kuralla (en yakın) açılır. (Bağıl Değerlendirme Yönergesi m. 13/3)",
+      "scale": {
+        "title": "Çukurova Üniversitesi mutlak aralıklar tablosu, Tablo 1 (Bağıl Değerlendirme Yönergesi m. 13)",
+        "label": "ÇÜ (Tablo 1)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            82,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            73,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            65,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            57,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            48,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            40,
+            1.0,
+            "kosullu"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo 1 mutlak değerlendirme içindir. Bağıl değerlendirmeye 20 ya da daha fazla öğrencinin girdiği ve standart sapmanın en az 8 olduğu derslerde harf aralıkları sınıf ortalaması ve standart sapmaya göre hesaplanır; bu sınırlar 35'ten küçük çıkarsa 35, 90'dan büyük çıkarsa 90 kabul edilir. Ham başarı notu en az 90 olan öğrenci doğrudan AA alır. FD notu yoktur; FG, DZ ve UB notları 0,00 katsayıyla başarısızdır. Tıp, Diş Hekimliği ve Güzel Sanatlar fakülteleri ile Devlet Konservatuvarında sınav ve değerlendirmeler birimin kendi esaslarına göre yapılır. (Bağıl Değerlendirme Yönergesi m. 1/1, m. 15/2, 4, 5; Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 24/7, m. 26/1-c)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 30
+      },
+      "need": {
+        "targets": [
+          "DD",
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı yönetmelikteki gibi %40 girilmiştir; uzaktan öğretimle verilen bir dersse %20 yaz. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 26/1-b)",
+        "Bütünlemeye finalden FF ya da FG alarak başarısız olunan dersler için girilir; bütünleme harf notları finaldeki harf aralıklarına göre belirlenir. (Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği m. 4/1-d; Bağıl Değerlendirme Yönergesi m. 15/6)",
+        "Final barajı birim kurulu kararıyla 30'un üstüne çıkarılabilir; biriminde farklı bir sınır varsa onu esas al. (Bağıl Değerlendirme Yönergesi m. 10/1)"
+      ],
+      "sources": [
+        {
+          "title": "Çukurova Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği (Resmî Gazete, 16 Haziran 2013, sayı 28679; son değişiklik 26 Ocak 2025, sayı 32794; üniversitenin sitesindeki işlenmiş metin)",
+          "url": "https://genelsekreterlik.cu.edu.tr/storage/MEVZUAT/%C3%96%C4%9ERENC%C4%B0/Onlisans_Lisans_Sinav_Yonetmelik.pdf"
+        },
+        {
+          "title": "Çukurova Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik (Resmî Gazete, 26 Ocak 2025, sayı 32794)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2025/01/20250126-1.htm"
+        },
+        {
+          "title": "Çukurova Üniversitesi Bağıl Değerlendirme Yönergesi (Senato, 1 Kasım 2013; son değişiklik 9 Ocak 2018, 01/11 sayılı karar; üniversitenin sitesi)",
+          "url": "https://genelsekreterlik.cu.edu.tr/storage/MEVZUAT/%C3%96%C4%9ERENC%C4%B0/bagildegerlendirme.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "karadeniz-teknik-universitesi",
+      "name": "Karadeniz Teknik Üniversitesi",
+      "short": "KTÜ",
+      "title": "KTÜ Not Hesaplama ve Harf Notları – Karadeniz Teknik",
+      "city": "Trabzon",
+      "checked": "2026-12-22",
+      "lead": "KTÜ'de yarıyıl içi çalışmalar ve final %50–%50 sayılır; finalden 45'in altında alan öğrenci doğrudan FF alır. Harf notu çoğunlukla bağıl verilir ama aşağıdaki mutlak tablodan düşük olamaz.",
+      "system": "Not değerlendirmesinde Bağıl Değerlendirme Sistemi (BDS) ve Mutlak Değerlendirme Sistemi (MDS) birlikte kullanılır. Değerlendirmeye alınan öğrenci sayısı 30 ve üstündeyse T standart notu, 1–29 arasındaysa yüzdelik dilimler kullanılır; sınıfın ham başarı notu ortalaması 80 ve üzerindeyse ya da derse yalnız final notu giriliyorsa aşağıdaki mutlak tablo uygulanır. Bağıl sistemde verilen harf notu, ham başarı notunun mutlak tablodaki karşılığından düşük olamaz. (Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 3, m. 9/1-c)",
+      "weights": "Yarıyıl içi değerlendirmelerin ders başarı notuna katkısı %50, yarıyıl sonu sınavının (final) katkısı %50'dir. Yarıyıl içi çalışmaların (ara sınav, ödev, proje vb.) kendi içindeki payları dersin öğretim elemanının önerisiyle birim yönetim kurulunca belirlenir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 17/1, m. 18/5; Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 4/1-2)",
+      "floor": "Yarıyıl içi notu ne olursa olsun finalden en az 45 (Sağlık Bilimleri Fakültesinde 50) almak zorunludur; alamayan ya da sınava girmeyen öğrenci FF ile başarısız sayılır. Aynı alt sınır bütünleme sınavı için de geçerlidir. Ayrıca bağıl değerlendirmede ham başarı notu 30'un altında kalan öğrenci FF alır. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 18/5, m. 19/2; Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 8, m. 9/1-c-5)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC, yarıyıl ağırlıklı not ortalaması en az 2,00 ise başarılı, altındaysa başarısız sayılır. DD, FD ve FF başarısızdır. Diploma için genel ağırlıklı not ortalamasının en az 2,00 olması gerekir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 25/2-3, m. 32/2)",
+      "gpa": "Yarıyıl ağırlıklı not ortalaması, derslerin kredi değerleri ile başarı notu katsayılarının çarpımları toplanıp toplam krediye bölünerek bulunur; ortalamalar virgülden sonra iki basamak gösterilir. Tekrar edilen derslerde en son alınan harf notu esas alınır. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 27/1-2)",
+      "round": "Mutlak değerlendirmede kesirli notlar en yakın tam sayıya yuvarlanır; bağıl değerlendirmede ham başarı notu virgülden sonra iki basamağa yuvarlanır. (Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 4/3)",
+      "scale": {
+        "title": "KTÜ mutlak değerlendirme tablosu (Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar, Tablo 3)",
+        "label": "KTÜ (mutlak)",
+        "round": "near",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            86,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            78,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            70,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            60,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            50,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            45,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            38,
+            1.0,
+            "basarisiz"
+          ],
+          [
+            "FD",
+            30,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Bu tablo mutlak değerlendirme içindir. Bağıl değerlendirilen derslerde harf sınırları sınıf ortalamasına göre değişir, ama verilen harf bu tablodaki karşılığından düşük olamaz. Ayrıca D (devamsız), G (geçer), K (kalır) ve S (süren çalışma) notları vardır. (Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 9/1-c-6, Tablo 3)"
+      },
+      "calc": {
+        "midw": 50,
+        "minf": 45
+      },
+      "need": {
+        "targets": [
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda yarıyıl içi ağırlığı yönetmelikteki gibi %50 girilmiştir; ara sınav dışındaki ödev, proje gibi çalışmalar da bu %50'nin içindedir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 17/1)",
+        "Seminer, proje ve bitirme çalışması gibi derslerde başarı için en az 50 (CC) gerekir; altı doğrudan FF'dir. (Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar m. 14)",
+        "Yönetmelik 16 Kasım 2026'da yenilendi ve 2026-2027 eğitim-öğretim yılı başından geçerlidir; Tıp, Eczacılık ve Diş Hekimliği fakülteleri kapsam dışındadır. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 2, m. 41)"
+      ],
+      "sources": [
+        {
+          "title": "Karadeniz Teknik Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (Resmî Gazete, 16 Kasım 2026, sayı 33432)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2026/11/20261116-4.htm"
+        },
+        {
+          "title": "KTÜ Önlisans ve Lisans Programlarında Başarı Notunun Değerlendirilmesine Dair Usul ve Esaslar (Senato 24.03.2026, sayı 363-8; son ek 09.11.2026; KAYSİS)",
+          "url": "https://kms.kaysis.gov.tr/Home/Goster/208792"
+        },
+        {
+          "title": "KTÜ Öğrenci İşleri Daire Başkanlığı duyurusu: Usul ve Esaslarda değişiklik",
+          "url": "https://www.ktu.edu.tr/oidb/duyuru/onlisans-ve-lisans-programlarinda-basari-notunun-degerlendirilmesine-dair-usul-ve-esaslarda-degisiklik"
+        }
+      ]
+    },
+    {
+      "slug": "kocaeli-universitesi",
+      "name": "Kocaeli Üniversitesi",
+      "short": "KOÜ",
+      "city": "Kocaeli",
+      "checked": "2026-12-22",
+      "lead": "Kocaeli Üniversitesi'nde finalden ya da bütünlemeden en az 40 almayan öğrenci, yarıyıl içi notu ne olursa olsun FF alır. DC, dönem ortalaması 2,00 ve üzerindeyse geçer.",
+      "system": "Not değerlendirmesinde Mutlak Değerlendirme Sistemi (MDS) ve Bağıl Değerlendirme Sistemi (BDS) birlikte kullanılır. Bağıl değerlendirmeye katılan öğrenci sayısı 25'in altındaysa, Senato'nun belirlediği derslerde ya da sınıfın dönem sonu notu ortalaması 80 ve üzerindeyse aşağıdaki mutlak tablo uygulanır; bütünleme notları da bu tabloyla harfe çevrilir. Diğer durumlarda T standart notuyla bağıl değerlendirme yapılır, ama verilen harf notun mutlak tablodaki karşılığından düşük olamaz. (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar m. 4, m. 9/1-2, m. 10/1)",
+      "weights": "Yönetmelik sabit bir oran vermez: yarıyıl içi değerlendirmelerin başarı notuna katkısı %30'dan az, %70'ten fazla olamaz. Oranı dersin öğretim elemanı belirler ve ders başlamadan önce ÖBS'de duyurur. Uzaktan öğretimle verilen derslerde yarıyıl içi en fazla %20, yarıyıl sonu en az %80'dir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 19/2)",
+      "floor": "Yarıyıl içi notu ne olursa olsun dersten geçmek için yarıyıl sonu ya da bütünleme sınavına girip 100 üzerinden en az 40 almak zorunludur; aksi durumda FF ile başarısız sayılır. (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar m. 8/1)",
+      "pass": "AA, BA, BB, CB ve CC başarılı notlardır. DC'de karar dönem sonunda verilir: o yarıyılın (yıllık programlarda yılın) sonundaki AGNO 2,00 ve üzerindeyse ders başarılı, değilse başarısız sayılır. DD, FD, FF, D, N ve K başarısızdır. Diploma için AGNO'nun en az 2,00 olması gerekir. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 24/3, m. 35/2)",
+      "gpa": "Yarıyıl/yıl sonu not ortalaması, derslerin başarı notu katsayıları ile AKTS değerlerinin çarpımları toplanıp toplam AKTS'ye bölünerek bulunur; ortalama virgülden sonra iki hane alınır. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 28/1)",
+      "round": "Usul ve Esaslar, hesaplanan ortalamaların virgülden sonra iki hane alınacağını söyler; başarı puanının tam sayıya yuvarlanmasına ilişkin hüküm yok. Bu sayfadaki hesaplayıcı yuvarlamasız açılır, istersen “Ortalama yuvarlama” kutusundan değiştirebilirsin. (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar m. 11/1)",
+      "scale": {
+        "title": "Kocaeli Üniversitesi mutlak değerlendirme tablosu (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar, Tablo-1)",
+        "label": "KOÜ (mutlak)",
+        "round": "none",
+        "pass": "CC",
+        "demo": [
+          "BA",
+          "BB",
+          "AA"
+        ],
+        "rows": [
+          [
+            "AA",
+            90,
+            4.0,
+            "gecer"
+          ],
+          [
+            "BA",
+            80,
+            3.5,
+            "gecer"
+          ],
+          [
+            "BB",
+            75,
+            3.0,
+            "gecer"
+          ],
+          [
+            "CB",
+            70,
+            2.5,
+            "gecer"
+          ],
+          [
+            "CC",
+            60,
+            2.0,
+            "gecer"
+          ],
+          [
+            "DC",
+            50,
+            1.5,
+            "kosullu"
+          ],
+          [
+            "DD",
+            40,
+            1.0,
+            "basarisiz"
+          ],
+          [
+            "FD",
+            30,
+            0.5,
+            "basarisiz"
+          ],
+          [
+            "FF",
+            0,
+            0.0,
+            "basarisiz"
+          ]
+        ],
+        "note": "Tablo mutlak değerlendirme içindir; bağıl değerlendirilen derslerde harf sınırları sınıf ortalamasına göre değişir, ama verilen harf bu tablodaki karşılığından düşük olamaz. Ayrıca D (devamsız), E/N (sınava girmedi), G, K ve S notları vardır. (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar m. 10/1-4, Tablo-1; Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 24/2-3)"
+      },
+      "calc": {
+        "midw": 40,
+        "minf": 40
+      },
+      "need": {
+        "targets": [
+          "DC",
+          "CC",
+          "CB",
+          "BB",
+          "BA",
+          "AA"
+        ]
+      },
+      "notes": [
+        "Hesaplayıcıda vize ağırlığı örnek olarak %40 girilmiştir; yönetmelik yalnız %30–%70 aralığı verdiği için dersinin ÖBS'de ilan edilen oranını yaz. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 19/2)",
+        "Final sonrası FF, FD ve DD notu olmayan öğrenci, DC aldığı dersler için ÖBS'den bütünlemeye girmeme talebi verebilir; bu durumda DC'nin sonucu final sonrası AGNO'ya göre kesinleşir. (Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar m. 11/2)",
+        "Yönetmelik Devlet Konservatuvarı ile Tıp ve Diş Hekimliği fakültelerini kapsamaz. (Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği m. 2/1)"
+      ],
+      "sources": [
+        {
+          "title": "Kocaeli Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim Yönetmeliği (Resmî Gazete, 9 Ekim 2019, sayı 30913)",
+          "url": "https://www.resmigazete.gov.tr/eskiler/2019/10/20191009-8.htm"
+        },
+        {
+          "title": "Aynı Yönetmeliğin güncel (konsolide) metni; değişiklik: Resmî Gazete, 18 Eylül 2023, sayı 32313 (mevzuat.gov.tr)",
+          "url": "https://www.mevzuat.gov.tr/MevzuatMetin/yonetmelik/8.5.33866.pdf"
+        },
+        {
+          "title": "Kocaeli Üniversitesi Önlisans ve Lisans Öğrencileri İçin Başarı Notunun Değerlendirmesine İlişkin Usul ve Esaslar (üniversitenin sitesi)",
+          "url": "https://api.kocaeli.edu.tr/api/FileOperation?filePath=1084%2FDocument%2FFiles%2F2023%2F11%2F20231103_5d9c4_kocaeliuniversitesionlisansvelisansogrencileriicinbasarinotunundegerlendirmesineiliskinusulveesaslar-a96.pdf"
+        }
+      ]
     }
   ]
 }
