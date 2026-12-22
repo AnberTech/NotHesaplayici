@@ -60,5 +60,9 @@
   "faq_round_a_same": "Gereken not bir iki puan artabilir; değişen yerler tabloda küçük sayıyla gösterildi. Emin değilsen üniversitenin sınav yönetmeliğine bak.",
   "ab_round": "en az {a} (okulun yuvarlamıyorsa {b})",
   "lead_round": "Vizeden {v} aldıysan, vizenin %40 ve finalin %60 etkilediği bir derste {t} ortalama için finalden en az {a} alman gerekir. Bu, üniversiten ortalamayı en yakın tam sayıya yuvarlıyorsa geçerli; yuvarlamıyorsa en az {b} gerekir. Diğer ağırlıklar ve hedef notlar aşağıdaki tabloda hazır.",
-  "fact_alt": "Yuvarlama yoksa {m}"
+  "fact_alt": "Yuvarlama yoksa {m}",
+  "grid_h2": "Vizeden kaç aldın? Finalden kaç alman gerektiğinin tam tablosu",
+  "grid_p": "Vize %40, final %60 sayılan derslerde (Türkiye'de en yaygın oran) her vize notu için finalden gereken en düşük not. Satırda vize notunu bul, sütunda ulaşmak istediğin ortalamayı seç. Okulunun oranı farklıysa ya da final barajı varsa yukarıdaki hesaplayıcıya kendi oranını gir.",
+  "grid_th": "Vize notu",
+  "grid_note": "Ortalama en yakın tam sayıya yuvarlanarak hesaplandı (49,5 → 50). Vize notuna tıklayınca %30, %50 ve %60 oranları ve barajlı hâli için ayrıntılı sayfa açılır."
 }

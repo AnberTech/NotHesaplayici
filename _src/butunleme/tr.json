@@ -83,5 +83,9 @@
   "c_msg_impossible": "Bütünlemeden 100 alsan bile bu nota ulaşamıyorsun.",
   "c_msg_already": "Bütünlemeden kaç alırsan al bu notu garantiledin.",
   "c_msg_baraj": "Baraj nedeniyle bütünlemeden en az %d alman gerekiyor.",
-  "c_th_need": "Gereken büt"
+  "c_th_need": "Gereken büt",
+  "grid_h2": "Vizeden kaç aldın? Bütünlemeden kaç alman gerektiğinin tam tablosu",
+  "grid_p": "Bütünleme notu finalin yerine geçer. Vize %40, bütünleme %60 sayılan derslerde her vize notu için bütünlemeden gereken en düşük not. Satırda vize notunu bul, sütunda ulaşmak istediğin ortalamayı seç. Okulunun bütünleme barajı varsa (çoğunda 40–50) hesaplayıcıya gir.",
+  "grid_th": "Vize notu",
+  "grid_note": "Ortalama en yakın tam sayıya yuvarlanarak hesaplandı (49,5 → 50). Vize notuna tıklayınca ayrıntılı sayfa açılır."
 }

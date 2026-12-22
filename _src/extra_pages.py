@@ -117,7 +117,8 @@ def show(n):
 # ---------------------------------------------------------------- metin dosyaları
 
 # Yalnız bazı dillerde bulunan anahtarlar (ortalamayı yuvarlayan ölçek kullanan diller: tr, ku)
-OPTIONAL = {'vize': ['lead_round', 'fact_alt', 'ab_round'], 'butunleme': ['lead_round', 'fact_alt', 'ab_round']}
+GRID = ['grid_h2', 'grid_p', 'grid_th', 'grid_note']   # ana sayfadaki tam tablo (yalnız bu metni olan dillerde)
+OPTIONAL = {'vize': ['lead_round', 'fact_alt', 'ab_round'] + GRID, 'butunleme': ['lead_round', 'fact_alt', 'ab_round'] + GRID}
 
 
 def load_texts(src, folder, codes, req, html_keys=(), lists=None):
@@ -163,6 +164,9 @@ def dec(x, sep, places=1):
 # ---------------------------------------------------------------- 1) Vize X, final kaç?
 
 VS = list(range(0, 101, 5))
+# Tek tek "vize X" / "vize X bütünleme" sayfaları kullanıcı için yayında kalır ama noindex taşır, site haritasına girmez
+# (22.12.2026: Google bunları kalıp sayfa sayıp dizinden attı; arama için ana sayfalardaki tam tablo kullanılır).
+X_LISTED = False
 WEIGHTS = (30, 40, 50, 60)
 FLOOR = 50
 # Not sistemine göre tablo satırları (hedef ortalamalar), özet kutuları ve "en yüksek harf" sorusunun harfi.
@@ -313,10 +317,33 @@ class Vize:
         return '<div class="nums">' + ''.join(
             f'<a href="{rel}{self.slug(k)}/"{CUR if k == cur else ""}>{e(self.L["chip"].format(v=k))}</a>' for k in VS) + '</div>'
 
+    def grid(self):
+        """Ana sayfadaki tam tablo: satır = vize 0–100, sütun = hedef ortalama, vize %40 / final %60, baraj yok.
+        Metni (grid_h2, grid_p, grid_th) olmayan dilde boş döner."""
+        L, e = self.L, self.B.e
+        if 'grid_h2' not in L:
+            return ''
+        f = self.cfg
+        tg = [t for t in f['targets'] if t in set(f['facts']) | {80, self.top_t}]
+        head = ''.join(f'<th scope="col" data-t="{t}">{t}' + (f'<small>{e(self.letters[t])}</small>' if t in self.letters else '') + '</th>' for t in tg)
+        rows = ''
+        for v in VS:
+            cells = ''
+            for t in tg:
+                n = self.n(v, 40, t)
+                cls = 'na' if n > 100 else 'ok' if n == 0 else ''
+                main = f'<span dir="ltr">{e(show(n))}</span>' if n > 100 else show(n)
+                cells += f'<td{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>{main}</td>'
+            rows += f'<tr data-mid="{v}"><th scope="row"><a href="{self.slug(v)}/">{v}</a></th>{cells}</tr>'
+        return (f'<h2>{e(L["grid_h2"])}</h2><p>{e(L["grid_p"])}</p>'
+                f'<div class="tscroll"><table class="mtable" data-check="need2" data-w="40" data-minf="0" data-round="{self.rk}"><thead><tr>'
+                f'<th scope="col">{e(L["grid_th"])}</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="tnote">{"<br>".join(e(x) for x in [L["grid_note"], L["legend_no"]])}</p>')
+
     def hub(self):
-        """Ana final hesaplayıcı sayfasına eklenen liste."""
+        """Ana final hesaplayıcı sayfasına eklenen tam tablo ve liste."""
         e = self.B.e
-        return (f'\n<section class="sec"><div class="wrap prose"><h2>{e(self.L["hub_h2"])}</h2><p>{e(self.L["hub_p"])}</p>'
+        return (f'\n<section class="sec"><div class="wrap prose">{self.grid()}<h2>{e(self.L["hub_h2"])}</h2><p>{e(self.L["hub_p"])}</p>'
                 f'{self.chips("")}</div></section>')
 
     def fact_alt(self, v, x):
@@ -395,7 +422,7 @@ class Vize:
                 {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
             B.faq_ld(faq, url),
         ]
-        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{self.dir()}/{self.slug(v)}/index.html', listed=B.listed(codes))
+        B.page(tpl, c, codes, title, desc, url, url_of, main, graph, f'{self.dir()}/{self.slug(v)}/index.html', listed=B.listed(codes) if X_LISTED else [])
 
 
 class But(Vize):
@@ -442,7 +469,7 @@ class But(Vize):
 </div></section>
 <section class="sec" style="padding-top:20px"><div class="wrap"><div class="demo calc">{B.calc_need(t, True)}</div>
 <p class="scale-note">{e(t["scale_note"])}</p></div></section>
-<section class="sec"><div class="wrap prose"><h2>{e(L["hub_h2"])}</h2><p>{e(L["hub_p"])}</p>{self.chips("")}</div></section>
+<section class="sec"><div class="wrap prose">{self.grid()}<h2>{e(L["hub_h2"])}</h2><p>{e(L["hub_p"])}</p>{self.chips("")}</div></section>
 <section class="sec"><div class="wrap prose"><h2>{e(L["hub_how_h2"])}</h2><p>{L["hub_how_html"]}</p></div></section>
 <section class="sec"><div class="wrap"><div class="tcta reveal"><img src="{c.base}assets/img/logo.png" alt="" width="96" height="96">
 <div><h2>{e(t["tool_cta_title"])}</h2><p>{e(t["tool_cta_text"])}</p>{B.stores(code, t, c.base, "but")}</div></div></div></section>
@@ -1181,7 +1208,8 @@ class Extra:
         for v in VS:
             for c in codes:
                 self.vize[c].build(v, codes, self.tpl)
-            self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', self.B.listed(codes)))
+            if X_LISTED:
+                self.groups.append((lambda c, v=v: self.vize[c].url(v), '0.7', self.B.listed(codes)))
         self.count['vize'] = len(VS) * len(codes)
         codes = [c for c in self.built if c in self.but]
         if codes:
@@ -1191,7 +1219,8 @@ class Extra:
             for v in VS:
                 for c in codes:
                     self.but[c].build(v, codes, self.tpl)
-                self.groups.append((lambda c, v=v: self.but[c].url(v), '0.6', self.B.listed(codes)))
+                if X_LISTED:
+                    self.groups.append((lambda c, v=v: self.but[c].url(v), '0.6', self.B.listed(codes)))
             self.count['bütünleme'] = (len(VS) + 1) * len(codes)
         self.count['dönüşüm'] = self.don.build(self.tpl)
         self.count['üniversite'] = self.uni.build(self.tpl) + sum(g.build() for g in self.unigpa.values())

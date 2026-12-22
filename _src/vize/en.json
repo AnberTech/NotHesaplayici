@@ -57,5 +57,9 @@
   "faq_floor_a_none": "With a midterm of {v}, every reachable target in the table already needs 50 or more on the final, so the minimum does not change the result.",
   "faq_round_q": "What if my school rounds the course grade?",
   "faq_round_a_diff": "Then you may need a point or two less. The large numbers on this page assume no rounding. If the average is rounded to the nearest whole number (89.5 → 90), then for example with a midterm weight of {w}% and a target of {tt} you need {m} instead of {n}; the small numbers in the table show these cases.",
-  "faq_round_a_same": "Rounding to the nearest whole number can lower the grade you need by a point or two; the small numbers in the table show where it does. If you are not sure, check your school's grading policy."
+  "faq_round_a_same": "Rounding to the nearest whole number can lower the grade you need by a point or two; the small numbers in the table show where it does. If you are not sure, check your school's grading policy.",
+  "grid_h2": "Midterm grade vs. final exam grade needed: full table",
+  "grid_p": "For a course where the midterm counts 40% and the final 60%: the lowest final exam grade you need for each midterm grade. Find your midterm grade in the row and the course grade you want in the column. If your course uses other weights, enter them in the calculator above.",
+  "grid_th": "Midterm",
+  "grid_note": "Course grade rounded to the nearest whole number (59.5 → 60). Click a midterm grade for a detailed page with 30%, 50% and 60% weights."
 }
