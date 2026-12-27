@@ -564,8 +564,7 @@ def lastmods(urls):
 
 def build_sitemap(built, T, legal_built, extra=()):
     groups = [(home_url, '1.0', built)] + [(lambda c, x=x: tool_url(c, T, x), '0.9', built) for x in TOOLS] + \
-             [(lambda c: doc_url(c, 'support.html'), '0.3', legal_built), (lambda c: doc_url(c, 'privacy.html'), '0.3', legal_built)] + \
-             list(extra)
+             list(extra)  # gizlilik/destek sayfaları bilerek haritada yok (27.12.2026)
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     lm = lastmods([url_of(c) for url_of, _, codes in groups for c in codes])
